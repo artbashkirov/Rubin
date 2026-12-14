@@ -136,6 +136,34 @@ html {
   color: #1c1c1c;
   color-scheme: light;
 }
+/* theme.css light rules were written for a light panel; they paint step text
+   near-black and invert the star canvas — undo that inside the dark .rn-panel. */
+html[data-theme="light"] #network.rubin-network .rn-panel,
+html[data-theme="light"] #network.rubin-network .rn-step,
+html[data-theme="light"] #network.rubin-network .rn-step.active {
+  color: #fff;
+}
+html[data-theme="light"] #network.rubin-network .rn-step:not(.active) {
+  color: rgb(255 255 255 / .72);
+}
+html[data-theme="light"] #network.rubin-network .rn-step-body,
+html[data-theme="light"] #network.rubin-network .rn-step.active .rn-step-body,
+html[data-theme="light"] #network.rubin-network .rn-step:hover:not(.active) .rn-step-body {
+  color: rgb(255 255 255 / .72);
+}
+html[data-theme="light"] #network.rubin-network .rn-track {
+  background: rgb(133 137 140 / .4);
+}
+html[data-theme="light"] #network.rubin-network .rn-track > span {
+  background: #fff;
+}
+html[data-theme="light"] #network.rubin-network .rn-sharp {
+  filter: none;
+}
+html[data-theme="light"] #network.rubin-network .rn-glow {
+  filter: blur(2.5px);
+  opacity: .65;
+}
 
 /* Final CTA stays milky — beat brand-surfaces dark default */
 #trade.rubin-final-cta {
