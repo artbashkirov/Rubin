@@ -276,14 +276,19 @@ html[data-theme="light"] .rubin-vault .rv-button:hover { background: #101012; co
   .rv-proof-art { top: 0; left: auto; right: -20px; width: 220px; }
   .rv-chart { min-height: 560px; }
   .rv-amount-field input, .rv-gain output, .rv-total output { font-size: 44px; }
+  .rubin-vault .rv-proof .rv-proof-copy h3 { margin: 0 0 20px; }
 }
 @media (max-width: 760px) {
   .rubin-vault { padding: 56px 24px 72px; }
+  /* «Зарабатывайте» is the longest heading word; it must fit the column down to 320px. */
+  .rubin-vault .rv-heading h2 { font-size: clamp(30px, 9.4vw, 44px); }
   .rv-desktop { display: none; }
+  .rv-bar-column { flex: 1 1 0; width: auto; min-width: 0; max-width: 178px; }
+  .rv-amount-field { flex-wrap: wrap; }
   .rv-grid { grid-template-columns: 1fr; grid-template-areas: "calculator" "chart" "sources" "proof" "cta"; }
   .rv-card { padding: 28px 24px; }
   .rv-proof { min-height: 0; padding: 28px 24px 32px; }
-  .rv-proof-art { position: relative; top: auto; right: auto; width: min(220px, 70%); margin: 0 0 24px auto; display: block; }
+  .rv-proof-art { float: right; position: relative; top: auto; right: auto; width: clamp(120px, 42%, 220px); margin: -52px -44px 12px 12px; }
   .rv-chart { min-height: 520px; }
   .rv-bars { --rv-bar-max: 200px; min-height: 240px; }
   .rv-amount-field input, .rv-gain output, .rv-total output { font-size: 40px; }

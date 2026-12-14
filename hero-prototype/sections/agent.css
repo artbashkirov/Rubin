@@ -105,14 +105,31 @@
 .rubin-ai .ra-composer.is-morphing .ra-plus{left:24px}
 .rubin-ai .ra-composer.is-morphing .ra-mic{right:76px}
 .rubin-ai .ra-composer.is-morphing .ra-send{right:12px}
+/* Stacked: controls and the chat demo become two separate black cards. */
 @media(max-width:1200px){
- .rubin-ai h2#ra-title{font-size:clamp(40px,7vw,92px);line-height:1.05;margin-bottom:48px}
- .rubin-ai .ra-block{height:auto;display:flex;flex-direction:column;gap:28px;padding:32px 24px 36px}
+ .rubin-ai{padding:80px 32px}
+ .rubin-ai h2#ra-title{width:auto;margin:0 0 48px;font-size:clamp(40px,7vw,92px);line-height:1.05}
+ .rubin-ai .ra-fit{height:auto}
+ .rubin-ai .ra-block{position:relative;width:auto;height:auto;display:flex;flex-direction:column;gap:12px;background:none;overflow:visible;transform:none}
+ .rubin-ai .ra-controls{display:flex;flex-direction:column;gap:28px;padding:32px 24px 36px;background:#101012}
  .rubin-ai .ra-copy,.rubin-ai .ra-tabs,.rubin-ai .ra-model-cta,.rubin-ai .ra-window,.rubin-ai .ra-composer-slot,.rubin-ai .ra-logo{position:relative;left:auto;top:auto;width:auto;transform:none}
  .rubin-ai .ra-copy,.rubin-ai .ra-lead,.rubin-ai .ra-sub{width:100%}
- .rubin-ai .ra-window{height:360px}
+ .rubin-ai .ra-tabs{flex-wrap:nowrap}
+ .rubin-ai .ra-window{height:360px;background:#101012}
  .rubin-ai .ra-motion{height:100%}
  .rubin-ai .ra-composer-slot,.rubin-ai .ra-composer{width:100%}
  .rubin-ai .ra-logo{position:absolute;top:48px;left:50%;transform:translateX(-50%)}
  .rubin-ai .ra-composer-slot{position:absolute;left:24px;right:24px;top:auto;bottom:28px;width:auto}
+}
+@media(max-width:760px){
+ .rubin-ai{padding:64px 24px}
+ .rubin-ai .ra-composer-slot{left:16px;right:16px;bottom:16px}
+ .rubin-ai .ra-composer{height:auto;min-height:56px;gap:10px;padding:10px 10px 10px 16px}
+ .rubin-ai .ra-composer-text,.rubin-ai .ra-morph-text span{font-size:16px;line-height:22px}
+ .rubin-ai .ra-plus{width:22px;height:22px}
+ .rubin-ai .ra-mic{width:24px;height:24px}
+ .rubin-ai .ra-send{width:40px;height:40px}
+ .rubin-ai .ra-composer.is-morphing .ra-plus{left:16px}
+ .rubin-ai .ra-composer.is-morphing .ra-mic{right:60px}
+ .rubin-ai .ra-composer.is-morphing .ra-send{right:10px}
 }

@@ -48,6 +48,9 @@
   .terminal-grid li:nth-child(3n + 2) { padding-top: 0; }
   .terminal-grid p { margin-top: 16px; font-size: clamp(18px, 2.4vw, 23px); }
 }
+@media (max-width: 760px) {
+  .terminal-content { width: auto; margin-inline: 24px; }
+}
 @media (max-width: 620px) {
   #terminal.terminal-features { padding: 88px 0 80px; }
   .terminal-content h2 { font-size: clamp(34px, 8.7vw, 52px); }

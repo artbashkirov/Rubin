@@ -4,7 +4,7 @@
 .rp-inner { max-width:1541px; margin:auto; }
 .rp-heading { margin:0 0 100px 132px; }
 .rp-heading h2 { margin:0; color:#1c1c1c; font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif; font-size:92px; font-weight:700; line-height:100px; letter-spacing:0; text-transform:uppercase; }
-.rp-track { display:grid; grid-auto-flow:column; grid-auto-columns:487px; gap:40px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:12px 0 0 8px; margin:-12px 0 0 -8px; }
+.rp-track { display:grid; grid-auto-flow:column; grid-auto-columns:487px; gap:40px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:8px; scrollbar-width:none; padding:12px 0 0 8px; margin:-12px 0 0 -8px; }
 .rp-track::-webkit-scrollbar { display:none; }
 .rp-slot { position:relative; scroll-snap-align:start; min-height:487px; }
 .rp-slot::before { content:""; position:absolute; inset:0; background:var(--rp-red); opacity:0; transition:opacity .25s; }
@@ -46,4 +46,9 @@
 .rp-toggle svg { width:18px; height:18px; fill:currentColor; stroke:none; }
 .rp-toggle .rp-play-icon, .rp-toggle.is-paused .rp-pause-icon { display:none; }
 .rp-toggle.is-paused .rp-play-icon { display:block; }
-@media(max-width:760px) { .rp-playback { margin-top:24px; } }
+/* Pages and arrows do not fit one phone row; swipe replaces the arrows, pause stays. */
+@media(max-width:760px) {
+  .rp-playback { justify-content:space-between; margin-top:24px; }
+  .rp-controls { position:static; }
+  .rp-controls :is(.rp-prev,.rp-next) { display:none; }
+}
