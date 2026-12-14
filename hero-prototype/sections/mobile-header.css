@@ -65,7 +65,29 @@ html[data-theme="light"] .mobile-menu__logo img { filter: none; }
   line-height: 1.2;
   text-decoration: none;
 }
-.mobile-menu__settings { margin-top: auto; padding-top: 16px; }
+.mobile-menu__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 16px 20px;
+  background: #e01119;
+  color: #fff;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .25px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.mobile-menu__cta:hover { background: #bd0d15; }
+.mobile-menu__settings { padding-top: 16px; }
+.mobile-menu:not(:has(.mobile-menu__cta)) .mobile-menu__settings { margin-top: auto; }
 .mobile-menu__theme-label { margin: 0 0 14px; color: var(--menu-muted); font-size: var(--type-caption); }
 .mobile-menu .theme-switch { position: static; width: fit-content; background: #242426; border-color: var(--menu-line); }
 .mobile-menu .theme-switch button { width: 44px; height: 44px; }

@@ -56,7 +56,12 @@
   const themeLabel = document.createElement('p');
   themeLabel.className = 'mobile-menu__theme-label';
   settings.append(themeLabel);
-  dialog.append(top, links, settings);
+  const menuCta = document.createElement('a');
+  menuCta.className = 'mobile-menu__cta';
+  menuCta.href = cta.getAttribute('href') || 'https://rubin.trade/';
+  menuCta.setAttribute('aria-label', cta.getAttribute('aria-label') || 'Начать торговлю');
+  menuCta.textContent = 'Начать торговлю';
+  dialog.append(top, links, settings, menuCta);
   document.body.append(dialog);
 
   const labels = {

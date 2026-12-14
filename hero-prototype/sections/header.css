@@ -9,7 +9,7 @@
   left: calc((100% - 100vw) / 2);
   width: 100vw;
   background: var(--header-surface, var(--brand-dark, #101012));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -18,7 +18,6 @@ html { scroll-padding-top: 100px; }
 html .nav.is-over-light { color: #1c1c1c; }
 html .nav.is-over-light::before {
   background: var(--header-surface, #fff);
-  border-bottom-color: rgba(28, 28, 28, 0.08);
 }
 html .nav.is-over-light .nav__logo img { filter: brightness(0); }
 html .nav.is-over-light .nav__cta { background: #1c1c1c; color: #fff; }

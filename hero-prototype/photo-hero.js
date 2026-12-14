@@ -24,7 +24,7 @@
     stopLoop?.();
     stopLoop = null;
     if (plate) {
-      subject.src = new URL('assets/hero/girl-current.png?v=1', new URL('./', location.href)).href;
+      subject.src = new URL('assets/hero/girl-current.png?v=turn1', new URL('./', location.href)).href;
       return;
     }
     subject.src = new URL('foreground-' + shirt + '-chair-v2.webp?v=chair7', directory).href;
@@ -59,7 +59,10 @@
     const sticky = source.cloneNode(true);
     sticky.classList.add('photo-sticky');
     sticky.classList.remove('masthead');
-    sticky.querySelector('.photo-menu')?.remove();
+    // Keep the burger: below 980px sticky hides desktop-nav, so without it only
+    // the CTA remains and looks like the menu was replaced by a button.
+    const stickyBurger = sticky.querySelector('.photo-menu');
+    if (stickyBurger) setupMobileMenu(stickyBurger);
     // Keep roll labels as-is; hero.js will re-split on fonts.ready if needed.
     document.body.append(sticky);
     const lightSections = '.terminal-features, .rubin-ai, .pay, .rubin-press, .rubin-app, .rubin-faq, .rubin-final-cta';
@@ -132,14 +135,33 @@
       links.append(link);
     });
 
-    dialog.append(top, links);
+    const ctaSource = section.querySelector('.main-cta');
+    const cta = document.createElement('a');
+    cta.className = 'mobile-menu__cta';
+    cta.href = ctaSource?.getAttribute('href') || 'https://rubin.trade/';
+    cta.setAttribute('aria-label', ctaSource?.getAttribute('aria-label') || 'Начать торговлю');
+    cta.textContent = 'Начать торговлю';
+
+    dialog.append(top, links, cta);
     document.body.append(dialog);
     return dialog;
+  }
+
+  function ensureMenuCta(dialog) {
+    if (dialog.querySelector('.mobile-menu__cta')) return;
+    const ctaSource = section.querySelector('.main-cta');
+    const cta = document.createElement('a');
+    cta.className = 'mobile-menu__cta';
+    cta.href = ctaSource?.getAttribute('href') || 'https://rubin.trade/';
+    cta.setAttribute('aria-label', ctaSource?.getAttribute('aria-label') || 'Начать торговлю');
+    cta.textContent = 'Начать торговлю';
+    dialog.append(cta);
   }
 
   function setupMobileMenu(trigger) {
     // Reuse the shared overlay if the sticky header already built one.
     const dialog = document.querySelector('dialog.mobile-menu') || buildMobileMenu();
+    ensureMenuCta(dialog);
     let previousFocus = null;
     let savedOverflow = null;
 

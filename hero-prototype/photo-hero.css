@@ -82,7 +82,7 @@
   padding: 14px max(5.3vw, calc((100vw - 2000px) / 2));
   background: #fff;
   color: #1c1c1c;
-  border-bottom: 1px solid rgb(28 28 28 / .08);
+  border-bottom: 0;
   transform: translateY(calc(-100% - 24px));
   visibility: hidden;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s;
@@ -101,19 +101,29 @@
 .photo-sticky.is-over-light {
   background: #fff;
   color: #1c1c1c;
-  border-bottom-color: rgb(28 28 28 / .08);
 }
 .photo-sticky.is-over-light .photo-logo { filter: brightness(0); }
 .photo-sticky.is-over-light .header-cta { background: #111; color: #fff; }
 @media (max-width: 980px) {
   .photo-sticky .desktop-nav { display: none; }
-  /* Only when nav is hidden — otherwise margin-left:auto packs links left of center. */
-  .photo-sticky .header-cta { margin-left: auto; }
+  .photo-sticky .header-cta { display: none; }
+  .photo-sticky .photo-menu { display: grid; margin-left: auto; }
 }
 .header-cta:hover { background: #272727; }
 .photo-menu { display: none; }
 .photo-copy { position: absolute; top: 20.6%; left: var(--side); width: min(51vw, 950px); }
-.photo-copy h1 { margin: 0; font-size: clamp(52px, 5.2vw, 108px); font-weight: 500; font-feature-settings: 'ss01', 'ss13'; letter-spacing: 0; line-height: 1.087; text-transform: uppercase; }
+.photo-copy h1 {
+  margin: 0;
+  font-size: 92px;
+  font-weight: 700;
+  font-feature-settings: "ss06";
+  letter-spacing: 0;
+  line-height: 1.087;
+  text-transform: uppercase;
+  /* Match section headings: without this the hero reads heavier on the same Bold face. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 .photo-copy p { margin: clamp(14px, 1.18vw, 22px) 0 0; max-width: 39.5vw; width: 740px; font-size: clamp(18px, 1.58vw, 30px); line-height: 1.286; letter-spacing: 0; font-weight: 500; }
 .main-cta { margin-top: clamp(24px, 2.7vw, 52px); width: clamp(210px, 20.1vw, 386px); min-height: clamp(50px, 4.1vw, 75px); padding: 12px 20px; font-size: clamp(14px, 1.05vw, 20px); background: #e01119; }
 .main-cta:hover { background: #bd0d15; }
@@ -137,10 +147,15 @@
   .photo-hero { --side: 5.3vw; --scene-height: 100svh; }
   .masthead { gap: 8px; }
   .photo-logo { width: 100px; }
-  /* The photo covers the whole screen and the copy sits over it, like the mobile hero of
-     a well-known neobank. The subject fills edge to edge; the copy and CTA are pinned to
-     the bottom of the screen, over her dark top. */
-  .subject { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; right: auto; bottom: auto; }
+  /* The photo covers the whole screen and the copy sits over it. The plate asset is a
+     wide frame with the figure on the right, so mobile must focus that side — a center
+     crop would show the empty left half. Copy and CTA stay pinned to the bottom. */
+  .photo-hero .subject,
+  .photo-hero.is-plate .subject {
+    inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 78% 35%;
+    right: auto; bottom: auto;
+  }
   .photo-copy { top: auto; bottom: clamp(28px, 5vh, 56px); width: calc(100% - var(--side) * 2); z-index: 2; }
   .photo-copy h1 { font-size: clamp(38px, 7.5vw, 72px); }
   .photo-copy p { width: 95%; max-width: 470px; font-size: clamp(16px, 3.2vw, 22px); margin-top: 12px; }

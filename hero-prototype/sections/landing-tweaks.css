@@ -2,7 +2,15 @@
    1) Desktop rhythm: ~200px between sections (100px block padding each side),
       ~100px from a section heading to its content block.
    2) Scroll reveal: elements fade/rise in as they enter the viewport.
-   3) Section title line-height lock to terminal reference (LH = 1). */
+   3) Section title line-height lock to terminal reference (LH = 1).
+   4) One font-smoothing for the whole page (same as section headings). */
+
+/* Match heading face rendering everywhere — card leads/CTAs were still on
+   the browser default (auto) and looked heavier/crunchier on dark fills. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 /* ---- 1. Desktop vertical rhythm ------------------------------------- */
 @media (min-width: 1025px) {
@@ -41,6 +49,57 @@
   #ap-title { margin-bottom: 100px; }
 }
 
+/* ---- 1a. Mobile vertical rhythm ------------------------------------- */
+/* hero.css / brand-surfaces force 96px top/bottom on several sections and
+   stack into a huge white band above the next heading (e.g. terminal→AI).
+   Lock one tighter rhythm; page gutter stays 20px. */
+@media (max-width: 760px) {
+  #terminal.showcase,
+  #terminal.terminal-features,
+  #agent.rubin-ai,
+  #payments.pay,
+  #earn.rubin-vault,
+  #press.rubin-press,
+  #network.rubin-network,
+  #app.rubin-app,
+  #faq.rubin-faq {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  #terminal.showcase,
+  #terminal.terminal-features {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #agent.rubin-ai,
+  #payments.pay,
+  #earn.rubin-vault,
+  #press.rubin-press,
+  #network.rubin-network,
+  #app.rubin-app,
+  #faq.rubin-faq {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Press cards: flush to the right screen edge; next card peeks from there. */
+  #press.rubin-press { padding-right: 0; }
+  #press .rp-heading,
+  #press .rp-playback { padding-right: 20px; }
+  #press .rp-track {
+    grid-auto-columns: calc(100vw - 20px);
+    gap: 12px;
+    padding-right: 20px;
+    scroll-padding-left: 20px;
+  }
+
+  /* AI cards: same right-edge flush; title keeps the 20px gutter. */
+  #agent.rubin-ai { padding-right: 0; }
+  #agent #ra-title { padding-right: 20px; }
+}
+
 /* ---- 1b. FAQ light overrides ---------------------------------------- */
 #faq.rubin-faq {
   background: #fff;
@@ -57,6 +116,13 @@
   letter-spacing: 0;
   text-transform: uppercase;
   font-feature-settings: "ss06" 1;
+}
+/* On stacked widths the shared mobile heading scale wins over the desktop FAQ clamp. */
+@media (max-width: 1000px) {
+  #faq #rq-title { font-size: clamp(56px, 7vw, 70px); }
+}
+@media (max-width: 760px) {
+  #faq #rq-title { font-size: clamp(30px, 9.4vw, 56px); }
 }
 #faq .rq-item { border-bottom: 3px solid #1c1c1c; }
 #faq .rq-item summary { color: #1c1c1c; }
@@ -160,5 +226,74 @@ html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #r
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ---- 3. One section-heading face ------------------------------------- */
+/* Same Bold face, ss06 and antialiased at every width. Desktop size locked
+   to 92 (final CTA stays its own scale); stacked layouts share one clamp. */
+#headline,
+#terminal-title,
+#agent #ra-title,
+.rubin-ai h2#ra-title,
+#pay-title,
+#rv-title,
+.rubin-press #rp-title,
+#network-title,
+#network .rn-title,
+#ap-title,
+#faq #rq-title {
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "ss06";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 1001px) {
+  #headline,
+  #terminal-title,
+  #agent #ra-title,
+  .rubin-ai h2#ra-title,
+  #pay-title,
+  #rv-title,
+  .rubin-press #rp-title,
+  #network-title,
+  #network .rn-title,
+  #ap-title,
+  #faq #rq-title {
+    font-size: 92px;
+  }
+}
+@media (max-width: 1000px) {
+  #headline,
+  #terminal-title,
+  #agent #ra-title,
+  .rubin-ai h2#ra-title,
+  #pay-title,
+  #rv-title,
+  .rubin-press #rp-title,
+  #network-title,
+  #network .rn-title,
+  #ap-title,
+  #faq #rq-title {
+    font-size: clamp(56px, 7vw, 70px);
+    line-height: 1;
+  }
+}
+@media (max-width: 760px) {
+  #headline,
+  #terminal-title,
+  #agent #ra-title,
+  .rubin-ai h2#ra-title,
+  #pay-title,
+  #rv-title,
+  .rubin-press #rp-title,
+  #network-title,
+  #network .rn-title,
+  #ap-title,
+  #faq #rq-title {
+    font-size: clamp(30px, 9.4vw, 56px);
   }
 }

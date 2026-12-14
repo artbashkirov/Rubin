@@ -17,7 +17,7 @@
   margin: 0;
   color: #e01119;
   font: inherit;
-  font-size: calc(85 * var(--terminal-unit));
+  font-size: 92px;
   line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;
