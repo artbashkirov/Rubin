@@ -1,0 +1,149 @@
+.rubin-ai{background:#fff;color:#181818;font:400 16px/1.45 "RR Opague TRIAL",Arial,sans-serif;padding:120px max(32px,5.5vw);isolation:isolate}
+.rubin-ai *{box-sizing:border-box}.rubin-ai button{font:inherit;cursor:pointer}.rubin-ai button:focus-visible{outline:2px solid #555;outline-offset:5px}.rubin-ai .ra-layout{max-width:1600px;margin:auto;display:grid;grid-template-columns: .85fr 1.15fr;gap:6%;align-items:center}
+.rubin-ai .ra-eyebrow{font-size:13px;letter-spacing:.12em;color:#777}.rubin-ai h2{font-size:var(--type-section);font-weight:400;line-height:1.06;letter-spacing:-.045em;margin:28px 0 24px}.rubin-ai .ra-description{color:#777;font-size:var(--type-lead);line-height:1.45;margin:0;letter-spacing:-.02em}
+.rubin-ai .ra-connect{display:flex;align-items:center;gap:28px;border:0;border-radius:100px;padding:16px 24px;background:#181818;color:white;margin-top:36px;font-size:16px}.rubin-ai .ra-connect:hover{background:#363636}.rubin-ai .ra-signature{font-size:14px;color:#8b8b8b;margin:68px 0 0}
+.rubin-ai .ra-demo{min-width:0}.rubin-ai .ra-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}.rubin-ai .ra-tabs button{background:none;border:1px solid transparent;border-radius:100px;color:#888;padding:9px 17px;font-size:14px;transition:background .25s,color .25s}.rubin-ai .ra-tabs button[aria-selected=true]{background:#f1f1f1;color:#181818}.rubin-ai .ra-tabs button:hover{color:#181818}
+
+.rubin-ai .ra-connect{width:fit-content;text-decoration:none}.rubin-ai .ra-window{border:1px solid #e8e8e8;border-radius:24px;background:#fff;overflow:hidden;position:relative;box-shadow:0 20px 55px -40px #0003}
+.rubin-ai .ra-window-head{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 30px}.rubin-ai .ra-client-name{font-size:17px;letter-spacing:-.02em}.rubin-ai .ra-demo-label{font-size:12px;color:#aaa}.rubin-ai .ra-motion{position:relative;height:350px;overflow:hidden;perspective:1200px;--inset:30px}
+.rubin-ai .ra-bubble,.rubin-ai .ra-answer{position:absolute;top:0;left:var(--inset);width:calc(100% - 2*var(--inset));will-change:transform,opacity;transform-origin:50% 0;opacity:0}
+.rubin-ai .ra-bubble{border-radius:24px;padding:18px 22px;font-size:var(--type-ui);line-height:1.35;letter-spacing:-.025em}.rubin-ai .ra-question{background:#f0f0f0;border-bottom-right-radius:7px}.rubin-ai .ra-analysis{background:#f8f8f8;border-bottom-left-radius:7px;color:#737373}.rubin-ai .ra-dots{display:flex;gap:5px;margin-top:16px}.rubin-ai .ra-dots i{width:6px;height:6px;border-radius:50%;background:#a2a2a2;animation:ra-think 1.2s ease-in-out infinite}.rubin-ai .ra-dots i:nth-child(2){animation-delay:.15s}.rubin-ai .ra-dots i:nth-child(3){animation-delay:.3s}
+.rubin-ai .ra-answer{border:1px solid #e5e5e5;border-radius:20px;background:#fff;padding:22px 24px;font-size:15px}.rubin-ai .ra-answer-title{display:flex;justify-content:space-between;align-items:center;color:#888;font-size:13px;margin-bottom:15px}.rubin-ai .ra-answer-title strong{font-weight:400;color:#222}.rubin-ai .ra-quote{font-size:34px;letter-spacing:-.05em;line-height:1.1}.rubin-ai .ra-quote small{font-size:15px;color:#888;letter-spacing:0}.rubin-ai .ra-metrics{display:flex;justify-content:space-between;gap:15px;margin-top:18px;color:#888;font-size:12px}.rubin-ai .ra-metrics strong{display:block;font-size:19px;line-height:1.5;font-weight:400;color:#222;letter-spacing:-.025em}.rubin-ai .ra-spark{width:100%;height:48px;display:block;margin-top:14px}.rubin-ai .ra-position{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-top:1px solid #eee;padding:16px 0;font-size:16px}.rubin-ai .ra-position:last-child{padding-bottom:0}.rubin-ai .ra-position span:nth-child(2){font-size:12px;color:#888;text-align:center}.rubin-ai .ra-position span:last-child{text-align:right}.rubin-ai .ra-result-label{display:flex;gap:8px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid #eee;font-size:14px}.rubin-ai .ra-result-label small{margin-left:auto;font-size:11px;color:#999}.rubin-ai .ra-check{background:#222;color:white;border-radius:50%;width:19px;height:19px;display:inline-grid;place-items:center;font-size:11px}
+.rubin-ai .ra-timeline{height:2px;background:#f4f4f4}.rubin-ai .ra-timeline span{height:100%;display:block;background:linear-gradient(90deg,#ddd,#777);transform:scaleX(var(--ra-progress,0));transform-origin:left}.rubin-ai .ra-permissions{font-size:12px;color:#999;margin:18px 5px 0}
+@keyframes ra-think{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:1000px){.rubin-ai{padding:80px 32px}.rubin-ai .ra-layout{gap:4%;grid-template-columns:.8fr 1.2fr}.rubin-ai .ra-desktop{display:none}.rubin-ai .ra-bubble{font-size:19px}.rubin-ai .ra-tabs button{padding:9px 12px}}
+@media(max-width:760px){.rubin-ai{padding:64px 24px}.rubin-ai .ra-layout{grid-template-columns:1fr;gap:42px}.rubin-ai h2{font-size:44px;margin-top:22px}.rubin-ai .ra-description{font-size:18px}.rubin-ai .ra-connect{margin-top:26px}.rubin-ai .ra-signature{margin-top:22px}.rubin-ai .ra-tabs{gap:3px;margin-bottom:16px}.rubin-ai .ra-tabs button{font-size:14px;padding:9px 15px}.rubin-ai .ra-window-head{padding:0 20px;height:66px}.rubin-ai .ra-window{border-radius:20px}.rubin-ai .ra-motion{height:365px;--inset:16px}.rubin-ai .ra-bubble{font-size:18px;padding:17px 19px;border-radius:22px}.rubin-ai .ra-answer{padding:20px 16px}.rubin-ai .ra-client-name{font-size:15px}.rubin-ai .ra-demo-label{font-size:10px}.rubin-ai .ra-metrics strong{font-size:18px}.rubin-ai .ra-result-label{font-size:12px}.rubin-ai .ra-result-label small{font-size:10px}.rubin-ai .ra-permissions{line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.rubin-ai *{animation:none!important;transition:none!important}}
+/* A near-black field with a restrained blue undertone. */
+.rubin-ai{background:var(--surface-dark-blue,#0e1119);color:#f4f4f4;color-scheme:dark}.rubin-ai .ra-eyebrow{color:#888}.rubin-ai .ra-description{color:#999}.rubin-ai .ra-connect{background:#f4f4f4;color:#111}.rubin-ai .ra-connect:hover{background:#ddd}.rubin-ai .ra-signature{color:#777}.rubin-ai .ra-tabs button{color:#737373}.rubin-ai .ra-tabs button[aria-selected=true]{background:#242425;color:#fff}.rubin-ai .ra-tabs button:hover{color:#fff}.rubin-ai .ra-window{background:#080809;border-color:#242426;box-shadow:none}.rubin-ai .ra-demo-label{color:#666}.rubin-ai .ra-question{background:#3058A8;color:#fff}.rubin-ai .ra-analysis{background:#1b1b1d;color:#b5b5b9}.rubin-ai .ra-answer{background:#171719;border-color:#303033;color:#f2f2f2}.rubin-ai .ra-answer-title strong,.rubin-ai .ra-metrics strong{color:#f1f1f1}.rubin-ai .ra-answer-title,.rubin-ai .ra-metrics,.rubin-ai .ra-quote small{color:#888}.rubin-ai .ra-position,.rubin-ai .ra-result-label{border-color:#303033}.rubin-ai .ra-check{background:#ddd;color:#111}.rubin-ai .ra-timeline{background:#202022}.rubin-ai .ra-timeline span{background:linear-gradient(90deg,#444,#ccc)}.rubin-ai .ra-permissions{color:#777}
+
+/* Messages fit their content; focus moves from the outgoing message to the reply. */
+.rubin-ai .ra-bubble{width:fit-content;max-width:calc(86% - var(--inset));transform-origin:0 0}.rubin-ai .ra-question{left:auto;right:var(--inset);transform-origin:100% 0}.rubin-ai .ra-answer{transform-origin:0 0}.rubin-ai .ra-motion{margin-bottom:22px}
+
+/* A single camera moves the whole conversation, as in the MoonPay reference. */
+.rubin-ai .ra-motion{height:400px;overflow:hidden;perspective:none;mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent)}
+.rubin-ai .ra-world{position:absolute;inset:0;transform-origin:0 0;will-change:transform,opacity}
+.rubin-ai .ra-world .ra-bubble,.rubin-ai .ra-world .ra-answer{left:0;right:auto;transform-origin:0 0;max-width:none}
+.rubin-ai .ra-world .ra-bubble{font-size:16px;padding:13px 18px;border-radius:24px;line-height:1.4;width:fit-content;max-width:min(72%,calc(100% - 32px));letter-spacing:-.015em;overflow:visible;box-sizing:border-box}
+.rubin-ai .ra-world .ra-question{max-width:min(78%,calc(100% - 32px));border-bottom-right-radius:6px}
+.rubin-ai .ra-world .ra-analysis{max-width:min(62%,calc(100% - 32px));border-bottom-left-radius:6px}
+.rubin-ai .ra-world .ra-answer{width:min(88%,calc(100% - 32px));max-width:min(88%,calc(100% - 32px));padding:20px;font-size:14px;box-sizing:border-box}
+.rubin-ai .ra-typing{position:absolute;top:0;left:0;padding:13px 17px;background:#1b1b1d;border-radius:24px;transform-origin:0 0;will-change:transform,opacity}
+.rubin-ai .ra-typing .ra-dots{margin:0;gap:5px}.rubin-ai .ra-typing .ra-dots i{width:7px;height:7px}
+@media(max-width:760px){.rubin-ai .ra-motion{height:420px}.rubin-ai .ra-world .ra-bubble{font-size:16px;padding:12px 16px}.rubin-ai .ra-world .ra-question{max-width:76%}.rubin-ai .ra-world .ra-analysis{max-width:61%}.rubin-ai .ra-world .ra-answer{width:90%;padding:18px 14px}}
+
+/* Model switch and composer. Marks and wordmarks are the SVG files; color comes from the filter so one file works on black and on white. No stripe fill. */
+.rubin-ai .ra-tabs{gap:12px;align-items:center}
+.rubin-ai .ra-tabs button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center}
+.rubin-ai .ra-tabs button[aria-selected=true]{background:#fff;color:#111}
+.rubin-ai .ra-tabs button .ra-mark{width:18px;height:18px;display:block;object-fit:contain;filter:brightness(0) invert(1)}
+.rubin-ai .ra-tabs button[aria-selected=true] .ra-mark{filter:brightness(0)}
+.rubin-ai .ra-window{background:#090909}
+.rubin-ai .ra-stage{position:absolute;left:0;right:0;top:0;bottom:24px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:48px 36px 28px;pointer-events:none}
+.rubin-ai .ra-logo{margin:auto;display:flex;align-items:center;justify-content:center}
+.rubin-ai .ra-lockup{display:none}
+.rubin-ai .ra-lockup.is-on{display:block;height:34px;width:auto}
+.rubin-ai .ra-lockup[data-model=claude].is-on{display:flex;align-items:center;gap:10px;height:auto}
+.rubin-ai .ra-lockup[data-model=claude] img:first-child{height:32px;width:auto}
+.rubin-ai .ra-lockup[data-model=claude] img:last-child{height:26px;width:auto}
+.rubin-ai .ra-logo img{filter:brightness(0) invert(1)}
+.rubin-ai .ra-composer-slot{width:100%}
+.rubin-ai .ra-composer{width:100%;min-height:64px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 20px;border-radius:999px;background:#fff;color:#141414;box-shadow:0 4px 16px #00000014}
+.rubin-ai .ra-composer-text{flex:1;min-width:0;margin:0;font-size:1rem;line-height:1.35;letter-spacing:-.015em;color:inherit}
+.rubin-ai .ra-plus,.rubin-ai .ra-mic{width:22px;height:22px;flex:none;color:#141414}
+.rubin-ai .ra-mic{width:24px;height:24px}
+.rubin-ai .ra-send{width:44px;height:44px;flex:none;border-radius:50%;background:#111;display:grid;place-items:center}
+.rubin-ai .ra-send svg{width:18px;height:18px;display:block}
+.rubin-ai .ra-composer.is-morphing{position:absolute;z-index:3;max-width:none;min-height:0;margin:0;display:flex;align-items:center;justify-content:flex-start;padding:13px 18px;box-shadow:none}
+.rubin-ai .ra-composer.is-morphing .ra-plus,.rubin-ai .ra-composer.is-morphing .ra-mic,.rubin-ai .ra-composer.is-morphing .ra-send{position:absolute;top:50%;opacity:var(--chrome,0);pointer-events:none}
+.rubin-ai .ra-composer.is-morphing .ra-plus{left:16px;transform:translateY(-50%)}
+.rubin-ai .ra-composer.is-morphing .ra-mic{right:64px;transform:translateY(-50%)}
+.rubin-ai .ra-composer.is-morphing .ra-send{right:8px;transform:translateY(-50%)}
+@media(max-width:760px){
+ .rubin-ai .ra-tabs{gap:10px}
+ .rubin-ai .ra-tabs button{width:40px;height:40px;padding:0}
+ .rubin-ai .ra-stage{padding:36px 16px 20px}
+ .rubin-ai .ra-lockup.is-on{height:28px}
+ .rubin-ai .ra-composer{min-height:56px;gap:10px;padding:10px 10px 10px 16px}
+ .rubin-ai .ra-send{width:40px;height:40px}
+}
+
+/* Pixel frame: white field, 92/100 red headline, 1536×500 black block. */
+.rubin-ai{background:#fff;color:#101012;padding:96px max(94px,calc((100% - 1536px) / 2)) 96px}
+.rubin-ai .ra-shell{width:100%;max-width:1536px;margin:0 auto;container-type:inline-size}
+.rubin-ai h2#ra-title{width:auto;max-width:calc((1536 - 92) / 1536 * 100%);margin:0 0 calc(100px * 100cqw / 1536px) calc(92px * 100cqw / 1536px);color:#e01119;font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;font-weight:700;font-size:calc(92px * 100cqw / 1536px);line-height:1;letter-spacing:0;text-transform:uppercase}
+.rubin-ai .ra-fit{width:100%;height:calc(500px * 100cqw / 1536px);position:relative}
+.rubin-ai .ra-block{position:absolute;left:0;top:0;width:1536px;height:500px;background:
+  url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse 95% 85% at -8% 20%, rgb(224 17 25 / .45), transparent 70%),
+  radial-gradient(ellipse 80% 95% at 108% 85%, rgb(224 17 25 / .32), transparent 72%),
+  radial-gradient(ellipse 55% 60% at 70% -10%, rgb(128 8 32 / .28), transparent 68%),
+  radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0),
+  #101012;background-size:180px 180px,auto,auto,auto,22px 22px,auto;overflow:hidden;color:#fff;transform:scale(calc(100cqw / 1536px));transform-origin:top left}
+.rubin-ai .ra-copy{position:absolute;left:92px;top:76px;z-index:1;width:487px}
+.rubin-ai .ra-lead{margin:0;width:487px;color:#fff;font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;font-weight:700;font-size:32px;line-height:36px;letter-spacing:-.24px}
+.rubin-ai .ra-sub{margin:12px 0 0;width:487px;color:#fff;font-family:"RR Opague TRIAL",Arial,sans-serif;font-weight:400;font-size:16px;line-height:20px;letter-spacing:-.24px}
+.rubin-ai .ra-tabs{position:absolute;left:92px;top:256px;z-index:1;gap:16px;margin:0}
+.rubin-ai .ra-tabs button{width:97px;height:64px;padding:0;border:.65px solid rgba(255,255,255,.3);border-radius:55px;background:#101012;color:#fff}
+.rubin-ai .ra-tabs button:last-child{width:98px}
+.rubin-ai .ra-tabs button[aria-selected=true]{background:#fff;border:1px solid #e6e8ea;color:#101012}
+.rubin-ai .ra-tabs button .ra-mark{width:20px;height:20px;filter:brightness(0) invert(1)}
+.rubin-ai .ra-tabs button[aria-selected=true] .ra-mark{filter:brightness(0)}
+.rubin-ai .ra-model-cta{position:absolute;left:92px;top:352px;z-index:1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:324px;height:72px;padding:8px 16px;background:#e01119;color:#fff;font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;font-size:16px;font-weight:700;line-height:22px;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.rubin-ai .ra-model-cta:hover{background:#fff;color:#101012}
+.rubin-ai .ra-window{position:absolute;left:756px;top:0;z-index:1;width:636px;height:500px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.rubin-ai .ra-motion{height:424px;margin:0}
+.rubin-ai .ra-stage{inset:0;bottom:0;display:block;padding:0}
+.rubin-ai .ra-logo{position:absolute;top:155px;left:0;right:0;margin:0;display:flex;justify-content:center;transform:none}
+.rubin-ai .ra-logo img{filter:brightness(0) invert(1)}
+.rubin-ai .ra-lockup.is-on{height:44px}
+.rubin-ai .ra-lockup[data-model=claude].is-on{transform:none}
+.rubin-ai .ra-lockup[data-model=claude] img:first-child{height:36px}
+.rubin-ai .ra-lockup[data-model=claude] img:last-child{height:28px}
+.rubin-ai .ra-composer-slot{position:absolute;left:0;top:352px;width:636px}
+.rubin-ai .ra-composer{width:636px;height:72px;min-height:72px;gap:16px;padding:12px 12px 12px 24px;border:1px solid rgba(0,0,0,.05);border-radius:36px;background:#fff;color:#17191b;box-shadow:none}
+.rubin-ai .ra-composer-text{font-size:18px;line-height:25px;color:#17191b}
+.rubin-ai .ra-morph-text{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
+.rubin-ai .ra-morph-text span{position:absolute;left:0;top:0;transform-origin:0 0;white-space:pre;font-size:18px;line-height:25px;letter-spacing:-.015em;will-change:transform}
+.rubin-ai .ra-plus{width:24px;height:24px;color:#17191b}
+.rubin-ai .ra-mic{width:32px;height:32px;color:#17191b}
+.rubin-ai .ra-send{width:48px;height:48px;background:#141414}
+.rubin-ai .ra-composer.is-morphing .ra-plus{left:24px}
+.rubin-ai .ra-composer.is-morphing .ra-mic{right:76px}
+.rubin-ai .ra-composer.is-morphing .ra-send{right:12px}
+/* Stacked: controls and the chat demo become two separate black cards. */
+@media(max-width:1200px){
+ .rubin-ai{padding:80px 32px}
+ .rubin-ai h2#ra-title{width:auto;margin:0 0 48px;font-size:clamp(40px,7vw,92px);line-height:1}
+ .rubin-ai .ra-fit{height:auto}
+ .rubin-ai .ra-block{position:relative;width:auto;height:auto;display:flex;flex-direction:column;gap:12px;background:none;overflow:visible;transform:none}
+ .rubin-ai .ra-controls{display:flex;flex-direction:column;gap:28px;padding:32px 24px 36px;background:
+   radial-gradient(ellipse 95% 85% at -8% 20%, rgb(224 17 25 / .45), transparent 70%),
+   radial-gradient(ellipse 80% 95% at 108% 85%, rgb(224 17 25 / .32), transparent 72%),
+   #101012}
+ .rubin-ai .ra-copy,.rubin-ai .ra-tabs,.rubin-ai .ra-model-cta,.rubin-ai .ra-window,.rubin-ai .ra-composer-slot,.rubin-ai .ra-logo{position:relative;left:auto;top:auto;width:auto;transform:none}
+ .rubin-ai .ra-copy,.rubin-ai .ra-lead,.rubin-ai .ra-sub{width:100%}
+ .rubin-ai .ra-lead{font-size:28px;line-height:1}
+ .rubin-ai .ra-tabs{flex-wrap:nowrap}
+ .rubin-ai .ra-window{height:360px;background:#101012}
+ .rubin-ai .ra-motion{height:100%}
+ .rubin-ai .ra-composer-slot,.rubin-ai .ra-composer{width:100%}
+ .rubin-ai .ra-logo{position:absolute;top:48px;left:50%;transform:translateX(-50%)}
+ .rubin-ai .ra-composer-slot{position:absolute;left:24px;right:24px;top:auto;bottom:28px;width:auto}
+}
+/* Lead matches the payment card titles, which step down at the same width. */
+@media(max-width:899px){
+ .rubin-ai .ra-lead{font-size:26px}
+}
+@media(max-width:760px){
+ .rubin-ai{padding:64px 20px}
+ .rubin-ai .ra-composer-slot{left:16px;right:16px;bottom:16px}
+ .rubin-ai .ra-composer{height:auto;min-height:56px;gap:10px;padding:10px 10px 10px 16px}
+ .rubin-ai .ra-composer-text,.rubin-ai .ra-morph-text span{font-size:16px;line-height:22px}
+ .rubin-ai .ra-plus{width:22px;height:22px}
+ .rubin-ai .ra-mic{width:24px;height:24px}
+ .rubin-ai .ra-send{width:40px;height:40px}
+ .rubin-ai .ra-composer.is-morphing .ra-plus{left:16px}
+ .rubin-ai .ra-composer.is-morphing .ra-mic{right:60px}
+ .rubin-ai .ra-composer.is-morphing .ra-send{right:10px}
+}

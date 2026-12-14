@@ -1,0 +1,297 @@
+/* Vault, artboard 1728. White field, black cards. The bar chart keeps its blue series. */
+.rubin-vault {
+  --rv-blue: #3058a8;
+  background: #fff;
+  color: #1c1c1c;
+  color-scheme: light;
+  padding: 80px max(32px, calc((100% - 1540px) / 2)) 100px;
+  font: 400 16px/20px "RR Opague TRIAL", Arial, sans-serif;
+  font-synthesis: none;
+}
+html:not([data-theme="light"]) .rubin-vault,
+html[data-theme="light"] .rubin-vault { background-color: #fff; color: #1c1c1c; }
+.rv-inner { width: min(1540px, 100%); margin: 0 auto; }
+.rv-heading { margin: 0 0 75px 132px; text-align: left; }
+.rubin-vault .rv-heading h2 {
+  max-width: none;
+  margin: 0;
+  color: #e01119;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 100px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.rubin-vault .rv-heading > p {
+  max-width: none;
+  margin: 24px 0 0;
+  color: #1c1c1c;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.24px;
+}
+.rv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 502fr) minmax(0, 515fr) minmax(0, 503fr);
+  grid-template-rows: 501px 166px;
+  grid-template-areas: "calculator chart proof" "sources chart cta";
+  gap: 10px;
+}
+.rv-card {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #101012;
+  color: #fff;
+  color-scheme: dark;
+  padding: 40px;
+}
+.rubin-vault .rv-card h3,
+.rubin-vault .rv-card:not(.rv-chart) h3,
+.rubin-vault .rv-chart h3 {
+  margin: 0;
+  color: #fff;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.24px;
+}
+.rubin-vault .rv-card p { margin: 0; color: #fff; font-size: 16px; line-height: 20px; letter-spacing: -0.24px; }
+
+.rv-calculator {
+  grid-area: calculator;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 160% 140% at -8% 118%, rgb(255 140 98 / .07) 0%, rgb(224 17 25 / .13) 30%, rgb(224 17 25 / .04) 68%, transparent 100%),
+    #101012;
+}
+.rv-amount-control { margin: 48px 0 0; }
+.rv-amount-field { display: flex; align-items: baseline; gap: 10px; border: 0; padding: 0; }
+.rubin-vault .rv-amount-field input {
+  width: auto;
+  min-width: 1ch;
+  max-width: none;
+  flex: 0 0 auto;
+  field-sizing: content;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  font: 700 60px/1 "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  letter-spacing: 0;
+}
+.rubin-vault .rv-amount-field > span {
+  color: #fff;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.rv-slider { --rv-fill: 49.9%; display: block; width: 100%; height: 24px; margin: 16px 0 0; padding: 0; appearance: none; background: transparent; cursor: pointer; }
+.rv-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 0; background: #fff; }
+.rv-slider::-moz-range-track { height: 4px; border-radius: 0; background: #fff; }
+.rv-slider::-moz-range-progress { height: 4px; background: #fff; }
+.rv-slider::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -10px; border: 0; border-radius: 50%; background: #fff; }
+.rv-slider::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; }
+.rv-range-labels { display: flex; justify-content: space-between; margin-top: 4px; color: #85898c; font-size: 12px; line-height: 12px; letter-spacing: 0; }
+.rv-calculation { margin-top: 40px; }
+.rv-label { display: block; color: #fff; font-size: 16px; line-height: 20px; letter-spacing: -0.24px; }
+.rubin-vault .rv-total,
+.rubin-vault .rv-calculation .rv-gain { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; color: #e01119; }
+.rv-gain output, .rv-total output {
+  color: #e01119;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.rubin-vault .rv-gain > span, .rubin-vault .rv-total > span {
+  color: #e01119;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.rv-notes { margin-top: auto; padding-top: 28px; }
+.rubin-vault .rv-calculation p:not(.rv-gain),
+.rubin-vault .rv-calculator .rv-risk { color: #fff; font-size: 16px; line-height: 20px; letter-spacing: -0.24px; }
+.rv-calculation strong { font-weight: 400; color: #fff; }
+
+.rv-chart {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 150% 130% at 88% 108%, rgb(255 140 98 / .06) 0%, rgb(224 17 25 / .12) 32%, rgb(224 17 25 / .035) 70%, transparent 100%),
+    #101012;
+}
+.rubin-vault .rv-chart h3 { font-size: 24px; font-weight: 700; line-height: 24px; letter-spacing: -0.24px; }
+.rubin-vault .rv-chart-top > p { margin-top: 40px; color: #fff; font-size: 16px; line-height: 20px; }
+.rv-bars { --rv-bar-max: 210px; flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 20px; position: relative; margin-top: 20px; padding: 0; }
+.rv-chart-grid { position: absolute; inset: auto 0 36px; height: var(--rv-bar-max); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.rv-chart-grid i { display: block; height: 1px; background: rgba(140,168,188,.09); }
+.rv-bar-column { display: flex; flex-direction: column; align-items: center; position: relative; width: 178px; flex: none; }
+.rv-axis-top, .rv-axis-zero { position: absolute; left: 0; font-size: 12px; line-height: 1; color: #85898c; }
+.rv-axis-top { top: -18px; }
+.rv-axis-zero { bottom: -16px; }
+.rv-bar-value { font-size: 16px; font-variant-numeric: normal; white-space: nowrap; color: #c9ccd4; margin-bottom: 12px; }
+.rv-bar { position: relative; width: 100%; border-radius: 0; border: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; min-height: 0; }
+.rv-bar--start { height: calc(var(--rv-bar-max, 250px) * var(--rv-start-ratio, .384615)); background: linear-gradient(180deg, #6b7480, #474e58); }
+.rv-bar--end { height: calc(var(--rv-bar-max, 250px) * var(--rv-end-ratio, .468838)); background: linear-gradient(155deg, #ff8c62, #e01119 45%, #800820); box-shadow: 0 -20px 70px #e0111918; }
+.rv-bar-profit { position: absolute; inset: 0 0 auto; height: 17.964%; border-bottom: 1px dashed rgba(255,255,255,.35); background: rgba(140,168,188,.13); border-radius: 0; }
+.rv-bar-caption { margin-top: 14px; min-height: 20px; font-size: 14px; color: #b7bac3; white-space: nowrap; }
+.rubin-vault .rv-chart .rv-chart-note { margin-top: 24px; color: #fff; font-size: 16px; line-height: 20px; letter-spacing: -0.24px; }
+
+.rv-sources { grid-area: sources; display: flex; flex-direction: column; }
+.rv-source-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 30px 0 0; list-style: none; }
+.rv-source-list li {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rv-proof { grid-area: proof; padding: 242px 40px 40px; }
+.rv-proof-art {
+  position: absolute;
+  left: calc(291 / 503 * 100%);
+  top: -98px;
+  width: calc(280 / 503 * 100%);
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.rv-proof-copy { position: relative; z-index: 1; max-width: 280px; }
+.rubin-vault .rv-proof-copy h3 { margin-bottom: 20px; }
+.rubin-vault .rv-proof-copy p { max-width: none; }
+.rv-text-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.24px;
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,.45);
+  text-underline-offset: 4px;
+}
+.rv-text-link:hover { color: #fff; text-decoration-color: #fff; }
+
+.rv-cta {
+  grid-area: cta;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 40px;
+  background:
+    radial-gradient(ellipse 190% 220% at -12% 140%, rgb(255 140 98 / .08) 0%, rgb(224 17 25 / .14) 34%, rgb(224 17 25 / .04) 72%, transparent 100%),
+    #101012;
+}
+.rubin-vault .rv-cta p { margin-top: 8px; font-size: 16px; line-height: 20px; }
+.rv-cta-art {
+  position: absolute;
+  left: calc(313 / 502 * 100%);
+  top: calc(33 / 166 * 100%);
+  width: calc(300 / 502 * 100%);
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+.rv-button, html .rubin-vault .rv-button, html[data-theme="light"] .rubin-vault .rv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  height: 48px;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 28px;
+  border-radius: 0;
+  background: #e01119;
+  color: #fff;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: none;
+}
+html .rubin-vault .rv-button:hover,
+html[data-theme="light"] .rubin-vault .rv-button:hover { background: #101012; color: #fff; transform: none; }
+.rubin-vault :is(a,input):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.rv-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (min-width: 1181px) {
+  .rv-calculator, .rv-chart, .rv-proof { padding: 0; }
+  .rv-calculator h3, .rv-amount-control, .rv-calculation, .rv-notes,
+  .rv-chart h3, .rv-chart-top > p, .rv-total, .rv-bars, .rv-chart-note,
+  .rv-proof-copy { position: absolute; }
+  .rv-calculator h3 { left: 40px; top: 40px; }
+  .rv-amount-control { left: 40px; top: 112px; width: 423px; margin: 0; }
+  .rv-slider { width: 422px; margin-top: 15px; }
+  .rv-calculation { left: 40px; top: 275px; width: 423px; margin: 0; }
+  .rv-notes { left: 40px; top: 417px; width: 423px; margin: 0; padding: 0; }
+  .rv-chart h3 { left: 40px; top: 40px; }
+  .rubin-vault .rv-chart-top > p { left: 40px; top: 104px; margin: 0; }
+  .rubin-vault .rv-total { left: 40px; top: 140px; margin: 0; }
+  .rv-bars { left: 40px; right: 40px; top: 243px; width: auto; height: 320px; margin: 0; }
+  .rubin-vault .rv-chart .rv-chart-note { left: 40px; top: 593px; width: 435px; margin: 0; }
+  .rv-proof-copy { left: 40px; top: 242px; width: 320px; max-width: none; }
+  .rubin-vault .rv-proof .rv-proof-copy h3 { margin: 0 0 20px; }
+  .rv-cta h3, .rubin-vault .rv-cta p { position: static; width: auto; max-width: 422px; }
+  html .rubin-vault .rv-proof .rv-button { position: static; margin-top: 28px; }
+}
+@media (max-width: 1180px) {
+  .rubin-vault { padding: 64px 32px 80px; }
+  .rv-heading { margin: 0 0 40px; }
+  .rubin-vault .rv-heading h2 { font-size: clamp(44px, 7vw, 72px); line-height: 1.05; }
+  .rubin-vault .rv-heading > p { font-size: 20px; line-height: 26px; }
+  .rv-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-template-areas: "calculator chart" "sources chart" "proof cta"; gap: 12px; }
+  .rv-proof { padding: 32px 28px; min-height: 420px; }
+  .rv-proof-art { top: 0; left: auto; right: -20px; width: 220px; }
+  .rv-chart { min-height: 560px; }
+  .rv-amount-field input, .rv-gain output, .rv-total output { font-size: 44px; }
+  .rubin-vault .rv-proof .rv-proof-copy h3 { margin: 0 0 20px; }
+}
+@media (max-width: 760px) {
+  .rubin-vault { padding: 56px 20px 72px; }
+  /* «Зарабатывайте» is the longest heading word; it must fit the column down to 320px. */
+  .rubin-vault .rv-heading h2 { font-size: clamp(30px, 9.4vw, 44px); }
+  .rv-desktop { display: none; }
+  .rv-bar-column { flex: 1 1 0; width: auto; min-width: 0; max-width: 178px; }
+  .rv-amount-field { flex-wrap: wrap; }
+  .rv-grid { grid-template-columns: 1fr; grid-template-areas: "calculator" "chart" "sources" "proof" "cta"; }
+  .rv-card { padding: 28px 24px; }
+  .rv-proof { min-height: 0; padding: 28px 24px 32px; }
+  .rv-proof-art { float: right; position: relative; top: auto; right: auto; width: clamp(120px, 42%, 220px); margin: -52px -44px 12px 12px; }
+  .rv-chart { min-height: 520px; }
+  .rv-bars { --rv-bar-max: 200px; min-height: 240px; }
+  .rv-amount-field input, .rv-gain output, .rv-total output { font-size: 40px; }
+  .rubin-vault .rv-amount-field > span, .rubin-vault .rv-gain > span, .rubin-vault .rv-total > span { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .rv-button, .rv-text-link { transition: none; } }

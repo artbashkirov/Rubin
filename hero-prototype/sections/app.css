@@ -1,0 +1,155 @@
+/* App section, artboard 1728. Card is 1540 × 796, white page in both themes. */
+.rubin-app,
+html[data-theme] .rubin-app {
+  background: #fff;
+  color: #1c1c1c;
+}
+.rubin-app {
+  font-family: "RR Opague TRIAL", Arial, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  padding: 56px 20px 72px;
+}
+.ap-inner { width: min(1540px, 100%); margin: 0 auto; }
+.ap-title {
+  margin: 0 0 40px 132px;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 1.087;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "ss06" 1;
+  color: #1c1c1c;
+}
+.ap-card {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px 0;
+  background: #faf9f6;
+}
+.ap-copy { max-width: 487px; }
+.ap-card-title {
+  margin: 0;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.24px;
+}
+.ap-features {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.24px;
+}
+.ap-features li + li { margin-top: 8px; }
+.ap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 20px;
+  padding: 0 28px;
+  background: #101012;
+  color: #fff;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ap-btn:hover { background: #e01119; }
+.ap-btn:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 3px; }
+/* Scanning only makes sense from another screen. */
+.ap-qr { display: none; }
+.ap-ios {
+  margin: 16px 0 0;
+  color: #b0b1b4;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.24px;
+}
+.ap-ios a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ap-ios a:hover { color: #8a8b8e; }
+.ap-device {
+  width: min(340px, 78%);
+  aspect-ratio: 448 / 600;
+  margin: 40px auto 0;
+  overflow: hidden;
+}
+.ap-device-body { position: relative; aspect-ratio: 448 / 928; }
+.ap-device img { position: absolute; display: block; max-width: none; }
+.ap-frame { inset: 0; width: 100%; height: 100%; }
+/* The frame's display is transparent; the screen sits under it with a 1px overlap. */
+.ap-screen {
+  left: calc(22 / 448 * 100%);
+  top: calc(18 / 928 * 100%);
+  width: calc(404 / 448 * 100%);
+  height: calc(891 / 928 * 100%);
+}
+
+@media (min-width: 700px) {
+  .rubin-app { padding: 64px 32px 88px; }
+  .ap-card { padding: 56px 48px 0; }
+}
+@media (min-width: 700px) and (max-width: 760px) {
+  .rubin-app { padding-inline: 20px; }
+}
+
+/* Two columns keep the frame proportions: percentage padding and margins
+   resolve against the card width, so 1540 lands on the exact frame.
+   The QR block stays where the frame has it; copy grows upwards. */
+@media (min-width: 1100px) {
+  .ap-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: calc(174 / 1540 * 100%) 0 calc(65 / 1540 * 100%) calc(132 / 1540 * 100%);
+  }
+  .ap-copy { width: min(487px, calc(658 / 1408 * 100% - 40px)); max-width: none; }
+  .ap-card-title { font-size: 32px; }
+  .ap-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 172px;
+    height: 172px;
+    margin: calc(105 / 1408 * 100%) 0 0 -9px;
+    background: transparent;
+  }
+  .ap-qr img {
+    display: block;
+    width: 132px;
+    height: 132px;
+    padding: 16.5px;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .ap-device {
+    position: absolute;
+    left: calc(790 / 1540 * 100%);
+    top: 0;
+    width: calc(487 / 1540 * 100%);
+    aspect-ratio: auto;
+    margin: calc(69 / 1540 * 100%) 0 0;
+    overflow: visible;
+  }
+}
+
+/* Exact frame once the 1540 column fits: side inset 94 at 1728. */
+@media (min-width: 1604px) {
+  .rubin-app { padding: 100px max(32px, calc((100% - 1540px) / 2)); }
+  .ap-inner { width: 1540px; }
+  .ap-title { margin: 0 0 100px 132px; font-size: 92px; line-height: 100px; }
+  .ap-card { height: 796px; }
+}
+@media (max-width: 1200px) {
+  .ap-title { margin-left: 0; }
+}

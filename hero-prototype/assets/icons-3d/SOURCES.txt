@@ -1,0 +1,32 @@
+Generated with built-in image_gen on 2026-11-30.
+Style reference: existing assets/builders/plata-peso-reference.webp.
+Official SBP source verified: https://sbp.nspk.ru/
+Original SVG: https://sbp.nspk.ru/storage/settings/common/logo_mobile/5e648604-f95d-472d-afe2-33b856f345ed.svg
+The official mark is used as geometry reference for hero-sbp.png, re-rendered in silver.
+
+Shared prompt: isolated small 3D website icon matching Plata, silver/chrome slightly frosted front planes, softly rounded bevels, subtle warm blush and cold silver reflections, modest depth, nearly frontal slight three-quarter perspective, transparent background, no ground/shadow/glow.
+Subjects:
+network-access: trading monitor with three candlesticks
+network-nodes: four rounded cubes connected by thick rods
+network-bridge: compact sculptural bridge connecting two endpoints
+hero-pairs: two overlapping Bitcoin/Ethereum coins
+hero-leverage: sculptural 5× characters
+hero-sbp: preserve exact official three-triangle ribbon geometry, shallow extrusion, silver monochrome
+
+Network access received an additional background-extraction pass removing white haze while preserving the object.
+
+SBP received two additional image_gen alpha cleanup passes: exact geometry preserved, remove white residual haze outside metal and fully clear the three triangular apertures. Final source exec-cf50f7c8-b13d-4c71-8fa2-1786745b5c35.png.
+
+2026-11-30 revision: built-in image_gen. Silver front planes and soft muted red reflection on right match approved rubin-star-soft-red-v6-soft-edges.png. No orange/blue/purple. Created builders-business storefront, builders-engine processor. Revised hero-pairs to ONE large BTC coin; hero-leverage to dominant 5 with × at lower right approximately 30% its height. Transparent background, square canvas. Sources: {'exec-089b89cc-ec2a-48a0-b4dc-30d571450d5a.png': 'builders-business.png', 'exec-02c8cb04-aa07-4012-8a56-0cc0fb91221e.png': 'builders-engine.png', 'exec-b31c9b58-7e1f-49cf-a0dd-32aecc93a4e6.png': 'hero-pairs.png', 'exec-ffbc6f0e-f9d0-4fc5-a4bb-9ccb53b8c260.png': 'hero-leverage.png'}
+
+2026-11-30 — network-access, network-nodes, network-bridge, hero-sbp recolored using built-in imagegen. Color reference: final-cta/rubin-star-soft-red-v6-soft-edges.png. Prompt: Preserve exact shape and perspective; satin silver front with muted rose-red reflections on right side matching star; remove orange/gold/blue/purple. Clean transparent alpha, no glow or shadow. Bridge and SBP received a second background-extraction pass to remove haze and restore open holes.
+network-access.png <- /Users/abashkirov/.codex/generated_images/01a2296e-814e-7572-a78a-b96e823fe2f0/exec-a9c4c524-f43e-4005-bd42-7bb9f1eb5dbd.png
+network-nodes.png <- /Users/abashkirov/.codex/generated_images/01a2296e-814e-7572-a78a-b96e823fe2f0/exec-cd6a4fad-1bac-4fc8-bd0c-365c9ad38a53.png
+network-bridge.png <- /Users/abashkirov/.codex/generated_images/01a2296e-814e-7572-a78a-b96e823fe2f0/exec-e5cbde6b-9882-47f0-bdc2-080b3e95e05b.png
+hero-sbp.png <- /Users/abashkirov/.codex/generated_images/01a2296e-814e-7572-a78a-b96e823fe2f0/exec-c2e22977-78ea-4034-8aec-b243a6fd621d.png
+
+Builders v2 2026-11-30: user replaces storefront with FIVE-point cast-metal star, convex front. Processor now nearly sharp-square machined body, eight narrow straight pins per edge. Built-in imagegen, approved six-point star as COLOR-only reference. Silver+muted ruby, transparent. Sources exec-5295ac45-b3cf-4311-8f22-7ba8aa3cb7cc.png / exec-03f63c1e-2c97-471a-9552-65da2531824e.png.
+
+2026-11-30 builders-business-v3-faceted.png: precise-object-edit via built-in imagegen of previous five-point star. Explicit replacement of domed face with raised central apex and ten flat triangular planes, crisp radial ridges and valleys. Preserve silver+muted pink color, five-point outline, upright composition. Transparent. Source exec-c0b601fc-c7d2-4d26-996c-71c98f63237a.png. Canonical builders-business.png not replaced pending review.
+
+2026-11-30 builders-business-v5-tilted.png: built-in imagegen precise-object-edit of faceted v3 with accepted chip as camera/material reference. Keep ten flat triangular facets, rotate~15deg yaw and~5deg tilt to reveal right thickness; same silver/rose, transparent. Source exec-55b5f09e-dea4-4ee2-9625-c62e18a9f911.png. Canonical not changed.

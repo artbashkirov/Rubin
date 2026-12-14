@@ -1,0 +1,67 @@
+:root { --page-background: var(--brand-dark, #101012); color-scheme: dark; }
+html[data-theme="light"] { --page-background: #f4f6f8; color-scheme: light; }
+/* The transition veil follows the destination section in both themes. */
+.page-flash { background: var(--page-background); }
+.nav__actions { display: flex; align-items: center; gap: 16px; pointer-events: auto; }
+.theme-switch { display: flex; padding: 3px; gap: 2px; border: 1px solid #ffffff2b; border-radius: 100px; background: #121212a6;  pointer-events: auto; }
+.theme-switch button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; color: #bcbcc1; background: transparent; cursor: pointer; transition: background .2s, color .2s; }
+.theme-switch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-switch button[aria-pressed="true"] { background: #f3efe8; color: #1c1c1c; }
+.theme-switch button:hover { color: #fff; background: #ffffff24; }
+.theme-switch button[aria-pressed="true"]:hover { color: #1c1c1c; background: #fff; }
+.theme-switch button:focus-visible { outline: 2px solid #8ca8bc; outline-offset: 4px; }
+@media (min-width: 1281px) and (max-width: 1500px) { .nav__mid { gap: 12px; font-size: 15px; } .nav__actions { gap: 10px; } }
+@media (max-width: 1280px) { .nav__mid { display: none; } }
+@media (max-width: 600px) { .nav__actions { gap: 0; } .theme-switch { position: absolute; right: 0; top: 50px; } }
+@media (prefers-reduced-motion: reduce) { .theme-switch button { transition: none; } }
+
+/* Light theme: white, a derived Cold tint, and a deliberate dark AI chapter.
+   White/Dark/Blue/Navy are brand swatches; #f4f6f8 is a light Cold tint. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --page-background: #f4f6f8;
+  --theme-ink: #1c1c1c;
+  --theme-muted: #62636a;
+  --theme-line: #dce1e7;
+}
+html[data-theme="light"] body { background: #fff; color: #1c1c1c; }
+html[data-theme="light"] :is(.showcase, .rubin-network) {
+  color-scheme: light;
+  background-color: #f4f6f8;
+  color: #1c1c1c;
+}
+html[data-theme="light"] .rubin-vault {
+  background-color: #fff;
+  color: #1c1c1c;
+}
+/* Retain the existing dark chat, blue bubbles and soft mesh glow. */
+html[data-theme="light"] .rubin-ai {
+  color-scheme: dark;
+  background-color: var(--surface-dark-blue, #0e1119);
+  color: #f4f4f4;
+}
+/* The opening photo and terminal media retain their own photographic contrast. */
+html[data-theme="light"] .nav { color: #fff; }
+html[data-theme="light"] .nav__cta { background: #fff; color: #101012; }
+html[data-theme="light"] .copy :is(h1,p) { color: #fff; }
+html[data-theme="light"] .hero-status { color: rgb(255 255 255 / .72); }
+
+/* Terminal */
+html[data-theme="light"] .showcase__divider { background: #dce1e7; }
+html[data-theme="light"] .feature__meta { color: #64656a; }
+html[data-theme="light"] .feature__rule { background: #85858a; }
+html[data-theme="light"] .feature__headline { color: #1c1c1c; }
+html[data-theme="light"] .feature__text { color: #5e5f64; }
+
+/* Network: preserve the transparent animated geometry and its depth of field. */
+html[data-theme="light"] .rubin-network .rn-step { color: #6e7178; }
+html[data-theme="light"] .rubin-network .rn-step-body { color: #636a76; }
+html[data-theme="light"] .rubin-network .rn-step.active { color: #1c1c1c; }
+html[data-theme="light"] .rubin-network .rn-step.active .rn-step-body { color: #525964; }
+html[data-theme="light"] .rubin-network .rn-step:hover:not(.active) { color: #3b465a; }
+html[data-theme="light"] .rubin-network .rn-step:hover:not(.active) .rn-step-body { color: #5e6778; }
+html[data-theme="light"] .rubin-network .rn-track { background: #c7cbd1; }
+html[data-theme="light"] .rubin-network .rn-track > span { background: linear-gradient(90deg,#8ca8bc,#3058a8 55%,#182c58); }
+html[data-theme="light"] .rubin-network button:focus-visible { outline-color: #3058a8; }
+html[data-theme="light"] .rubin-network .rn-sharp { filter: invert(1); }
+html[data-theme="light"] .rubin-network .rn-glow { filter: invert(1) blur(2.5px); }

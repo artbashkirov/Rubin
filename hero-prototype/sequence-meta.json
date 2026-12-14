@@ -1,0 +1,9 @@
+{
+  "count": 117,
+  "startIndex": 0,
+  "reverse": false,
+  "start": "frame-0000 = L05 master photo (cafe)",
+  "end": "frame-0116 = last sequence frame (approved)",
+  "unused_tail": "frame-0117 … frame-0143 remain on disk, not scrubbed",
+  "order": "chronological ascending"
+}

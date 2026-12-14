@@ -1,0 +1,718 @@
+@font-face {
+  font-family: "RR Opague TRIAL";
+  src: url("../assets/landing/rropaguetrial-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RR Opague TRIAL";
+  src: url("../assets/landing/rropaguetrial-medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root { --fold: 100vh; }
+
+body {
+  margin: 0;
+  background: var(--brand-dark, #101012);
+  color: #fff;
+  font-family: "RR Opague TRIAL", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-scroll {
+  position: relative;
+  height: calc(2 * var(--fold));
+}
+
+.hero-pin {
+  position: sticky;
+  top: 0;
+  height: var(--fold);
+  width: 100%;
+  overflow: hidden;
+  background: var(--brand-dark, #101012);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  opacity: var(--hero-end-fade, 1);
+}
+
+/* Multi film grain: 1.1 px / 88% density / 7% opacity.
+   A separate static texture preserves all source image detail. */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url("./assets/hero/film-grain.svg?v=multi-1") repeat;
+  background-size: 140.8px 140.8px;
+  opacity: calc(.07 * var(--hero-copy-fade, 1) * var(--hero-end-fade, 1));
+}
+
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--hero-end-fade, 1);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0) 28%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.55) 78%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+/* Распад терминала (hero-explode.js): над canvas, под scrim — стык с кадром 116 без скачка */
+.hero-explode {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.hero-explode.is-active {
+  visibility: visible;
+}
+
+.hero-explode__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+
+.hero-explode__base,
+.hero-explode__group {
+  position: absolute;
+}
+
+.hero-explode__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
+.hero-explode__base {
+  inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+}
+
+.hero-explode__group {
+  transform-style: preserve-3d;
+}
+
+.hero-explode__slab {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-explode__part {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.hero-explode__face,
+.hero-explode__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--slab-radius, 0);
+}
+
+.hero-explode__face {
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+/* Торец: тёмный, почти в цвет панели; первый слой за лицом светлее — кромка */
+.hero-explode__layer {
+  background: #0c0d0e;
+  transform: translateZ(calc(var(--slab-depth, 0px) * var(--k) * -1));
+}
+
+.hero-explode__layer--rim {
+  background: #2e3033;
+}
+
+/* Белая вспышка перехода в section 2 — поверх всего, вне pin */
+.page-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-status {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 4;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+/* Persistent navigation lives outside the hero animation. */
+.nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  /* края — как у контента секции 2 (.showcase padding 40 + .showcase__inner 1648) */
+  width: min(1648px, calc(100% - 80px));
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.nav a {
+  pointer-events: auto;
+}
+
+.nav__logo {
+  display: block;
+  width: 139.214px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.nav__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nav__mid {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 36px;
+  background: #fff;
+  color: #000414;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Прокрутка букв (кнопка и пункты меню): каждая буква — окно в строку (line-height 1.4), под буквой её копия.
+   На hover буквы по очереди уезжают вверх, у кнопки стрелка переходит справа налево; назад буквы — без анимации */
+.roll__inner {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.roll__label {
+  display: inline-flex;
+}
+
+.roll__char {
+  display: inline-block;
+  height: 1.4em;
+  overflow: hidden;
+}
+
+/* top, а не transform: на transform Chrome растрирует буквы отдельными слоями и они встают неровно */
+.roll__track {
+  display: block;
+  position: relative;
+  top: 0;
+}
+
+.roll__track > span {
+  display: block;
+  height: 1.4em;
+}
+
+.roll__space {
+  white-space: pre;
+}
+
+.roll__arrow {
+  display: inline-block;
+  white-space: nowrap;
+  transition:
+    width 0.3s cubic-bezier(0.33, 1, 0.68, 1),
+    margin 0.3s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.3s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.roll__arrow--in {
+  width: 0;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.roll__arrow--out {
+  width: 1.4em;
+  margin-left: 0.7em;
+}
+
+@media (hover: hover) {
+  .roll:hover .roll__arrow--in {
+    width: 1.4em;
+    margin-right: 0.7em;
+    opacity: 1;
+    transform: none;
+  }
+
+  .roll:hover .roll__arrow--out {
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll .roll__track,
+  .roll .roll__arrow {
+    transition: none;
+  }
+}
+
+/* Left-aligned opening composition, based on the 1728px Figma hero. */
+.copy {
+  position: absolute;
+  /* Same centred 1600px container and fluid gutters as the navigation. */
+  left: max(32px, 5.5vw, calc((100% - 1600px) / 2));
+  top: clamp(144px, 20.2vh, 240px);
+  width: min(612px, 42vw);
+  z-index: 5;
+  text-align: left;
+  pointer-events: none;
+  opacity: calc(var(--hero-copy-fade, 1) * var(--hero-end-fade, 1));
+}
+.copy h1 {
+  margin: 0;
+  font-size: var(--type-hero);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.0556em;
+  color: #fff;
+}
+.copy p {
+  max-width: 553px;
+  margin: 28px 0 0;
+  font-size: var(--type-lead);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
+}
+.copy__features {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 18px 16px;
+  padding: 0;
+  margin: 32px 0 0;
+  list-style: none;
+  color: #fff;
+  font-size: var(--type-lead);
+  line-height: 1.2;
+}
+.copy__features li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 8px 20px 8px 8px;
+  border: 1px solid rgb(255 255 255 / .24);
+  border-radius: 16px;
+  background: rgb(255 255 255 / .10);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.copy__features li:last-child { grid-column: 1 / -1; }
+.copy__features img { display: block; width: 40px; height: 40px; object-fit: contain; flex: 0 0 40px; }
+
+/* Секция 2 — терминал по фрагментам (артборд 1728) */
+.showcase {
+  position: relative;
+  background: #0b0b0c;
+  color: #f4f4f4;
+  color-scheme: dark;
+  padding: 120px max(32px, 5.5vw);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.showcase__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.showcase__title {
+  max-width: 1000px;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.4px;
+}
+
+.showcase__stories {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  margin-top: 40px;
+}
+
+.showcase__row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.showcase__divider {
+  position: absolute;
+  width: 1px;
+  background: rgba(244, 244, 244, 0.2);
+  pointer-events: none;
+}
+
+.showcase__divider--1 {
+  top: 2px;
+  bottom: -4px;
+  left: calc((100% - 80px) / 3 + 17.333px);
+}
+
+.showcase__divider--2 {
+  top: 2px;
+  bottom: -4px;
+  left: calc((100% - 80px) / 3 * 2 + 58.667px);
+}
+
+.showcase__divider--3 {
+  top: 4px;
+  bottom: -48px;
+  left: calc((100% - 40px) / 2 + 18px);
+}
+
+.feature {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.feature__num {
+  flex: 0 0 24px;
+}
+
+.feature__rule {
+  flex: 0 0 32px;
+  height: 1px;
+  background: #888;
+}
+
+.feature__pause {
+  height: var(--feature-pause);
+}
+
+.feature--leverage { --feature-pause: 88px; }
+.feature--spot { --feature-pause: 8px; }
+.feature--orders { --feature-pause: 56px; }
+.feature--news { --feature-pause: 8px; }
+.feature--tv { --feature-pause: 48px; }
+
+.feature__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature--news .feature__copy {
+  max-width: 484px;
+}
+
+.feature__headline {
+  min-height: 40px;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 39.6px;
+  letter-spacing: -0.24px;
+}
+
+.feature--orders .feature__headline {
+  min-height: 80px;
+}
+
+.feature__text {
+  color: #aaa;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.feature__fragment {
+  padding-top: 28px;
+}
+
+.feature__media {
+  position: relative;
+  aspect-ratio: 522.667 / 286;
+  overflow: hidden;
+  border-radius: 8.509px;
+  background: #0b1112;
+}
+
+.showcase__row--info .feature__media {
+  aspect-ratio: 804 / 286;
+  border-radius: 13.2px;
+}
+
+.feature__media img,
+.feature__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .nav__mid {
+    display: none;
+  }
+}
+
+/* Мобайл (≤950, как в hero.js): статичный первый экран без скролл-секвенции, секция 2 в одну колонку */
+@media (max-width: 950px) {
+  .hero-scroll {
+    height: auto;
+  }
+
+  .hero-pin {
+    position: relative;
+  }
+
+  .nav {
+    width: calc(100% - 48px);
+    height: 38px;
+  }
+
+  /* 44 рядом с кнопкой на 390 оставляет 6 px — логотип меньше */
+  .nav__logo {
+    width: 113.9px;
+    height: 36px;
+  }
+
+  /* кнопка: текст 13, без стрелки и прокрутки букв */
+  .nav__cta {
+    font-size: 13px;
+  }
+
+  .nav__cta .roll__arrow {
+    display: none;
+  }
+
+  .nav__cta.roll:hover .roll__track {
+    top: 0;
+    transition: none;
+  }
+
+  .copy {
+    left: 24px;
+    right: 24px;
+    top: auto;
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: 560px;
+  }
+  .copy h1 { font-size: var(--type-hero); line-height: 1.05; }
+  .copy p { margin-top: 16px; font-size: var(--type-lead); line-height: 1.3; }
+  .copy__features { gap: 10px; margin-top: 20px; font-size: var(--type-ui); }
+  .copy__features li { padding: 6px 12px 6px 6px; border-radius: 12px; }
+  .copy__features img { width: 32px; height: 32px; flex-basis: 32px; }
+
+  .showcase {
+    padding: 80px 32px;
+  }
+
+  .showcase__title {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.32px;
+  }
+
+  .showcase__stories {
+    gap: 48px;
+    margin-top: 32px;
+  }
+
+  .showcase__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 48px;
+  }
+
+  .showcase__divider,
+  .feature__pause {
+    display: none;
+  }
+
+  .feature {
+    flex: none;
+  }
+
+  .feature__headline,
+  .feature--orders .feature__headline {
+    min-height: 0;
+    font-size: 28px;
+    line-height: 31px;
+    letter-spacing: -0.28px;
+  }
+
+  .feature__text {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .feature__fragment {
+    padding-top: 12px;
+  }
+}
+
+/* адресная строка мобильных браузеров: первый экран — по видимой высоте */
+@supports (height: 100svh) {
+  @media (max-width: 950px) {
+    :root {
+      --fold: 100svh;
+    }
+  }
+}
+
+/* Keep section gutters aligned with the agent section at every breakpoint. */
+@media (min-width: 951px) and (max-width: 1000px) {
+  .showcase { padding: 80px 32px; }
+}
+@media (max-width: 760px) {
+  .showcase { padding: 64px 24px; }
+}
+
+@media (min-width: 951px) {
+  .stage__scrim { background: linear-gradient(90deg, rgb(0 0 0 / .38), transparent 65%); }
+}
+@media (max-width: 360px) {
+  .copy { left: 18px; right: 18px; bottom: 24px; }
+  .copy__features { gap: 8px; font-size: var(--type-caption); }
+}
+
+/* Mobile opening: portrait and copy; the persistent header owns the CTA. */
+.copy__description--mobile { display:none; }
+@media (max-width:950px) {
+  .hero-scroll { padding-bottom:0; }
+  .hero-pin { height:max(640px,var(--fold)); overflow:visible; }
+  .hero-pin .stage__scrim { background:linear-gradient(180deg, rgb(0 0 0 / .12) 0%, transparent 35%, rgb(0 0 0 / .15) 48%, rgb(0 0 0 / .66) 70%, rgb(0 0 0 / .82) 100%); }
+  .hero-pin .copy { left:50%; right:auto; width:calc(100% - 48px); max-width:560px; transform:translateX(-50%); bottom:calc(40px + env(safe-area-inset-bottom,0px)); text-align:center; }
+  .hero-pin .copy h1 { font-size:var(--type-hero); line-height:1.04; }
+  .copy .copy__description--desktop { display:none; }
+  .copy .copy__description--mobile { display:block; max-width:330px; margin:16px auto 0; }
+  .hero-pin .copy__features { position:static; transform:none; width:100%; height:auto; margin:20px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; align-items:center; font-size:12px; line-height:1.25; background:transparent; color:#fff; }
+  .hero-pin .copy__features li { display:flex; flex-direction:row; justify-content:center; gap:4px; width:auto; max-width:100%; min-height:40px; padding:5px 12px 5px 6px; border:1px solid rgb(255 255 255 / .24); border-radius:12px; background:rgb(255 255 255 / .10); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  .hero-pin .copy__features li:last-child { grid-column:auto; }
+  .hero-pin .copy__features img { width:28px; height:28px; flex-basis:28px; }
+  .hero-pin .copy__features span { min-width:0; overflow-wrap:break-word; }
+
+}
+@media (max-width:360px) {
+  .hero-pin .copy { width:calc(100% - 36px); }
+  .hero-pin .copy h1 { font-size:clamp(2rem,10vw,2.25rem); }
+  .hero-pin .copy__features { gap:6px; margin-top:16px; }
+  .hero-pin .copy__features li { padding-inline:5px 9px; }
+}
+
+/* Short phones keep the heading, supporting copy and chips below the face. */
+@media (max-width:950px) and (max-height:700px) {
+  .hero-pin { height:var(--fold); min-height:0; }
+  .hero-pin .copy { bottom:calc(24px + env(safe-area-inset-bottom,0px)); }
+  .hero-pin .copy .copy__description--mobile { margin-top:12px; }
+  .hero-pin .copy__features { margin-top:16px; }
+}
+
+/* Anchors land on the section boundary, keeping its own surface behind the
+   translucent header. Short section insets still need space for their heading. */
+#earn.rubin-vault { padding-top:96px; }
+@media (max-width:1000px) {
+  #agent.rubin-ai { padding-top:96px; }
+}
+@media (max-width:950px) {
+  #terminal.showcase { padding-top:96px; }
+}
+@media (max-width:760px) {
+  #press.rubin-press, #faq.rubin-faq, #own-exchange.rubin-builders { padding-top:96px; }
+}
+@media (max-width:700px) {
+  #network.rubin-network { padding-top:96px; }
+}
+
+/* Updated desktop artboard: copy sits in the newly opened lower-left area. */
+@media (min-width: 951px) {
+  .hero-pin .copy { top: auto; bottom: clamp(32px, 5.5vh, 64px); }
+}

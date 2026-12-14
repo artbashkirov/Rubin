@@ -1,0 +1,173 @@
+/* Payments section, artboard 1728. Inner column is 1540. */
+.pay {
+  background: #fff;
+  color: #1c1c1c;
+  font-family: "RR Opague TRIAL", Arial, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  padding: 64px 32px 88px;
+}
+.pay-inner { width: min(1540px, 100%); margin: 0 auto; }
+.pay h2 {
+  margin: 0 0 40px;
+  max-width: 11em;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "ss06" 1;
+}
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pay-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #faf9f6;
+  min-width: 0;
+}
+.pay-card--wide { grid-column: 1 / -1; }
+.pay-visual {
+  position: relative;
+  width: 78%;
+  margin: 6% auto 0;
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+.pay-visual img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+@media (hover: hover) and (min-width: 901px) {
+  .pay-card:has(.pay-btn:hover) .pay-visual img {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pay-visual img { transition: none; }
+  .pay-card:has(.pay-btn:hover) .pay-visual img { transform: none; }
+}
+.pay-visual--card img,
+.pay-visual--sbp img {
+  left: calc(-55 / 520 * 100%);
+  top: calc(-62 / 520 * 100%);
+  width: calc(628 / 520 * 100%);
+  height: calc(628 / 520 * 100%);
+}
+.pay-visual--wallet img {
+  left: calc(-63 / 520 * 100%);
+  top: calc(-18 / 520 * 100%);
+  width: calc(556 / 520 * 100%);
+  height: calc(556 / 520 * 100%);
+}
+.pay-copy { padding: 28px 8% 36px; }
+.pay-copy h3 {
+  margin: 0;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.24px;
+}
+.pay-copy p {
+  margin: 16px 0 0;
+  max-width: 42em;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.24px;
+}
+.pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 20px;
+  padding: 0 28px;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+.pay-btn--red { background: #e01119; }
+.pay-btn--red:hover { background: #101012; }
+.pay-btn--dark { background: #101012; }
+.pay-btn--dark:hover { background: #e01119; }
+.pay a:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .pay-card--wide {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.86fr) 1.14fr;
+    align-items: center;
+  }
+  .pay-card--wide .pay-visual { width: 72%; margin: 28px auto; }
+  .pay-card--wide .pay-copy { padding: 36px 8% 36px 0; }
+}
+
+@media (max-width: 899px) {
+  .pay { padding: 56px 24px 72px; }
+  .pay-grid { grid-template-columns: 1fr; }
+  .pay h2 { font-size: clamp(36px, 10vw, 52px); }
+  .pay-copy h3 { font-size: 26px; }
+}
+@media (max-width: 760px) {
+  .pay { padding-inline: 20px; }
+}
+
+/* Exact frame once the 1540 column fits: side inset 94 at 1728. */
+@media (min-width: 1604px) {
+  .pay { padding: 80px max(32px, calc((100% - 1540px) / 2)) 120px; }
+  .pay-inner { width: 1540px; }
+  .pay h2 {
+    width: 1007px;
+    max-width: none;
+    margin: 0 6px 100px auto;
+    font-size: 92px;
+    line-height: 100px;
+  }
+  .pay-grid { column-gap: 40px; row-gap: 38px; }
+  .pay-card { display: block; aspect-ratio: 1; }
+  .pay-card--wide { display: block; aspect-ratio: 1540 / 457; }
+  .pay-visual {
+    position: absolute;
+    left: calc(92 / 750 * 100%);
+    top: calc(-98 / 750 * 100%);
+    width: calc(520 / 750 * 100%);
+    margin: 0;
+  }
+  .pay-card--wide .pay-visual {
+    left: calc(92 / 1540 * 100%);
+    top: calc(-32 / 457 * 100%);
+    width: calc(520 / 1540 * 100%);
+    margin: 0;
+  }
+  .pay-copy {
+    position: absolute;
+    left: calc(92 / 750 * 100%);
+    top: calc(462 / 750 * 100%);
+    width: calc(487 / 750 * 100%);
+    padding: 0;
+  }
+  .pay-card--wide .pay-copy {
+    left: calc(790 / 1540 * 100%);
+    top: calc(132 / 457 * 100%);
+    width: calc(487 / 1540 * 100%);
+    padding: 0;
+  }
+  .pay-copy h3 { font-size: 32px; line-height: 32px; }
+  .pay-copy p { margin-top: 20px; font-size: 16px; line-height: 20px; }
+  .pay-btn { margin-top: 20px; }
+}

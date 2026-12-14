@@ -1,0 +1,52 @@
+/* Shared brand Dark field; the chat retains its independent light. */
+.showcase,
+.rubin-network {
+  background-color: var(--brand-dark, #101012);
+}
+.rubin-ai {
+  background-color: var(--surface-dark-blue, #0e1119);
+  overflow: clip;
+  padding-bottom: 180px;
+}
+.rubin-ai .ra-demo {
+  position: relative;
+  isolation: isolate;
+}
+.rubin-ai .ra-demo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -12px -84px -90px -76px;
+  background:
+    radial-gradient(ellipse 38% 39% at 80% 74%, rgb(140 168 188 / .30) 0%, rgb(140 168 188 / .12) 36%, transparent 74%),
+    radial-gradient(ellipse 54% 61% at 83% 56%, rgb(48 88 168 / .50) 0%, rgb(24 44 88 / .30) 47%, transparent 76%),
+    radial-gradient(ellipse 42% 57% at 17% 37%, rgb(126 88 177 / .27) 0%, rgb(24 44 88 / .18) 47%, transparent 77%),
+    radial-gradient(ellipse 54% 34% at 51% 80%, rgb(48 88 168 / .25) 0%, transparent 78%);
+  filter: blur(34px);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+}
+.rubin-ai .ra-window {
+  border-color: rgb(140 168 188 / .14);
+}
+/* Rebalance the shared gap instead of adding two full section paddings. */
+@media (max-width: 1000px) {
+  .rubin-ai { padding-bottom: 150px; }
+}
+@media (max-width: 760px) {
+  .rubin-ai { padding-bottom: 120px; }
+  .rubin-ai .ra-demo::before {
+    inset: 0 -46px -58px;
+    filter: blur(26px);
+    opacity: .85;
+  }
+}
+
+/* Fade every edge of the light field before its paint box ends. */
+.rubin-ai .ra-demo::before {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+  mask-composite: intersect;
+}

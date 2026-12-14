@@ -1,0 +1,327 @@
+/* Landing-wide tweaks loaded LAST so #id.class rules win over per-section CSS.
+   1) Desktop rhythm: ~200px between sections (100px block padding each side),
+      ~100px from a section heading to its content block.
+   2) Scroll reveal: elements fade/rise in as they enter the viewport.
+   3) Section title line-height lock to terminal reference (LH = 1).
+   4) One font-smoothing for the whole page (same as section headings). */
+
+/* Match heading face rendering everywhere — card leads/CTAs were still on
+   the browser default (auto) and looked heavier/crunchier on dark fills. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- 1. Desktop vertical rhythm ------------------------------------- */
+@media (min-width: 1025px) {
+  #terminal.showcase,
+  #agent.rubin-ai,
+  #payments.pay,
+  #earn.rubin-vault,
+  #press.rubin-press,
+  #network.rubin-network,
+  #app.rubin-app,
+  #faq.rubin-faq,
+  #trade.rubin-final-cta {
+    padding-block: 100px;
+  }
+
+  #trade.rubin-final-cta {
+    padding-top: 0;
+    padding-bottom: 200px;
+  }
+
+  /* Hero has no bottom padding, so the first section supplies the full 200. */
+  #terminal.showcase { padding-top: 200px; }
+
+  /* Star hangs into the FAQ padding; keep a clear gap above its tip. */
+  #faq.rubin-faq { padding-bottom: 200px; }
+
+  /* Heading -> content gap = 100px where the heading directly precedes it. */
+  #terminal-title,
+  #ra-title,
+  #pay-title,
+  #network-title { margin-bottom: 100px; }
+
+  #earn .rv-heading { margin-bottom: 100px; }
+  /* Press track uses margin-top:-12 for hover bleed → heading mb 112 = visual 100. */
+  #press .rp-heading { margin-bottom: 112px; }
+  #ap-title { margin-bottom: 100px; }
+}
+
+/* ---- 1a. Mobile vertical rhythm ------------------------------------- */
+/* hero.css / brand-surfaces force 96px top/bottom on several sections and
+   stack into a huge white band above the next heading (e.g. terminal→AI).
+   Lock one tighter rhythm; page gutter stays 20px. */
+@media (max-width: 760px) {
+  #terminal.showcase,
+  #terminal.terminal-features,
+  #agent.rubin-ai,
+  #payments.pay,
+  #earn.rubin-vault,
+  #press.rubin-press,
+  #network.rubin-network,
+  #app.rubin-app,
+  #faq.rubin-faq {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  #terminal.showcase,
+  #terminal.terminal-features {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #agent.rubin-ai,
+  #payments.pay,
+  #earn.rubin-vault,
+  #press.rubin-press,
+  #network.rubin-network,
+  #app.rubin-app,
+  #faq.rubin-faq {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Press cards: flush to the right screen edge; next card peeks from there. */
+  #press.rubin-press { padding-right: 0; }
+  #press .rp-heading,
+  #press .rp-playback { padding-right: 20px; }
+  #press .rp-track {
+    grid-auto-columns: calc(100vw - 20px);
+    gap: 12px;
+    padding-right: 20px;
+    scroll-padding-left: 20px;
+  }
+
+  /* AI cards: same right-edge flush; title keeps the 20px gutter. */
+  #agent.rubin-ai { padding-right: 0; }
+  #agent #ra-title { padding-right: 20px; }
+}
+
+/* ---- 1b. FAQ light overrides ---------------------------------------- */
+#faq.rubin-faq {
+  background: #fff;
+  background-image: none;
+  color: #1c1c1c;
+  color-scheme: light;
+}
+#faq #rq-title {
+  color: #e01119;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "ss06" 1;
+}
+/* On stacked widths the shared mobile heading scale wins over the desktop FAQ clamp. */
+@media (max-width: 1000px) {
+  #faq #rq-title { font-size: clamp(56px, 7vw, 70px); }
+}
+@media (max-width: 760px) {
+  #faq #rq-title { font-size: clamp(30px, 9.4vw, 56px); }
+}
+#faq .rq-item { border-bottom: 3px solid #1c1c1c; }
+#faq .rq-item summary { color: #1c1c1c; }
+#faq .rq-item summary:hover { color: #e01119; }
+#faq .rq-answer p { color: #1c1c1c; }
+#faq .rq-answer a { color: #1c1c1c; }
+
+/* Network: white outer shell (panel stays dark) — beat brand-surfaces */
+#network.rubin-network {
+  background: #fff;
+  color: #1c1c1c;
+  color-scheme: light;
+}
+/* theme.css light rules were written for a light panel; they paint step text
+   near-black and invert the star canvas — undo that inside the dark .rn-panel. */
+html[data-theme="light"] #network.rubin-network .rn-panel,
+html[data-theme="light"] #network.rubin-network .rn-step,
+html[data-theme="light"] #network.rubin-network .rn-step.active {
+  color: #fff;
+}
+html[data-theme="light"] #network.rubin-network .rn-step:not(.active) {
+  color: rgb(255 255 255 / .72);
+}
+html[data-theme="light"] #network.rubin-network .rn-step-body,
+html[data-theme="light"] #network.rubin-network .rn-step.active .rn-step-body,
+html[data-theme="light"] #network.rubin-network .rn-step:hover:not(.active) .rn-step-body {
+  color: rgb(255 255 255 / .72);
+}
+html[data-theme="light"] #network.rubin-network .rn-track {
+  background: rgb(133 137 140 / .4);
+}
+html[data-theme="light"] #network.rubin-network .rn-track > span {
+  background: #fff;
+}
+html[data-theme="light"] #network.rubin-network .rn-sharp {
+  filter: none;
+}
+html[data-theme="light"] #network.rubin-network .rn-glow {
+  filter: blur(2.5px);
+  opacity: .65;
+}
+
+/* Final CTA stays milky — beat brand-surfaces dark default */
+#trade.rubin-final-cta {
+  background: #faf9f6;
+  color: #1c1c1c;
+  color-scheme: light;
+}
+#trade #rf-title {
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-size: clamp(40px, 4.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1c1c1c;
+}
+#trade .rf-sub { color: #62636a; }
+#trade .rf-button {
+  background: #e01119;
+  color: #fff;
+}
+#trade .rf-button:hover { background: #101012; color: #fff; }
+
+/* ---- 1c. Section titles: match terminal LH=1 ------------------------ */
+#ra-title,
+#pay-title,
+#rv-title,
+#rp-title,
+#network-title,
+#ap-title,
+#rq-title {
+  line-height: 1 !important;
+}
+@media (min-width: 1604px) {
+  #pay-title,
+  #rv-title,
+  #rp-title,
+  #ap-title { line-height: 92px !important; }
+}
+
+/* ---- 2. Scroll reveal — deeper fade, softer rise -------------------- */
+html.reveal .rn-title,
+html.reveal #terminal-title,
+html.reveal #ra-title,
+html.reveal #pay-title,
+html.reveal #rv-title,
+html.reveal #rp-title,
+html.reveal #ap-title,
+html.reveal .ap-card-title,
+html.reveal #rq-title,
+html.reveal #rf-title,
+html.reveal .rf-sub,
+html.reveal .terminal-grid > li,
+html.reveal .pay-card,
+html.reveal .rv-card,
+html.reveal .rq-item,
+html.reveal .ap-card,
+html.reveal .rf-mark,
+html.reveal .rf-button {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1.05s cubic-bezier(.16, 1, .3, 1), transform 1.05s cubic-bezier(.16, 1, .3, 1);
+  will-change: opacity, transform;
+}
+
+html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #rp-title, #ap-title, .ap-card-title, #rq-title, #rf-title, .rf-sub, .terminal-grid > li, .pay-card, .rv-card, .rq-item, .ap-card, .rf-mark, .rf-button).is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal .rn-title,
+  html.reveal #terminal-title,
+  html.reveal #ra-title,
+  html.reveal #pay-title,
+  html.reveal #rv-title,
+  html.reveal #rp-title,
+  html.reveal #ap-title,
+  html.reveal .ap-card-title,
+  html.reveal #rq-title,
+  html.reveal #rf-title,
+  html.reveal .rf-sub,
+  html.reveal .terminal-grid > li,
+  html.reveal .pay-card,
+  html.reveal .rv-card,
+  html.reveal .rq-item,
+  html.reveal .ap-card,
+  html.reveal .rf-mark,
+  html.reveal .rf-button {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- 3. One section-heading face ------------------------------------- */
+/* Same Bold face, ss06 and antialiased at every width. Desktop size locked
+   to 92 (final CTA stays its own scale); stacked layouts share one clamp. */
+#headline,
+#terminal-title,
+#agent #ra-title,
+.rubin-ai h2#ra-title,
+#pay-title,
+#rv-title,
+.rubin-press #rp-title,
+#network-title,
+#network .rn-title,
+#ap-title,
+#faq #rq-title {
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "ss06";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 1001px) {
+  #headline,
+  #terminal-title,
+  #agent #ra-title,
+  .rubin-ai h2#ra-title,
+  #pay-title,
+  #rv-title,
+  .rubin-press #rp-title,
+  #network-title,
+  #network .rn-title,
+  #ap-title,
+  #faq #rq-title {
+    font-size: 92px;
+  }
+}
+@media (max-width: 1000px) {
+  #headline,
+  #terminal-title,
+  #agent #ra-title,
+  .rubin-ai h2#ra-title,
+  #pay-title,
+  #rv-title,
+  .rubin-press #rp-title,
+  #network-title,
+  #network .rn-title,
+  #ap-title,
+  #faq #rq-title {
+    font-size: clamp(56px, 7vw, 70px);
+    line-height: 1;
+  }
+}
+@media (max-width: 760px) {
+  #headline,
+  #terminal-title,
+  #agent #ra-title,
+  .rubin-ai h2#ra-title,
+  #pay-title,
+  #rv-title,
+  .rubin-press #rp-title,
+  #network-title,
+  #network .rn-title,
+  #ap-title,
+  #faq #rq-title {
+    font-size: clamp(30px, 9.4vw, 56px);
+  }
+}
