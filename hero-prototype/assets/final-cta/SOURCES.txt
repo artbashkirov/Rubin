@@ -1,0 +1,18 @@
+Rubin silhouette: brandbook/logos/mark.svg
+Style reference: https://www.kraken.com/ closing CTA, official 3D mark
+Generated with built-in ImageGen, 2026-11-30. Transparent PNG.
+Prompt: Exact six-point Rubin silhouette, long vertical spikes; silver extruded metal with bevels, satin face, polished edges, subtle icy-blue/lavender studio reflections, slight three-quarter tilt; no text or background.
+
+Soft red v4: imagegen edit of v3, red reflection saturation/intensity reduced approximately 55%; silver material, silhouette and lighting preserved. Desktop image 180px, tablet 160px, mobile 144px.
+
+Approved v5: imagegen edit of red v3 with requested 30% reduction in red reflection; user approved. File rubin-star-soft-red-v5.png.
+
+2026-11-30 v6-soft-edges: built-in image_gen edit of v5. Prompt: preserve exact silhouette, position, camera angle, thickness, and approved muted red/silver color. Reduce harsh white glints on narrow side faces; softly graduated satin reflections. Front face unchanged. Transparent background.
+
+2026-12-01 v7-ruby-glass: built-in image_gen edit of v6. Material/light reference: user attachment codex-clipboard-4a787cdf-db4f-4092-845c-e478830a91a1.png. Prompt: preserve six-point elongated silhouette, proportions, camera, extrusion and framing; change only material and lighting to translucent ruby red crystalline glass, irregular internal texture, scarlet transmitted edge highlights and crisp specular glints. Transparent PNG. Final: rubin-star-v7-ruby-glass.png.
+
+2026-12-01 v8-straight-glass: built-in image_gen precise-object-edit of v7. Prompt: remove broad sloping bevels and trapezoidal cross-sections; use flat parallel front/back faces and perpendicular constant-depth side walls with microscopic edge softening. Preserve elongated six-point silhouette, ruby color, internal glass texture and framing. Final: rubin-star-v8-straight-glass.png.
+
+2026-12-01 v9-section-only: built-in image_gen precise-object-edit directly from v7, NOT rejected v8. Prompt: change only trapezoidal ray cross-section to rectangular with perpendicular straight sidewalls; preserve v7 camera, silhouette, thickness, actual interior glass texture, dark ruby regions, localized red transmitted highlights and white glints. No relighting or material change. Final rubin-star-v9-section-only.png.
+
+2026-12-01 v11-reference-extended: built-in image_gen edit DIRECTLY of user original reference codex-clipboard-4a787cdf-db4f-4092-845c-e478830a91a1.png. Supersedes generated geometry attempts v7-v10. Prompt: lengthen only top and bottom ray tip distance from center about 65%, continuing existing axes; preserve four side rays, center, camera, extrusion cross-section, texture, red glass and lighting of original reference. Expand transparent canvas vertically. Final: rubin-star-v11-reference-extended.png.

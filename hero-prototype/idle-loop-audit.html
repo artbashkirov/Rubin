@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Rubin — idle loop regression</title>
+<style>body{margin:0;background:#191a1d;color:#fff;font:14px system-ui}nav{padding:10px;display:flex;gap:12px;align-items:center}button{padding:8px}iframe{display:block;width:1280px;height:720px;border:0}pre{white-space:pre-wrap;max-width:1280px}</style>
+<nav><button id="run">Проверить 8 циклов без ввода</button><button id="down">Вперёд</button><button id="back">Назад</button><output id="state">Загрузка</output></nav><pre id="report"></pre>
+<iframe src="./?qa=loop"></iframe>
+<script>
+const frame=document.querySelector('iframe'),state=document.querySelector('#state'),report=document.querySelector('#report');
+let video,rows=[],audit=false,wraps=0,poster=0,unreadyClears=0,lastTime=0,started=0,completed=false,phaseLast='',returns=0,pixelStats={samples:0,maxStep:0,maxWrapStep:0,blackFrames:0},previousPixels=null;
+frame.onload=()=>{
+ const w=frame.contentWindow,p=w.CanvasRenderingContext2D.prototype,draw=p.drawImage,fill=p.fillRect;
+ p.drawImage=function(source,...args){
+  const d=w.__heroDebug?.();
+  if(source instanceof w.HTMLVideoElement && source.src.includes('hero-idle')){
+   if(video!==source){ video=source; for(const event of ['seeking','seeked','waiting','playing'])video.addEventListener(event,()=>{if(audit)rows.push({event,t:video.currentTime,ready:video.readyState,seeking:video.seeking,phase:w.__heroDebug?.().phase});}); }
+  }
+  if(audit && d?.phase==='idle' && source instanceof w.HTMLImageElement && source.src.includes('frame-0000'))poster++;
+  return draw.call(this,source,...args);
+ };
+ p.fillRect=function(...args){if(audit && this.canvas.classList.contains('hero-canvas') && w.__heroDebug?.().phase==='idle' && video && (video.seeking||video.readyState<2))unreadyClears++; return fill.apply(this,args);};
+ const sample=document.createElement('canvas');sample.width=160;sample.height=90;const sc=sample.getContext('2d',{willReadFrequently:true});
+ function tick(){const d=w.__heroDebug?.();if(d && video){
+  if(audit && d.phase==='idle'){const hc=w.document.querySelector('.hero-canvas');sc.drawImage(hc,0,0,160,90);const px=sc.getImageData(0,0,160,90).data;let sum=0,delta=0;for(let i=0;i<px.length;i++){if(i%4===3)continue;sum+=px[i];if(previousPixels)delta+=Math.abs(px[i]-previousPixels[i]);}const mean=sum/(160*90*3),step=delta/(160*90*3);pixelStats.samples++;pixelStats.maxStep=Math.max(pixelStats.maxStep,step);if(video.currentTime<.2)pixelStats.maxWrapStep=Math.max(pixelStats.maxWrapStep,step);if(mean<3)pixelStats.blackFrames++;previousPixels=px;}
+
+  if(audit && d.phase==='idle' && phaseLast==='idle' && lastTime>4 && video.currentTime<.5)wraps++;
+  if(d.phase==='idle' && phaseLast && phaseLast!=='idle')returns++;
+  lastTime=video.currentTime;phaseLast=d.phase;
+  state.textContent=`${d.phase} · t=${video.currentTime.toFixed(2)} · loops=${wraps} · posters=${poster} · unready clears=${unreadyClears}`;
+  if(audit && ((wraps>=8 && !video.seeking && video.currentTime>.25) || performance.now()-started>60000)){
+    audit=false;completed=true;report.textContent=JSON.stringify({result:wraps>=8&&poster===0&&unreadyClears===0?'PASS':'FAIL',wraps,poster,unreadyClears,returns,pixelStats,events:rows},null,2);
+  }
+ }requestAnimationFrame(tick);}requestAnimationFrame(tick);
+};
+document.querySelector('#run').onclick=()=>{rows=[];wraps=poster=unreadyClears=0;started=performance.now();completed=false;previousPixels=null;pixelStats={samples:0,maxStep:0,maxWrapStep:0,blackFrames:0};audit=true;report.textContent='RUNNING';};
+document.querySelector('#down').onclick=()=>frame.contentWindow.dispatchEvent(new KeyboardEvent('keydown',{key:'PageDown',bubbles:true,cancelable:true}));
+document.querySelector('#back').onclick=()=>frame.contentWindow.scrollTo(0,0);
+</script>

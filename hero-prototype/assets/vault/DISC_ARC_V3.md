@@ -1,0 +1,9 @@
+# Disc arc v3: original geometry, silver material
+
+Built-in imagegen edit with transparent_background=true.
+Edit target: gmx-spring.png. Output: rubin-disc-arc-v3-silver.png.
+Source generation: /Users/abashkirov/.codex/generated_images/01a22956-decc-75f1-bcd1-82b864a16200/exec-6373ea48-2a5b-47f9-893f-1fe1a11d4795.png
+
+Prompt: Use case: precise-object-edit / material-only replacement. Edit this EXACT existing wide PNG of thin circular discs arranged as an open semicircular arch. STRICT GEOMETRY LOCK: preserve the identical number of discs, every disc silhouette, positions, orientation, tilt, perspective, overlap, spacing, relative sizes, original wide 1020:540 aspect ratio, and original cropping of the bottom discs. Preserve the central empty opening and original framing. Do NOT reinterpret this as petals, feathers, leaves, a flower, a fan or thick cushions. Change ONLY the dark navy material into refined SATIN SILVER METAL. Faces should be medium-light metallic silver, not white plastic, with visible subtle grey gradients and broad soft reflections. Keep all discs very thin and hard edged, with a precise visible narrow dark silver sidewall and tiny beveled rim. Add barely perceptible cold blue and blue-violet reflection gradients to metal, tiny amount around 5% color; no saturated blue areas, no red. Render genuine metal, not ceramic or rubber. Avoid inflated face surfaces. Transparent background with clean alpha around every disc and completely empty central opening. No backdrop, no noise, no glow, no extra object, no text. This is a restrained material recoloring; preserve the original geometry and composition exactly.
+
+Review: original arch composition and changing disc orientations retained; silver faces and thin dark side rims. Output alpha preserved as generated. At full source resolution minor blue/white edge fringe remains and should be assessed in context; no geometry post-processing applied.

@@ -1,0 +1,22 @@
+/* GMX-inspired split layout; native disclosures support keyboard and no-JS use. */
+.rubin-faq { padding:112px max(32px,5.5vw); background:var(--surface-dark-blue,#0e1119); color:#f7f7f8; color-scheme:dark; scroll-margin-top:100px; }
+.rq-inner { max-width:1600px; margin-inline:auto; display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:80px; align-items:start; }
+.rq-inner h2 { margin:0; font-family:"RR Opague TRIAL",Arial,sans-serif; font-size:var(--type-section); font-weight:500; line-height:1.02; letter-spacing:-.045em; }
+.rq-item { border-bottom:1px solid #ffffff26; }
+.rq-item:first-child { border-top:1px solid #ffffff26; }
+.rq-item summary { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:28px 0; font-size:var(--type-card); font-weight:400; line-height:1.25; letter-spacing:-.025em; cursor:pointer; list-style:none; }
+.rq-item summary::-webkit-details-marker { display:none; }
+.rq-item summary::marker { content:""; }
+.rq-item summary:hover { color:#becbd7; }
+.rq-icon { position:relative; width:24px; height:24px; flex:0 0 24px; }
+.rq-icon::before, .rq-icon::after { content:""; position:absolute; background:currentColor; top:11px; left:2px; width:20px; height:2px; border-radius:1px; }
+.rq-icon::after { transform:rotate(90deg); transition:transform .2s; }
+.rq-item[open] .rq-icon::after { transform:rotate(0); }
+.rq-answer { padding:0 52px 28px 0; max-width:760px; }
+.rq-answer p { margin:0; font-size:var(--type-body); line-height:1.5; color:#b0b1ba; letter-spacing:-.015em; }
+.rq-answer a { color:#f7f7f8; text-decoration:underline; text-decoration-color:#ffffff66; text-underline-offset:4px; }
+.rubin-faq :is(summary,a):focus-visible { outline:2px solid #8ca8bc; outline-offset:6px; border-radius:2px; }
+@media(max-width:1024px) { .rubin-faq { padding-block:88px; }.rq-inner { gap:48px; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); } }
+@media(max-width:760px) { .rubin-faq { padding:72px 24px; scroll-margin-top:136px; }.rq-inner { grid-template-columns:1fr; gap:40px; }.rq-item summary { padding:24px 0; gap:20px; }.rq-answer { padding-right:0; padding-bottom:24px; } }
+@media(max-width:360px) { .rubin-faq { padding-inline:18px; } }
+@media(prefers-reduced-motion:reduce) { .rq-icon::after { transition:none; } }

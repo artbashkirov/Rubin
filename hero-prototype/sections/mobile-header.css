@@ -1,0 +1,100 @@
+.mobile-menu-toggle,
+.mobile-cta-label { display: none; }
+
+.mobile-menu {
+  --menu-bg: #151518;
+  --menu-fg: #f4f4f4;
+  --menu-line: #ffffff24;
+  --menu-muted: #a4a4ac;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 20px 24px max(28px, env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+  font-family: inherit;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+}
+.mobile-menu[open] { display: flex; flex-direction: column; }
+.mobile-menu::backdrop {
+  background: rgb(16 16 18 / .5);
+
+}
+html[data-theme="light"] .mobile-menu {
+  --menu-bg: #151518;
+  --menu-fg: #f4f4f4;
+  --menu-line: #ffffff24;
+  --menu-muted: #d2d2d8;
+}
+.mobile-menu__top { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.mobile-menu__logo { display: block; width: 114px; height: 36px; }
+.mobile-menu__logo img { width: 100%; height: 100%; display: block; }
+html[data-theme="light"] .mobile-menu__logo img { filter: none; }
+.mobile-menu__close,
+.mobile-menu-toggle {
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.mobile-menu__close { display: flex; }
+.mobile-menu__close svg,
+.mobile-menu-toggle svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.mobile-menu__links { display: flex; flex-direction: column; margin: 32px 0; }
+.mobile-menu__links a {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--menu-line);
+  color: inherit;
+  font-size: var(--type-title);
+  line-height: 1.2;
+  text-decoration: none;
+}
+.mobile-menu__settings { margin-top: auto; padding-top: 16px; }
+.mobile-menu__theme-label { margin: 0 0 14px; color: var(--menu-muted); font-size: var(--type-caption); }
+.mobile-menu .theme-switch { position: static; width: fit-content; background: #242426; border-color: var(--menu-line); }
+.mobile-menu .theme-switch button { width: 44px; height: 44px; }
+html[data-theme="light"] .mobile-menu .theme-switch { background: #e8edf1; }
+html[data-theme="light"] .mobile-menu .theme-switch button { color: #62636a; }
+html[data-theme="light"] .mobile-menu .theme-switch button[aria-pressed="true"] { color: #1c1c1c; background: #fff; }
+.mobile-menu-toggle:focus-visible,
+.mobile-menu :is(a, button):focus-visible { outline: 2px solid #8ca8bc; outline-offset: 4px; }
+
+@media (max-width: 1500px) {
+  .mobile-menu-toggle { display: flex; }
+  .nav__actions { gap: 8px; }
+  .nav::before { bottom: -20px; }
+  html { scroll-padding-top: 88px; }
+}
+@media (max-width: 600px) {
+  .nav__logo { width: 101px; height: 32px; }
+  .nav__cta { height: 38px; padding: 0 18px; font-size: 14px; }
+  .nav__cta > .roll__inner { display: none; }
+  .mobile-cta-label { display: inline; }
+  .mobile-menu__logo { width: 101px; height: 32px; }
+}
+@media (max-width: 360px) {
+  .mobile-menu { padding-left: 18px; padding-right: 18px; }
+}
+
+/* Match Revolut's dark glass in both themes, retaining the page colours below. */
+.mobile-menu { color-scheme:dark; }
+html[data-theme="light"] .mobile-menu .theme-switch { background:rgb(255 255 255 / .12); border-color:var(--menu-line); }
+html[data-theme="light"] .mobile-menu .theme-switch button { color:#ddd; }
+html[data-theme="light"] .mobile-menu .theme-switch button[aria-pressed="true"] { background:#fff; color:#1c1c1c; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .mobile-menu::backdrop { background:#151820; } }

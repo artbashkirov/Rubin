@@ -16,167 +16,500 @@
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="./hero.css?v=hero-v5g" />
+    <link rel="stylesheet" href="./hero.css?v=forward-fragments-4" />
+    <link rel="stylesheet" href="./sections/agent.css?v=21">
+    <link rel="stylesheet" href="./sections/agent-drawer.css?v=2">
+    <link rel="stylesheet" href="./sections/payments.css?v=2">
+    <link rel="stylesheet" href="./sections/app.css?v=2">
+    <link rel="stylesheet" href="./sections/network.css?v=10">
+    <link rel="stylesheet" href="./sections/builders.css?v=6">
+    <link rel="stylesheet" href="./sections/polish.css?v=8">
+    <link rel="stylesheet" href="./sections/theme.css?v=7">
+    <link rel="stylesheet" href="./sections/header.css?v=8">
+    <link rel="stylesheet" href="./sections/press.css?v=12">
+    <link rel="stylesheet" href="./sections/final-cta.css?v=3">
+    <link rel="stylesheet" href="./sections/faq.css?v=2">
+    <link rel="stylesheet" href="./sections/footer.css?v=4">
+    <link rel="stylesheet" href="./sections/mobile-header.css?v=5">
+    <link rel="stylesheet" href="./sections/typography.css?v=8">
+    <link rel="stylesheet" href="./sections/brand-surfaces.css?v=8">
+  <link rel="stylesheet" href="./sections/interactions.css?v=3">
+    <link rel="stylesheet" href="./photo-hero.css?v=2">
+    <link rel="stylesheet" href="./sections/terminal.css?v=video-cover-3">
+    <link rel="stylesheet" href="./sections/vault.css?v=27">
+    <script src="./photo-loop.js" defer></script>
+    <script src="./photo-hero.js?v=source97" defer></script>
+    <script src="./sections/theme.js?v=2"></script>
+    <script src="./sections/header.js?v=8" defer></script>
   </head>
   <body class="is-revealed">
-    <section class="hero-scroll" aria-label="Hero">
-      <div class="hero-pin">
-        <canvas class="hero-canvas" aria-hidden="true"></canvas>
-        <div class="stage__scrim" aria-hidden="true"></div>
 
-        <header class="nav">
-          <a class="nav__logo" href="#" aria-label="Rubin">
-            <img src="../assets/landing/logo.svg" alt="Rubin" width="139" height="44" />
-          </a>
-          <nav class="nav__mid" aria-label="Основное">
-          <a class="roll" href="#terminal" aria-label="Терминал"><span class="roll__label">Терминал</span></a>
-          <a class="roll" href="#agent" aria-label="AI-агент"><span class="roll__label">AI-агент</span></a>
-          <a class="roll" href="#earn" aria-label="Доход"><span class="roll__label">Доход</span></a>
-          <a class="roll" href="#press" aria-label="О нас пишут"><span class="roll__label">О нас пишут</span></a>
-          <a class="roll" href="#network" aria-label="Надёжность"><span class="roll__label">Надёжность</span></a>
-          <a class="roll" href="#own-exchange" aria-label="Своя биржа"><span class="roll__label">Своя биржа</span></a>
+
+    <section class="hero-scroll photo-hero" aria-labelledby="headline">
+      <img class="landscape" src="../experiments/hero-realism/responsive-hero/assets/background-desert.webp?v=sand5" alt="" fetchpriority="high">
+      <img class="subject" src="../experiments/hero-realism/responsive-hero/assets/foreground-black-chair-v2.webp?v=chair7" alt="Девушка в наушниках работает за ноутбуком на террасе" width="992" height="941" fetchpriority="high">
+
+      <header class="masthead">
+        <a href="#" aria-label="Rubin — главная"><img class="photo-logo" src="../assets/landing/logo.svg" alt="" width="121" height="38"></a>
+        <nav class="desktop-nav" aria-label="Основное меню">
+          <a href="#terminal">Терминал</a>
+          <a href="#agent">AI-агент</a>
+          <a href="#earn">Доход</a>
+          <a href="#press">О нас пишут</a>
+          <a href="#network">Надёжность</a>
+        </nav>
+        <a class="header-cta" href="https://rubin.trade/">Начать торговлю</a>
+        <details class="photo-menu">
+          <summary aria-label="Меню"><span></span><span></span><span></span></summary>
+          <nav aria-label="Основное меню">
+            <a href="#terminal">Терминал</a>
+            <a href="#agent">AI-агент</a>
+            <a href="#earn">Доход</a>
+            <a href="#press">О нас пишут</a>
+            <a href="#network">Надёжность</a>
           </nav>
-          <a class="nav__cta roll" href="#trade" aria-label="Начать торговлю">
-            <span class="roll__inner">
-              <span class="roll__arrow roll__arrow--in" aria-hidden="true">→</span>
-              <span class="roll__label">Начать торговлю</span>
-              <span class="roll__arrow roll__arrow--out" aria-hidden="true">→</span>
-            </span>
-          </a>
-        </header>
+        </details>
+      </header>
+      <div class="photo-copy">
+        <h1 id="headline">Спокойный<br>вход в крипту</h1>
+        <p>Цифровые доллары за рубли, оплата зарубежных сервисов, торговля</p>
+        <a class="main-cta" href="https://rubin.trade/">Начать торговлю</a>
+      </div>
+      <div class="photo-tools">
+        <p class="cookie-note">Просматривая сайт, вы принимаете нашу Политику использования файлов cookie</p>
+        <select class="photo-variant" aria-label="Вариант фотографии">
+          <option value="desert-black">Пустыня · Чёрная</option>
+          <option value="desert-white">Пустыня · Белая</option>
+          <option value="sea-black">Море · Чёрная</option>
+          <option value="sea-white">Море · Белая</option>
+        </select>
+      </div>
+    </section>
 
-        <div class="copy">
-          <h1>Perp DEX-биржа на собственном L1</h1>
-          <p>Топовые пары, плечо до 5х и пополнение через СБП</p>
-          <div class="copy__chains">
-            <div class="copy__chains-track">
-              <div class="copy__chains-set">
-                <img src="../assets/landing/chains/polygon.svg" alt="Polygon" width="160" height="48" />
-                <img src="../assets/landing/chains/arbitrum.svg" alt="Arbitrum" width="165" height="48" />
-                <img src="../assets/landing/chains/zcash.svg" alt="Zcash" width="167" height="48" />
-                <img src="../assets/landing/chains/ethereum.svg" alt="Ethereum" width="144" height="48" />
-                <img src="../assets/landing/chains/gram.svg" alt="Gram" width="118" height="48" />
-              </div>
-              <div class="copy__chains-set" aria-hidden="true">
-                <img src="../assets/landing/chains/polygon.svg" alt="" width="160" height="48" />
-                <img src="../assets/landing/chains/arbitrum.svg" alt="" width="165" height="48" />
-                <img src="../assets/landing/chains/zcash.svg" alt="" width="167" height="48" />
-                <img src="../assets/landing/chains/ethereum.svg" alt="" width="144" height="48" />
-                <img src="../assets/landing/chains/gram.svg" alt="" width="118" height="48" />
-              </div>
+    <section class="showcase terminal-features" id="terminal" aria-labelledby="terminal-title">
+      <div class="terminal-content">
+        <h2 id="terminal-title">Всё для сделки на одном экране</h2>
+        <ul class="terminal-grid">
+          <li>
+            <div class="terminal-media">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/landing/section-terminal/frag-03-orders-poster.jpg"><img src="../assets/landing/section-terminal/frag-03-orders-loop.webp" loading="lazy" decoding="async" alt=""></picture>
+              <video poster="../assets/landing/section-terminal/frag-03-orders-poster.jpg" aria-label="Стакан и панель заявок в терминале Rubin" width="523" height="286" muted loop playsinline preload="metadata"><source src="../assets/landing/section-terminal/frag-03-orders.webm" type="video/webm"><source src="../assets/landing/section-terminal/frag-03-orders.mp4" type="video/mp4"></video></div>
+            <p>Заявки под вашу стратегию: рыночные и лимитные, стоп-лосс и тейк-профит — в одном терминале</p>
+          </li>
+          <li>
+            <div class="terminal-media">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/landing/section-terminal/frag-01-leverage-poster.jpg"><img src="../assets/landing/section-terminal/frag-01-leverage-loop.webp" loading="lazy" decoding="async" alt=""></picture>
+              <video poster="../assets/landing/section-terminal/frag-01-leverage-poster.jpg" aria-label="Окно настройки плеча в терминале Rubin" width="523" height="286" muted loop playsinline preload="metadata"><source src="../assets/landing/section-terminal/frag-01-leverage.webm" type="video/webm"><source src="../assets/landing/section-terminal/frag-01-leverage.mp4" type="video/mp4"></video></div>
+            <p>Плечо до 5× на кросс-марже: свободные средства обеспечивают все открытые позиции</p>
+          </li>
+          <li>
+            <div class="terminal-media">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/landing/section-terminal/frag-04-news-poster.jpg"><img src="../assets/landing/section-terminal/frag-04-news-loop.webp" loading="lazy" decoding="async" alt=""></picture>
+              <video poster="../assets/landing/section-terminal/frag-04-news-poster.jpg" aria-label="Лента новостей в терминале Rubin" width="804" height="286" muted loop playsinline preload="metadata"><source src="../assets/landing/section-terminal/frag-04-news.webm" type="video/webm"><source src="../assets/landing/section-terminal/frag-04-news.mp4" type="video/mp4"></video></div>
+            <p>Следите за новостями рядом со стаканом и графиком</p>
+          </li>
+          <li>
+            <div class="terminal-media">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/landing/section-terminal/frag-05-tv-poster.jpg"><img src="../assets/landing/section-terminal/frag-05-tv-loop.webp" loading="lazy" decoding="async" alt=""></picture>
+              <video poster="../assets/landing/section-terminal/frag-05-tv-poster.jpg" aria-label="Деловой телеканал в терминале Rubin" width="804" height="286" muted loop playsinline preload="metadata"><source src="../assets/landing/section-terminal/frag-05-tv.webm" type="video/webm"><source src="../assets/landing/section-terminal/frag-05-tv.mp4" type="video/mp4"></video></div>
+            <p>Смотрите деловые телеканалы Rubin TV прямо в торговом терминале</p>
+          </li>
+          <li>
+            <div class="terminal-media">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/landing/section-terminal/frag-02-spot-perps-poster.jpg"><img src="../assets/landing/section-terminal/frag-02-spot-perps-loop.webp" loading="lazy" decoding="async" alt=""></picture>
+              <video poster="../assets/landing/section-terminal/frag-02-spot-perps-poster.jpg" aria-label="Список рынков спота и перпов в терминале Rubin" width="523" height="286" muted loop playsinline preload="metadata"><source src="../assets/landing/section-terminal/frag-02-spot-perps.webm" type="video/webm"><source src="../assets/landing/section-terminal/frag-02-spot-perps.mp4" type="video/mp4"></video></div>
+            <p>Спот и перпы: торгуйте спотом и бессрочными контрактами с одного счёта</p>
+          </li>
+          <li>
+            <div class="terminal-media">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/landing/section-terminal/frag-06-balance-poster.jpg?v=bal4"><img src="../assets/landing/section-terminal/frag-06-balance-loop.webp?v=bal4" loading="lazy" decoding="async" alt=""></picture>
+              <video poster="../assets/landing/section-terminal/frag-06-balance-poster.jpg?v=bal4" aria-label="Пополнение, перевод, вывод и показатели баланса в терминале Rubin" width="523" height="286" muted loop playsinline preload="metadata"><source src="../assets/landing/section-terminal/frag-06-balance.webm?v=bal4" type="video/webm"><source src="../assets/landing/section-terminal/frag-06-balance.mp4?v=bal4" type="video/mp4"></video></div>
+            <p>Пополняйте, переводите и выводите рядом с заявкой: баланс, маржа и результат позиции</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+<section id="agent" class="rubin-ai" aria-labelledby="ra-title">
+  <div class="ra-shell">
+    <h2 id="ra-title">Торговля, покупка<br>и оплата — всё<br>в одном чате</h2>
+    <div class="ra-fit"><div class="ra-block">
+      <div class="ra-copy">
+        <p class="ra-lead">Спросите цену, проверьте позиции и поставьте заявку</p>
+        <p class="ra-sub">Подключите ChatGPT, Claude или Grok к счёту Rubin. Агент видит рынок и действует в заданных вами лимитах.</p>
+      </div>
+      <div class="ra-tabs" role="tablist" aria-label="Модели">
+        <button role="tab" aria-selected="true" id="ra-case-2" data-case="2" aria-controls="ra-panel" aria-label="ChatGPT"><img class="ra-mark" src="../assets/landing/model-icons/chatgpt.svg" alt=""></button>
+        <button role="tab" aria-selected="false" tabindex="-1" id="ra-case-1" data-case="1" aria-controls="ra-panel" aria-label="Claude"><img class="ra-mark" src="../assets/landing/model-icons/claude.svg" alt=""></button>
+        <button role="tab" aria-selected="false" tabindex="-1" id="ra-case-0" data-case="0" aria-controls="ra-panel" aria-label="Grok"><img class="ra-mark" src="../assets/landing/model-icons/grok.svg" alt=""></button>
+      </div>
+      <a class="ra-model-cta" href="https://code.rubin.trade/ai" target="_blank" rel="noopener">подключить chatgpt</a>
+      <div class="ra-window" id="ra-panel" role="tabpanel" aria-labelledby="ra-case-2">
+        <div class="ra-motion" aria-label="Демонстрация диалога"><div class="ra-world">
+          <div class="ra-bubble ra-question"></div>
+          <div class="ra-bubble ra-analysis"><span class="ra-analysis-text"></span></div>
+          <div class="ra-typing" aria-hidden="true"><span class="ra-dots"><i></i><i></i><i></i></span></div>
+          <div class="ra-answer"></div>
+        </div></div>
+        <div class="ra-stage">
+          <div class="ra-logo" aria-hidden="true">
+            <img class="ra-lockup" data-model="grok" src="../assets/landing/model-icons/grok-wordmark.svg" alt="">
+            <span class="ra-lockup" data-model="claude"><img src="../assets/landing/model-icons/claude.svg" alt=""><img src="../assets/landing/model-icons/claude-wordmark.svg" alt=""></span>
+            <img class="ra-lockup is-on" data-model="chatgpt" src="../assets/landing/model-icons/chatgpt-wordmark.svg" alt="">
+          </div>
+          <div class="ra-composer-slot">
+            <div class="ra-composer">
+              <svg class="ra-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <p class="ra-composer-text"></p>
+              <svg class="ra-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 11.5a5 5 0 0 0 10 0M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="ra-send" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 14V4M9 4 4.5 8.5M9 4l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
           </div>
         </div>
-
-        <p class="hero-status" hidden></p>
       </div>
-    </section>
+    </div></div>
+  </div>
+</section>
 
-    <section class="showcase" id="terminal" aria-labelledby="showcase-title">
-      <div class="showcase__inner">
-        <h2 class="showcase__title" id="showcase-title">Всё для сделки — на одном экране 03</h2>
+<section id="payments" class="pay" aria-labelledby="pay-title">
+  <div class="pay-inner">
+    <h2 id="pay-title">Платежи и<br>торговля в RUBIN</h2>
+    <div class="pay-grid">
+      <article class="pay-card">
+        <div class="pay-visual pay-visual--card">
+          <img src="./assets/payments/card.png" alt="" width="1024" height="1024" decoding="async">
+        </div>
+        <div class="pay-copy">
+          <h3>Карта для платежей<br>за рубежом</h3>
+          <p>Выпустите виртуальную карту за 2 минуты. Оплачивайте подписки и повседневные покупки за границей</p>
+          <a class="pay-btn pay-btn--red" href="https://rubin.trade/" target="_blank" rel="noopener noreferrer">подробнее о карте</a>
+        </div>
+      </article>
+      <article class="pay-card">
+        <div class="pay-visual pay-visual--wallet">
+          <img src="./assets/payments/wallet.png" alt="" width="1024" height="1024" decoding="async">
+        </div>
+        <div class="pay-copy">
+          <h3>Торговля с кошелька</h3>
+          <p>Подключите свой криптокошелёк или создайте новый по электронной почте. Ключи остаются у вас</p>
+          <a class="pay-btn pay-btn--dark" href="https://rubin.trade/" target="_blank" rel="noopener noreferrer">Начать торговлю</a>
+        </div>
+      </article>
+      <article class="pay-card pay-card--wide">
+        <div class="pay-visual pay-visual--sbp">
+          <img src="./assets/payments/sbp.png" alt="" width="1024" height="1024" decoding="async">
+        </div>
+        <div class="pay-copy">
+          <h3>Пополнение через СБП</h3>
+          <p>Покупайте цифровые доллары за рубли через приложение своего банка и пополняйте карту или торговый счёт</p>
+          <a class="pay-btn pay-btn--dark" href="https://rubin.trade/onramp" target="_blank" rel="noopener noreferrer">пополнить рублями</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-        <div class="showcase__stories">
-          <div class="showcase__row showcase__row--trade">
-            <span class="showcase__divider showcase__divider--1" aria-hidden="true"></span>
-            <span class="showcase__divider showcase__divider--2" aria-hidden="true"></span>
+<section class="rubin-vault" id="earn" aria-labelledby="rv-title">
+      <div class="rv-inner">
+        <header class="rv-heading">
+          <h2 id="rv-title">Зарабатывайте<br>вместе с Rubin</h2>
+          <p>Предоставляйте USDC для биржевой ликвидности<br class="rv-desktop"> и получайте свою долю результата.</p>
+        </header>
 
-            <article class="feature feature--leverage">
-              <div class="feature__meta">
-                <span class="feature__num">01</span>
-                <span class="feature__rule" aria-hidden="true"></span>
-                <span class="feature__category">Маржинальная торговля</span>
-              </div>
-              <div class="feature__pause" aria-hidden="true"></div>
-              <div class="feature__copy">
-                <h3 class="feature__headline">Плечо до 5×</h3>
-                <p class="feature__text">Кросс-маржа: свободные средства обеспечивают все открытые позиции</p>
-              </div>
-              <div class="feature__fragment">
-                <div class="feature__media">
-                  <video src="../assets/landing/section-terminal/frag-01-leverage.mp4" poster="../assets/landing/section-terminal/frag-01-leverage-poster.jpg" aria-label="Окно настройки плеча в терминале Rubin" width="523" height="286" muted loop playsinline preload="none"></video>                </div>
-              </div>
-            </article>
+        <div class="rv-grid">
+          <article class="rv-card rv-calculator">
+            <div class="rv-calc-top">
+              <h3>Рассчитайте результат</h3>
+            </div>
+            <div class="rv-amount-control">
+              <label class="rv-sr-only" for="rv-amount">Сумма для расчёта в USDC, от 100 до 50 000</label>
+              <div class="rv-amount-field"><input id="rv-amount" type="text" inputmode="decimal" autocomplete="off" value="25 000" aria-describedby="rv-calculation-note"><span>USDC</span></div>
+              <label class="rv-sr-only" for="rv-slider">Изменить сумму</label>
+              <input id="rv-slider" class="rv-slider" type="range" min="100" max="50000" step="10" value="25000" aria-valuetext="25 000 USDC">
+              <div class="rv-range-labels"><span>100</span><span>50 000</span></div>
+            </div>
+            <div class="rv-calculation">
+              <span class="rv-label">Результат за 3 месяца</span>
+              <p class="rv-gain"><output id="rv-profit" for="rv-amount rv-slider">+5 474,48</output><span> USDC</span></p>
+            </div>
+            <p id="rv-calculation-note" class="rv-notes">На основе примера участника: <strong>+21,9% за 3 месяца.</strong> Не прогноз. Доходность меняется, возможны убытки.</p>
+          </article>
 
-            <article class="feature feature--spot">
-              <div class="feature__meta">
-                <span class="feature__num">02</span>
-                <span class="feature__rule" aria-hidden="true"></span>
-                <span class="feature__category">Единый счёт</span>
-              </div>
-              <div class="feature__pause" aria-hidden="true"></div>
-              <div class="feature__copy">
-                <h3 class="feature__headline">Спот и перпы</h3>
-                <p class="feature__text">Торгуйте спотом и бессрочными контрактами с одного счёта</p>
-              </div>
-              <div class="feature__fragment">
-                <div class="feature__media">
-                  <video src="../assets/landing/section-terminal/frag-02-spot-perps.mp4" poster="../assets/landing/section-terminal/frag-02-spot-perps-poster.jpg" aria-label="Список рынков спота и перпов в терминале Rubin" width="523" height="286" muted loop playsinline preload="none"></video>                </div>
-              </div>
-            </article>
+          <article class="rv-card rv-sources">
+            <h3>Доход от работы биржи</h3>
+            <ul class="rv-source-list" aria-label="Источники результата">
+              <li>Маркет-мейкинг</li><li>Комиссии</li><li>Funding</li>
+            </ul>
+          </article>
 
-            <article class="feature feature--orders">
-              <div class="feature__meta">
-                <span class="feature__num">03</span>
-                <span class="feature__rule" aria-hidden="true"></span>
-                <span class="feature__category">Управление сделкой</span>
+          <article class="rv-card rv-chart" aria-labelledby="rv-chart-title">
+            <div class="rv-chart-top">
+              <h3 id="rv-chart-title">Начало и итог</h3>
+              <p>Сумма через 3 месяца</p>
+              <div class="rv-total"><output id="rv-total" for="rv-amount rv-slider">30 474,48</output><span> USDC</span></div>
+            </div>
+            <div class="rv-bars" role="img" aria-label="Пример: 25 000 USDC в начале, 30 474,48 USDC через три месяца" id="rv-chart-graphic">
+              <div class="rv-chart-grid" aria-hidden="true"><i></i><span class="rv-axis-top" id="rv-scale-label">65 000 USDC</span><i></i><i></i><i></i><i></i><span class="rv-axis-zero">0</span></div>
+              <div class="rv-bar-column rv-bar-column--start">
+                <span class="rv-bar-value" id="rv-start-label">25 000</span>
+                <div class="rv-bar rv-bar--start"></div>
+                <span class="rv-bar-caption">В начале</span>
               </div>
-              <div class="feature__pause" aria-hidden="true"></div>
-              <div class="feature__copy">
-                <h3 class="feature__headline">Заявки под вашу стратегию</h3>
-                <p class="feature__text">Рыночные и лимитные заявки, стоп-лосс и тейк-профит — в одном терминале</p>
+              <div class="rv-bar-column rv-bar-column--end">
+                <span class="rv-bar-value" id="rv-end-label">30 474,48</span>
+                <div class="rv-bar rv-bar--end"><div class="rv-bar-profit" aria-hidden="true"></div></div>
+                <span class="rv-bar-caption">Через 3 месяца</span>
               </div>
-              <div class="feature__fragment">
-                <div class="feature__media">
-                  <video src="../assets/landing/section-terminal/frag-03-orders.mp4" poster="../assets/landing/section-terminal/frag-03-orders-poster.jpg" aria-label="Стакан и панель заявок в терминале Rubin" width="523" height="286" muted loop playsinline preload="none"></video>                </div>
-              </div>
-            </article>
-          </div>
+            </div>
+            <p class="rv-chart-note">Исторический пример.<br>Показаны только начало и итог периода.</p>
+          </article>
 
-          <div class="showcase__row showcase__row--info">
-            <span class="showcase__divider showcase__divider--3" aria-hidden="true"></span>
+          <article class="rv-card rv-proof">
+            <img class="rv-proof-art" src="./assets/vault/shield-figma.png" alt="" width="1088" height="1445" loading="lazy">
+            <div class="rv-proof-copy">
+              <h3>Всё видно в сети</h3>
+              <p>Позиции и история операций открыты. Сверить их может любой: они записаны в сети, и код работает для всех одинаково.</p>
+              <a class="rv-button" href="https://rubin.trade/vault" target="_blank" rel="noopener noreferrer">Перейти в волт</a>
+            </div>
+          </article>
 
-            <article class="feature feature--news">
-              <div class="feature__meta">
-                <span class="feature__num">04</span>
-                <span class="feature__rule" aria-hidden="true"></span>
-                <span class="feature__category">Контекст рынка</span>
-              </div>
-              <div class="feature__pause" aria-hidden="true"></div>
-              <div class="feature__copy">
-                <h3 class="feature__headline">Новости рядом с рынком</h3>
-                <p class="feature__text">Следите за новостями рядом со стаканом и графиком</p>
-              </div>
-              <div class="feature__fragment">
-                <div class="feature__media">
-                  <video src="../assets/landing/section-terminal/frag-04-news.mp4" poster="../assets/landing/section-terminal/frag-04-news-poster.jpg" aria-label="Лента новостей в терминале Rubin" width="804" height="286" muted loop playsinline preload="none"></video>                </div>
-              </div>
-            </article>
-
-            <article class="feature feature--tv">
-              <div class="feature__meta">
-                <span class="feature__num">05</span>
-                <span class="feature__rule" aria-hidden="true"></span>
-                <span class="feature__category">Прямой эфир</span>
-              </div>
-              <div class="feature__pause" aria-hidden="true"></div>
-              <div class="feature__copy">
-                <h3 class="feature__headline">Rubin TV</h3>
-                <p class="feature__text">Смотрите деловые телеканалы прямо в торговом терминале</p>
-              </div>
-              <div class="feature__fragment">
-                <div class="feature__media">
-                  <video src="../assets/landing/section-terminal/frag-05-tv.mp4" poster="../assets/landing/section-terminal/frag-05-tv-poster.jpg" aria-label="Деловой телеканал в терминале Rubin" width="804" height="286" muted loop playsinline preload="none"></video>                </div>
-              </div>
-            </article>
-          </div>
+          <article class="rv-card rv-cta">
+            <h3>От 100 USDC</h3>
+            <p>Доля результата считается от переведённой суммы.</p>
+          </article>
         </div>
       </div>
     </section>
 
+
+<section id="press" class="rubin-press" aria-labelledby="rp-title">
+  <div class="rp-inner">
+    <div class="rp-heading">
+      <h2 id="rp-title">О нас пишут</h2>
+    </div>
+    <div id="rp-track" class="rp-track" role="group" aria-label="Публикации о Rubin">
+      <div class="rp-slot"><a class="rp-card" href="https://decenter.org/rubin/" target="_blank" rel="noopener noreferrer" aria-label="DeCenter: Rubin: зачем команда запустила собственный блокчейн вместо ещё одной криптобиржи — открыть публикацию">
+        <span class="rp-logo-slot"><img class="rp-logo" src="./assets/press/decenter.svg?v=2" alt="DeCenter" loading="lazy"></span>
+        <h3>Rubin: зачем команда запустила собственный блокчейн вместо ещё одной криптобиржи</h3>
+        <p>Об инфраструктуре Rubin и продуктах на её основе</p>
+        <div class="rp-meta"><span>Обзор / <time datetime="2026-07-14">14 июля 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+      </a></div>
+      <div class="rp-slot"><a class="rp-card" href="https://techbullion.com/russia-is-building-its-own-crypto-market-with-a-broker-clearing-and-a-depository/" target="_blank" rel="noopener noreferrer" aria-label="TechBullion: Россия строит собственный крипторынок — с брокером, клирингом и депозитарием — открыть публикацию">
+        <span class="rp-logo-slot"><img class="rp-logo" src="./assets/press/techbullion.svg" alt="TechBullion" loading="lazy"></span>
+        <h3>Россия строит собственный крипторынок — с брокером, клирингом и депозитарием</h3>
+        <p>Роман Прудников о будущем финансовой инфраструктуры</p>
+        <div class="rp-meta"><span>Колонка сооснователя / <time datetime="2026-09-22">22 сентября 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+      </a></div>
+      <div class="rp-slot"><a class="rp-card" href="https://vc.ru/crypto/3034556-podklyuchenie-ai-agenta-k-torgovle-na-kripto-birzhe" target="_blank" rel="noopener noreferrer" aria-label="vc.ru: Как подключить AI-агента к торговле на криптобирже — открыть публикацию">
+        <span class="rp-logo-slot"><img class="rp-logo" src="./assets/press/vc.svg" alt="vc.ru" loading="lazy"></span>
+        <h3>Как подключить AI-агента к торговле на криптобирже</h3>
+        <p>Опыт настройки и подключения агента к Rubin</p>
+        <div class="rp-meta"><span>Личный опыт / <time datetime="2026-07-19">19 июля 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+      </a></div>
+      <div class="rp-slot"><a class="rp-card" href="https://crypto.ru/rubin-trade/" target="_blank" rel="noopener noreferrer" aria-label="Crypto.ru: Криптовалютная биржа Rubin Trade — открыть публикацию">
+        <span class="rp-logo-slot"><img class="rp-logo rp-logo-crypto" src="./assets/press/crypto-ru.svg?v=2" alt="Crypto.ru" loading="lazy"></span>
+        <h3>Криптовалютная биржа Rubin Trade</h3>
+        <p>Обзор терминала, торговых инструментов и возможностей платформы</p>
+        <div class="rp-meta"><span>Обзор платформы</span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+      </a></div>
+      <div class="rp-slot"><a class="rp-card" href="https://altcoininvestor.com/rubin-blockchain-infrastructure/" target="_blank" rel="noopener noreferrer" aria-label="Altcoin Investor: Rubin строит блокчейн-инфраструктуру за пределами криптобиржи — открыть публикацию">
+        <span class="rp-logo-slot"><span class="rp-logo rp-logo-wordmark">Altcoin Investor</span></span>
+        <h3>Rubin строит блокчейн-инфраструктуру за пределами криптобиржи</h3>
+        <p>О собственной сети и технологиях для финансовых продуктов</p>
+        <div class="rp-meta"><span>Обзор инфраструктуры / <time datetime="2026-08-06">6 августа 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+      </a></div>
+    </div>
+    <div class="rp-playback" hidden>
+      <div class="rp-pages" role="group" aria-label="Слайды публикаций"></div>
+      <div class="rp-controls" hidden>
+        <button class="rp-prev" type="button" aria-label="Предыдущая публикация" aria-controls="rp-track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"/></svg></button>
+        <button class="rp-toggle" type="button" aria-controls="rp-track" aria-pressed="false" aria-label="Приостановить автопрокрутку публикаций">
+          <svg class="rp-pause-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 4h2.4v11H5zm5.6 0H13v11h-2.4z"/></svg>
+          <svg class="rp-play-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4.5 14 9 6 13.5z"/></svg>
+        </button>
+        <button class="rp-next" type="button" aria-label="Следующая публикация" aria-controls="rp-track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 12.5 10l-5 5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="network" class="rubin-network" aria-labelledby="network-title">
+  <div class="rn-inner">
+    <h2 class="rn-title" id="network-title">Своя сеть,<br>а не аренда чужой</h2>
+    <div class="rn-body">
+      <div class="rn-steps" aria-label="Как устроен Rubin">
+        <button class="rn-step active" data-step="0" aria-pressed="true">
+          <span class="rn-step-title">Доступ к бирже</span>
+          <span class="rn-step-reveal"><span class="rn-step-body">Торгуйте через терминал, мобильное приложение или AI-агента</span></span>
+          <span class="rn-track" aria-hidden="true"><span></span></span>
+        </button>
+        <button class="rn-step" data-step="1" aria-pressed="false">
+          <span class="rn-step-title">Сеть Rubin</span>
+          <span class="rn-step-reveal"><span class="rn-step-body">Здесь сводятся заявки и выполняются расчёты по сделкам</span></span>
+          <span class="rn-track" aria-hidden="true"><span></span></span>
+        </button>
+        <button class="rn-step" data-step="2" aria-pressed="false">
+          <span class="rn-step-title">Связи с другими сетями и данными</span>
+          <span class="rn-step-reveal"><span class="rn-step-body">Ввод и вывод активов, котировки и история операций</span></span>
+          <span class="rn-track" aria-hidden="true"><span></span></span>
+        </button>
+      </div>
+      <div class="rn-scene" role="img" aria-label="Заявки движутся по нитям. Камера раскрывает звезду сети Rubin и её связи с другими сетями.">
+        <canvas class="rn-glow" aria-hidden="true"></canvas>
+        <canvas class="rn-sharp" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="app" class="rubin-app" aria-labelledby="ap-title">
+  <div class="ap-inner">
+    <div class="ap-card">
+      <div class="ap-copy">
+        <h2 id="ap-title">Удобное приложение</h2>
+        <ul class="ap-features">
+          <li>Покупка USDC за рубли</li>
+          <li>Торговля с плечом бессрочными фьючерсами на BTC, ETH, SOL, HYPE, XRP, SUI</li>
+          <li>График, стакан и ваши позиции на одном экране</li>
+          <li>Доступ к Vault</li>
+        </ul>
+        <a class="ap-btn" href="https://play.google.com/store/apps/details?id=trade.ritbit.app&amp;hl=ru" target="_blank" rel="noopener noreferrer">скачать для android</a>
+      </div>
+      <div class="ap-qr"><img src="./assets/app/qr-google-play.svg" width="99" height="99" alt="QR-код для скачивания приложения Rubin в Google Play" loading="lazy" decoding="async"></div>
+      <p class="ap-ios">Приложение для iOS выпустим в ближайшее время</p>
+      <div class="ap-device" role="img" aria-label="Экран торговли BTC в приложении Rubin">
+        <div class="ap-device-body">
+          <img class="ap-screen" src="./assets/app/screen-trade.webp" width="724" height="1597" alt="" loading="lazy" decoding="async">
+          <img class="ap-frame" src="./assets/app/phone-frame.png" width="448" height="928" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="own-exchange" class="rubin-builders" aria-labelledby="rb-title">
+  <div class="rb-inner">
+    <header class="rb-intro">
+      <div><p class="rb-eyebrow">СВОЯ БИРЖА</p><h2 id="rb-title">Ваша биржа<br>на технологиях Rubin</h2></div>
+      <div class="rb-intro-side"><p>Запустите торговую платформу под своим брендом и получайте комиссию с торговли ваших пользователей</p><a class="rb-cta roll" href="https://code.rubin.trade/" target="_blank" rel="noopener noreferrer" aria-label="Создать свою биржу"><span class="roll__label" aria-hidden="true">Создать свою биржу</span></a></div>
+    </header>
+    <div class="rb-cards">
+      <article class="rb-card rb-role-card rb-role-card--you">
+        <img class="rb-role-icon" src="./assets/icons-3d/builders-business-v5-tilted.png" width="144" height="144" alt="" loading="lazy">
+        <div class="rb-role-copy"><h3>Ваш бизнес</h3><p>Ваш бренд, ваши пользователи и комиссия с торговли</p></div>
+      </article>
+      <article class="rb-card rb-role-card rb-role-card--rubin">
+        <img class="rb-role-icon" src="./assets/icons-3d/builders-engine.png?v=square-3" width="144" height="144" alt="" loading="lazy">
+        <div class="rb-role-copy"><h3>Технологии Rubin</h3><p>Торговый движок, ликвидность и расчёты</p></div>
+      </article>
+      <div class="rb-card rb-showcase" data-brand="nova" aria-label="Пример вашей биржи">
+        <div class="rb-stage" id="rb-demo" role="tabpanel" aria-labelledby="rb-tab-nova">
+          <div class="rb-browser">
+            <span class="rb-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="rb-address"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="7" width="8" height="6" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span class="rb-domain">nova.exchange</span><svg class="rb-browser-reload" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 5.5A5 5 0 1 0 13 9M12.5 2.5v3.5H9"/></svg></span>
+            <span class="rb-browser-demo">Демо</span>
+          </div>
+          <div class="rb-app-nav"><div class="rb-brand"><span class="rb-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="rb-logo-nova" d="m16 1 4 11 11 4-11 4-4 11-4-11L1 16l11-4Z"/><g class="rb-logo-orbit"><ellipse cx="16" cy="16" rx="14" ry="7" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="5"/></g><path class="rb-logo-atlas" d="M2 28 13 4h6l11 24h-8l-6-15-6 15Z"/></svg></span><strong class="rb-brand-name">NOVA</strong></div><span class="rb-market-label">BTC / USDC</span></div>
+          <div class="rb-mini-terminal">
+            <div class="rb-chart"><div class="rb-quote"><span>67 240,50</span><span>+2,48%</span></div><svg class="rb-candles" viewBox="0 0 860 310" preserveAspectRatio="none" role="img" aria-label="Иллюстративный свечной график BTC / USDC"><g class="rb-chart-grid"><path d="M0 35H860M0 105H860M0 175H860M0 245H860M85 0V310M255 0V310M425 0V310M595 0V310M765 0V310"/></g><g class="rb-chart-volume"></g><g class="rb-chart-candle-data"></g><path class="rb-price-line" d="M0 94H860"/></svg></div>
+            <div class="rb-orderbook"><span class="rb-book-title">Стакан</span><div class="rb-book-rows rb-book-asks"></div><div class="rb-book-divider"></div><div class="rb-book-rows rb-book-bids"></div></div>
+          </div>
+        </div>
+        <div class="rb-controls">        <div class="rb-playback">
+          <div class="rb-tabs" role="tablist" aria-label="Примеры оформления биржи">
+            <button class="rb-tab" id="rb-tab-nova" role="tab" aria-selected="true" aria-controls="rb-demo" data-brand-choice="nova"><span class="rb-swatch rb-swatch--nova"></span>NOVA<span class="rb-progress" aria-hidden="true"></span></button>
+            <button class="rb-tab" id="rb-tab-orbit" role="tab" aria-selected="false" aria-controls="rb-demo" tabindex="-1" data-brand-choice="orbit"><span class="rb-swatch rb-swatch--orbit"></span>ORBIT<span class="rb-progress" aria-hidden="true"></span></button>
+            <button class="rb-tab" id="rb-tab-atlas" role="tab" aria-selected="false" aria-controls="rb-demo" tabindex="-1" data-brand-choice="atlas"><span class="rb-swatch rb-swatch--atlas"></span>ATLAS<span class="rb-progress" aria-hidden="true"></span></button>
+          </div>
+          <button class="rb-pause" type="button" aria-label="Приостановить смену брендов" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="rb-pause-icon" d="M7 5v10M13 5v10"/><path class="rb-play-icon" d="m7 5 8 5-8 5Z"/></svg></button>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="rubin-faq" aria-labelledby="rq-title">
+  <div class="rq-inner">
+    <h2 id="rq-title">Вопросы<br>и ответы</h2>
+    <div class="rq-list">
+      <details class="rq-item" name="rubin-faq"><summary><span>Что такое Rubin?</span><span class="rq-icon" aria-hidden="true"></span></summary><div class="rq-answer"><p>Rubin — децентрализованная биржа на собственном L1-блокчейне. Здесь можно торговать спотом и бессрочными фьючерсами.</p></div></details>
+      <details class="rq-item" name="rubin-faq"><summary><span>Нужен ли криптокошелёк?</span><span class="rq-icon" aria-hidden="true"></span></summary><div class="rq-answer"><p>Можно подключить свой кошелёк или войти по email. Во втором случае кошелёк создаётся при входе.</p></div></details>
+      <details class="rq-item" name="rubin-faq"><summary><span>Как пополнить счёт?</span><span class="rq-icon" aria-hidden="true"></span></summary><div class="rq-answer"><p>Переведите USDC через Ethereum или Arbitrum либо купите криптовалюту за рубли через СБП. Для покупки через СБП потребуется проверка личности. <a href="https://rubin.trade/onramp" target="_blank" rel="noopener noreferrer">Перейти к пополнению</a></p></div></details>
+      <details class="rq-item" name="rubin-faq"><summary><span>Чем можно торговать?</span><span class="rq-icon" aria-hidden="true"></span></summary><div class="rq-answer"><p>На Rubin доступны спот и бессрочные фьючерсы, включая BTC, ETH, SOL, XRP, SUI и HYPE. <a href="https://rubin.trade/" target="_blank" rel="noopener noreferrer">Посмотреть рынки</a></p></div></details>
+      <details class="rq-item" name="rubin-faq"><summary><span>Что умеет AI-агент?</span><span class="rq-icon" aria-hidden="true"></span></summary><div class="rq-answer"><p>Показывать данные рынка, баланс и позиции, выставлять и отменять ордера по вашим командам. <a href="https://code.rubin.trade/ai" target="_blank" rel="noopener noreferrer">Подробнее об агенте</a></p></div></details>
+      <details class="rq-item" name="rubin-faq"><summary><span>Можно запустить биржу под своим брендом?</span><span class="rq-icon" aria-hidden="true"></span></summary><div class="rq-answer"><p>Да. Настройте торговую платформу на инфраструктуре Rubin, подключите свой домен и получайте комиссию с торговли ваших пользователей. <a href="https://code.rubin.trade/" target="_blank" rel="noopener noreferrer">Открыть Rubin Builder</a></p></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="trade" class="rubin-final-cta" aria-labelledby="rf-title">
+  <div class="rf-inner">
+    <img class="rf-mark" src="./assets/final-cta/rubin-star-v11-reference-extended.png" width="1280" height="1280" alt="" loading="lazy" decoding="async">
+    <h2 id="rf-title">Начните торговать<br>на Rubin</h2>
+    <a class="rf-button roll" href="https://rubin.trade/" target="_blank" rel="noopener noreferrer" aria-label="Начать торговлю"><span class="roll__label" aria-hidden="true">Начать торговлю</span></a>
+  </div>
+</section>
+
+<footer id="footer" class="rubin-footer" aria-label="Rubin — ссылки и сообщество">
+  <div class="rft-inner">
+    <div class="rft-main">
+      <div class="rft-brand">
+        <a class="rft-logo" href="#" aria-label="Rubin — в начало страницы">
+          <img src="../assets/landing/logo.svg" alt="Rubin" width="139" height="44" loading="lazy">
+        </a>
+        <p class="rft-description">Perp DEX-биржа<br>на собственном L1</p>
+        <div class="rft-downloads" aria-label="Rubin на телефоне">
+          <a class="rft-store" href="https://play.google.com/store/apps/details?id=trade.ritbit.app&amp;hl=ru" target="_blank" rel="noopener noreferrer" aria-label="Скачать Rubin для Android в Google Play">
+            <svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path d="M2 2.3v23.4L15.5 14 2 2.3Zm1.9-.8 14 8.1-3.3 2.9L3.9 1.5Zm15.8 9.2 2.1 1.2c1.6.9 1.6 2.3 0 3.2l-2.1 1.2-3.5-2.8 3.5-2.8ZM3.9 26.5l10.7-11 3.3 2.9-14 8.1Z" fill="currentColor"/></svg>
+            <span><small>Скачать для Android</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+      </div>
+      <nav class="rft-column" aria-labelledby="rft-product-title">
+        <h2 id="rft-product-title">Продукт</h2>
+        <ul>
+          <li><a href="#terminal">Терминал</a></li>
+          <li><a href="#agent">AI-агент</a></li>
+          <li><a href="#earn">Доход</a></li>
+          <li><a href="https://rubin.trade/" target="_blank" rel="noopener noreferrer">Открыть биржу</a></li>
+        </ul>
+      </nav>
+      <nav class="rft-column" aria-labelledby="rft-ecosystem-title">
+        <h2 id="rft-ecosystem-title">Экосистема</h2>
+        <ul>
+          <li><a href="#network">Сеть Rubin</a></li>
+          <li><a href="#own-exchange">Своя биржа</a></li>
+          <li><a href="https://code.rubin.trade/" target="_blank" rel="noopener noreferrer">Разработчикам</a></li>
+        </ul>
+      </nav>
+      <nav class="rft-column" aria-labelledby="rft-about-title">
+        <h2 id="rft-about-title">О Rubin</h2>
+        <ul>
+          <li><a href="#press">О нас пишут</a></li>
+          <li><a href="#faq">Вопросы и ответы</a></li>
+          <li><a href="https://t.me/rubin_finance" target="_blank" rel="noopener noreferrer"><svg class="rft-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.5 18.3 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L5.8 13.8l-4.9-1.5c-1-.3-1-1 .2-1.5L20.3 3.4c.9-.3 1.6.2 1.2.1Z"/></svg><span>Telegram</span></a></li>
+          <li><a href="https://www.instagram.com/rubin.finance/" target="_blank" rel="noopener noreferrer"><svg class="rft-social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="rft-bottom">
+      <p>© 2026 Rubin</p>
+      <div class="rft-bottom-actions"><label class="rft-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="rft-language" aria-label="Язык сайта"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select><svg class="rft-select-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label><a href="#">В начало страницы</a></div>
+    </div>
+  </div>
+</footer>
+
     <script src="./vendor/gsap.min.js"></script>
-    <script src="./hero.config.js?v=idle-blend1"></script>
-    <script src="./hero-explode.js?v=explode-seam2"></script>
-    <script src="./hero.js?v=hero-v5f"></script>
+    <script src="./hero.js?v=terminal-video-2"></script>
+    <script src="./sections/terminal-media.js" defer></script>
+    <script src="./sections/agent.js?v=14" defer></script>
+    <script src="./sections/agent-drawer.js?v=2" defer></script>
+    <script src="./sections/vault.js?v=5" defer></script>
+    <script type="module" src="./sections/network.js?v=4"></script>
+    <script src="./sections/builders.js?v=4" defer></script>
+    <script src="./sections/press.js?v=5" defer></script>
+    <script src="./sections/mobile-header.js?v=2" defer></script>
+    <script src="./sections/language.js?v=15" defer></script>
   </body>
 </html>

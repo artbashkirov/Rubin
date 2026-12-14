@@ -1,13 +1,8 @@
-/**
- * Распад терминала в конце hero: интерфейс целиком наклоняется в трапецию
- * (низ ближе, верх дальше), затем одновременно гаснет всё, кроме кусков,
- * а куски становятся 3D-плитами, растут, летят на камеру и уходят в белый.
- * Геометрия — в px стейджа 1728×972 (как кадры секвенции).
- */
+/** The final flat terminal breaks into a complete set of panels, then fades.
+ * All geometry uses the same 1728×972 stage as the sequence. */
 window.HeroExplode = (() => {
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const seg = (t, a, b) => clamp01((t - a) / (b - a));
-  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
   const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   // 0 → 1: старт с нулевой скоростью, в конце скорость m1 (кубический Эрмит)
   const hermite = (x, m1) => 3 * x * x - 2 * x * x * x + (x * x * x - x * x) * m1;
@@ -44,10 +39,6 @@ window.HeroExplode = (() => {
     const group = el("div", "hero-explode__group", stage);
     place(group);
 
-    // остальной интерфейс (с дырками под куски) наклоняется вместе с кусками
-    const base = el("div", "hero-explode__base", group);
-    base.style.backgroundImage = `url("${cfg.rest}")`;
-
     const slabs = cfg.panels.map((p) => {
       const rects = p.rects.map(([x0, y0, x1, y1]) => ({
         x: x0 * sx,
@@ -61,6 +52,7 @@ window.HeroExplode = (() => {
       const h = Math.max(...rects.map((r) => r.y + r.h)) - y;
 
       const slab = el("div", "hero-explode__slab", group);
+      slab.dataset.panel = p.id;
       slab.style.left = `${x}px`;
       slab.style.top = `${y}px`;
       slab.style.width = `${w}px`;
@@ -103,46 +95,41 @@ window.HeroExplode = (() => {
       stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     }
 
-    // этапы в секундах: наклон в трапецию → с одной точки вся трансформация до опорного
-    // кадра (куски объёмные, целиком в кадре) → лёгкий дрейф к камере до белого
-    const dur = cfg.duration ?? 1.45;
-    const TILT_END = 0.75 / dur;
-    const ANCHOR = 1.05 / dur;
-    const FLASH_FROM = 1.1 / dur;
+    // Separation starts on the first animated frame: no whole-screen tilt.
+    const ANCHOR = 0.62;
+    const FADE_FROM = 0.62;
     const DRIFT = 0.6;
-    // кадр 116 темнее и мягче мастера: распад проявляется поверх него в его тоне и к концу наклона выходит на свою яркость
-    const FADE_IN = (cfg.fadeIn ?? 0) / dur;
     const TONE = cfg.matchBrightness ?? 1;
 
     function render(t, driveFlash = true) {
-      const tilt = easeInOut(seg(t, 0, TILT_END));
-      const vol = easeOut(seg(t, TILT_END, ANCHOR));
-      const grow =
-        t <= ANCHOR
-          ? hermite(seg(t, TILT_END, ANCHOR), (DRIFT * (ANCHOR - TILT_END)) / (1 - ANCHOR))
-          : 1 + (DRIFT * (t - ANCHOR)) / (1 - ANCHOR);
-
-      base.style.opacity = String(1 - vol);
-      group.style.setProperty("--slab-depth", `${depth * vol}px`);
-      group.style.setProperty("--slab-radius", `${radius * vol}px`);
-      group.style.transform =
-        `translateZ(${165 * grow}px) rotateX(${26 * tilt}deg) scale(${1 - 0.06 * tilt})`;
-
-      // куски остаются параллельными — без поворотов по дуге
-      const spread = 0.033 * grow;
+      const grow = t <= ANCHOR
+        ? hermite(seg(t, 0, ANCHOR), DRIFT * ANCHOR / (1 - ANCHOR))
+        : 1 + DRIFT * (t - ANCHOR) / (1 - ANCHOR);
+      group.style.setProperty("--slab-depth", `${depth * Math.min(1, grow)}px`);
+      group.style.setProperty("--slab-radius", `${radius * Math.min(1, grow)}px`);
+      group.style.transform = "none";
+      // Fly toward the camera with only a small lateral opening. The shared
+      // forward travel keeps the panels together; the shallow depth gradient
+      // and radial tilts preserve a concave bowl with its outer edges closer.
+      // Stay well behind the 1500px perspective plane through the global fade.
+      // Translation and rotation share one continuous curve and start at zero.
+      const spread = 0.012 * grow;
       for (const s of slabs) {
+        const nx = s.ox / (box.w / 2);
+        const ny = s.oy / (box.h / 2);
+        const rx = ny * 24 * grow;
+        const ry = -nx * 28 * grow;
+        const rz = nx * ny * 5 * grow;
+        const z = (420 + 65 * (nx * nx + ny * ny)) * grow;
         s.slab.style.transform =
-          `translate3d(${s.ox * spread}px, ${s.oy * spread}px, ${1 + s.z * 0.44 * grow}px)`;
+          `translate3d(${s.ox * spread}px, ${s.oy * spread}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
       }
-
-      root.style.opacity = String(FADE_IN > 0 ? seg(t, 0, FADE_IN) : 1);
-      // затемнение отдельным слоем: фильтр на 3D-группе заставляет перерисовывать её и даёт фриз на старте разлёта
-      // и уходит до старта разлёта: живой слой поверх 3D-плит в этот момент тоже даёт фриз
-      const dim = (1 - TONE) * (1 - easeInOut(seg(t, 0, TILT_END * 0.6)));
-      shade.style.opacity = String(dim);
-      shade.style.display = dim > 0 ? "" : "none";
-      root.style.filter = `brightness(${1 + 0.8 * seg(t, ANCHOR, 0.95)})`;
-      if (driveFlash) flash.style.opacity = String(Math.pow(seg(t, FLASH_FROM, 1), 2));
+      root.style.opacity = "1";
+      root.style.filter = "none";
+      // Preserve the sequence's tone; no exposure jump at the handoff.
+      shade.style.opacity = String(1 - TONE);
+      shade.style.display = TONE < 1 ? "" : "none";
+      if (driveFlash) flash.style.opacity = String(easeInOut(seg(t, FADE_FROM, 1)));
     }
 
     let raf = 0;

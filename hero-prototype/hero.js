@@ -3,6 +3,7 @@
 
   const pin = document.querySelector(".hero-pin");
   const canvas = document.querySelector(".hero-canvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
   const status = document.querySelector(".hero-status");
 
@@ -12,14 +13,9 @@
   // режим выбирается при загрузке — при переходе через брейкпоинт (поворот планшета, ресайз окна) перезагружаемся
   mobileQuery.addEventListener("change", () => window.location.reload());
 
-  // Обновление страницы — всегда с героя: якорь от клика по меню остаётся в адресе и иначе открывал бы раздел
-  // при каждом reload, а восстановленная браузером прокрутка — середину страницы. Ссылка с якорем по-прежнему ведёт в раздел
+  // Hash URLs and reloads retain their intended section; position is resolved
+  // below after hero layout rather than relying on native anchor restoration.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const navEntry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-  if (navEntry && navEntry.type === "reload" && location.hash) {
-    history.replaceState(null, "", location.pathname + location.search);
-    window.scrollTo(0, 0);
-  }
 
   let viewW = 0;
   let viewH = 0;
@@ -28,6 +24,48 @@
   // :root zoom (шире 1728): layout в CSS-px артборда, scrollY/innerHeight — в px окна
   function pageZoom() {
     return parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  }
+
+  function sectionBelowHero(hash) {
+    if (!hash || hash.length < 2) return null;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return null; }
+    const el = document.getElementById(id);
+    const hero = document.querySelector(".hero-scroll");
+    return el && hero && !hero.contains(el) ? el : null;
+  }
+
+  function sectionScrollTop(target) {
+    let y = 0;
+    for (let n = target; n; n = n.offsetParent) y += n.offsetTop;
+    // Sections supply their own header clearance. Align the section itself to
+    // the viewport so a translucent header cannot reveal the previous chapter.
+    return Math.max(0, y * pageZoom());
+  }
+
+  function bindSectionAnchors(jump, home) {
+    document.addEventListener("click", e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      if (hash === "#") {
+        e.preventDefault();
+        history.pushState(null, "", location.pathname + location.search);
+        home();
+        return;
+      }
+      const target = sectionBelowHero(hash);
+      if (!target) return;
+      e.preventDefault();
+      if (location.hash !== hash) history.pushState(null, "", hash);
+      jump(target);
+    });
+    window.addEventListener("hashchange", () => {
+      const target = sectionBelowHero(location.hash);
+      if (target) jump(target);
+      else if (!location.hash) home();
+    });
   }
 
   // --fold под zoom (100vh / zoom через tan(atan2()) в CSS) Safari не вычисляет — высота героя падает в 0,
@@ -101,7 +139,7 @@
   }
 
   function clear() {
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = "#101012";
     ctx.fillRect(0, 0, viewW, viewH);
   }
 
@@ -144,12 +182,13 @@
 
   /** Грузит кадры сразу в общий массив — скролл работает по мере загрузки, не ждёт все 144. */
   async function preloadInto(frames, pathFn, count, onProgress) {
-    const queue = [];
-    for (let i = 0; i < count; i++) queue.push(i);
+    const queue = [count - 1];
+    for (let i = 0; i < count - 1; i++) queue.push(i);
     let loaded = frames.filter(Boolean).length;
     const failed = [];
 
     async function loadOne(arrayIndex) {
+      if (frames[arrayIndex]) return;
       const src = pathFn(arrayIndex);
       try {
         frames[arrayIndex] = await loadImage(src);
@@ -239,25 +278,55 @@
     let frames = new Array(count);
     const startFrame = await loadImage(pathFn(seqStartIdx));
     frames[seqStartIdx] = startFrame;
+    // Desktop-only background reconstruction. Mobile retains its approved crop
+    // and does not request the plate or any extra sequence frames.
+    let reframe = null;
+    if (!MOBILE && CFG.reframe && window.HeroReframe) {
+      try { reframe = await window.HeroReframe.create(CFG.reframe, pathFn, startFrame); }
+      catch (err) { console.warn("[hero] reframe unavailable; original composition", err); }
+    }
+    const reframeReady = reframe ? reframe.ready.catch(err => {
+      console.warn("[hero] reframe background load failed", err);
+      reframe = null;
+    }) : Promise.resolve();
+    function drawScene(source, sw, sh, alpha = 1, index = 0) {
+      const composed = reframe?.render(source, sw, sh, index);
+      if (composed && composed !== source) drawCover(composed, CFG.stageWidth, CFG.stageHeight, alpha);
+      else drawCover(source, sw, sh, alpha);
+    }
     clear();
-    drawCover(startFrame, startFrame.naturalWidth, startFrame.naturalHeight, 1);
+    drawScene(startFrame, startFrame.naturalWidth, startFrame.naturalHeight, 1);
 
     if (MOBILE) {
       window.__heroRedraw = () => {
         clear();
         drawCover(startFrame, startFrame.naturalWidth, startFrame.naturalHeight, 1);
       };
+      const jump = target => window.scrollTo({ top: sectionScrollTop(target), behavior: "instant" });
+      bindSectionAnchors(jump, () => window.scrollTo({ top: 0, behavior: "instant" }));
+      const target = sectionBelowHero(location.hash);
+      if (target) jump(target);
       console.info("[hero] mobile — static first frame");
       return;
     }
 
-    const idleVideo = await tryLoadIdleVideo(CFG.idleVideo);
+    const motion=CFG.motion && !CFG.reverse && window.HeroMotion ? window.HeroMotion.create(CFG.motion) : null;
+    const motionReady=motion ? motion.ready : Promise.resolve();
+    let terminalMaster = null;
+    const terminalMasterReady = CFG.lastHiRes ? loadImage(CFG.lastHiRes)
+      .then(async img => {
+        if (img.decode) await img.decode().catch(() => {});
+        terminalMaster = img;
+      }).catch(err => console.warn("[hero] sharp terminal unavailable", err)) : Promise.resolve();
+    const idleVideo = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : await tryLoadIdleVideo(CFG.idleVideo);
 
     let scrollProgress = 0;
     let phase = idleVideo ? "idle" : "sequence";
     let rafId = 0;
     let lastSeqIndex = -1;
     let framesReady = false;
+    let sequenceLoad = Promise.resolve();
+    let autoLockY = 0;
     /** Скроллнул под самый конец цикла — доигрываем луп, потом sequence. */
     let pendingSequence = false;
     /** Наплыв sequence на идущий луп: время старта, 0 — наплыва нет. */
@@ -267,6 +336,7 @@
     /** После возврата в idle игнорим инерцию скролла. */
     let idleGestureGateUntil = 0;
     let idlePrevTime = 0;
+    let idleCanvasPainted = false;
     /** Разрешить возврат в idle только после того, как ушли вглубь секвенции. */
     let allowIdleReenter = false;
     const exitAt = CFG.idleExitAt ?? 0.001;
@@ -341,11 +411,17 @@
       return { frame: startFrame, idx: seqStartIdx };
     }
 
+    function idleFrameReady() {
+      return idleVideo && idleVideo.videoWidth && idleVideo.readyState >= 2 && !idleVideo.seeking;
+    }
+
     function stopIdleVideo() {
       if (!idleVideo) return;
       try {
         idleVideo.pause();
-        idleVideo.currentTime = 0;
+        // Reverse playback prepares frame zero early. Do not start another seek
+        // when returning to idle: the decoder already holds the correct frame.
+        if (idleVideo.currentTime > 0.001) idleVideo.currentTime = 0;
       } catch (_) {}
     }
 
@@ -369,12 +445,32 @@
     function paintSequence() {
       clear();
       const k = blendAmount();
-      if (k < 1) drawCover(idleVideo, idleVideo.videoWidth, idleVideo.videoHeight, 1);
+      if (k < 1) {
+        if (idleFrameReady()) drawScene(idleVideo, idleVideo.videoWidth, idleVideo.videoHeight, 1);
+        else drawScene(startFrame, startFrame.naturalWidth, startFrame.naturalHeight, 1);
+      }
       const want = frameIndex();
-      const { frame, idx } = nearestFrame(want);
+      const sample=motion?.pick(seqF,frames);
+      const {frame,idx}=sample ? {frame:sample.frame,idx:sample.index ?? sample.time} : nearestFrame(want);
       if (frame) {
-        drawCover(frame, frame.naturalWidth, frame.naturalHeight, k);
-        lastSeqIndex = idx;
+        drawScene(frame,frame.naturalWidth,frame.naturalHeight,k,sample?.time ?? idx);
+        lastSeqIndex=idx;
+      }
+      // The sequence is a compressed 1x movie. Resolve its final flat terminal
+      // into the exact same 2x master and stage box used by the live explosion.
+      const sharp = terminalMaster && EX?.box ? Math.min(1, Math.max(0, seqF - (count - 2))) : 0;
+      if (sharp) {
+        const r = coverRect(CFG.stageWidth, CFG.stageHeight, viewW, viewH);
+        const scale = r.w / CFG.stageWidth;
+        const b = EX.box;
+        const x = r.x + b.x * scale, y = r.y + b.y * scale;
+        const w = b.w * scale, h = b.h * scale;
+        ctx.globalAlpha = sharp;
+        ctx.drawImage(terminalMaster, x, y, w, h);
+        ctx.globalAlpha = sharp * (1 - (EX.matchBrightness ?? 1));
+        ctx.fillStyle = "#000";
+        ctx.fillRect(x, y, w, h);
+        ctx.globalAlpha = 1;
       }
     }
 
@@ -385,14 +481,19 @@
       if (blendFrom) rafId = requestAnimationFrame(tickBlend);
     }
 
-    function paintIdleVideo() {
+    function paintIdleVideo(force = false) {
       if (phase !== "idle") return;
+      const ready = idleFrameReady();
+      // A normal loop wrap may briefly seek/buffer. Keep its last painted frame
+      // instead of flashing the poster; a fresh idle entry still needs a poster.
+      if (!ready && idleCanvasPainted && !force) return;
       clear();
-      if (idleVideo && idleVideo.videoWidth) {
-        drawCover(idleVideo, idleVideo.videoWidth, idleVideo.videoHeight, 1);
+      if (ready) {
+        drawScene(idleVideo, idleVideo.videoWidth, idleVideo.videoHeight, 1);
       } else if (startFrame) {
-        drawCover(startFrame, startFrame.naturalWidth, startFrame.naturalHeight, 1);
+        drawScene(startFrame, startFrame.naturalWidth, startFrame.naturalHeight, 1);
       }
+      idleCanvasPainted = true;
     }
 
     function stopRaf() {
@@ -403,7 +504,7 @@
     }
 
     function ensureIdlePlaying() {
-      if (!idleVideo || phase !== "idle") return;
+      if (!idleFrameReady() || phase !== "idle") return;
       idleVideo.loop = true;
       idleVideo.muted = true;
       if (idleVideo.paused) {
@@ -433,31 +534,62 @@
     }
 
     function enterSequence(blend = false) {
-      const wasIdle = phase === "idle" || pendingSequence;
       pendingSequence = false;
       allowIdleReenter = false;
       returning = false;
       explodeArmed = true;
-      phase = "sequence";
+      playTurn(1, blend);
+    }
+
+    // One gesture drives the entire transition: turn → sharp terminal →
+    // explosion → cards, with no stop or second gesture at the final frame.
+    function playTurn(direction, blend = false) {
       stopRaf();
-      setStatus("");
-      blendFrom = blend && idleVideo && idleVideo.videoWidth ? performance.now() : 0;
+      phase = "autoplay";
+      autoLockY = direction > 0 ? 0 : heroEndY();
+      window.scrollTo({ top: autoLockY, behavior: "instant" });
+      const from = direction > 0 ? 0 : count - 1;
+      const to = direction > 0 ? count - 1 : 0;
+      seqF = from;
+      blendFrom = blend && idleVideo?.videoWidth ? performance.now() : 0;
       if (!blendFrom) stopIdleVideo();
-      // разворот с начала — скролл за время доигрыша лупа не учитываем
-      window.scrollTo(0, 0);
-      scrollProgress = 0;
-      prevProgress = 0;
-      resetSeq(0, 0, 1);
-      applyEndFade(0);
-      applyCopyFade(0);
+      pin.style.setProperty("--hero-end-fade", "1");
+      applyCopyFade();
       paintSequence();
-      if (blendFrom) rafId = requestAnimationFrame(tickBlend);
-      if (wasIdle) console.info("[hero] sequence start @ frame", lastSeqIndex, blendFrom ? "(blend)" : "");
+      const begin = () => {
+        if (phase !== "autoplay") return;
+        setStatus("");
+        const start = performance.now();
+        const duration = reducedMotion ? 0 : (CFG.autoTurnDuration ?? 2.4) * 1000;
+        const tick = now => {
+          if (phase !== "autoplay") return;
+          const t = duration ? Math.min(1, (now - start) / duration) : 1;
+          const eased = window.HeroMotion ? window.HeroMotion.progress(t) : t * t * (3 - 2 * t);
+          seqF = from + (to - from) * eased;
+          applyCopyFade();
+          paintSequence();
+          if (t < 1) { rafId = requestAnimationFrame(tick); return; }
+          rafId = 0;
+          endBlend();
+          if (direction < 0) { enterIdle(); return; }
+          seqF = count - 1;
+          startExplode();
+        };
+        rafId = requestAnimationFrame(tick);
+      };
+      Promise.all([sequenceLoad, terminalMasterReady, explodeImageReady, reframeReady, motionReady]).then(begin, begin);
     }
 
     function enterIdle() {
+      idleCanvasPainted = false;
+      const isReturningToIdle = phase !== "idle";
       if (!idleVideo) {
-        enterSequence();
+        stopRaf();
+        idleGestureGateUntil = isReturningToIdle ? performance.now() + 650 : 0;
+        phase = "idle";
+        blendFrom = 0;
+        lockScrollTop();
+        paintIdleVideo();
         return;
       }
       stopRaf();
@@ -467,7 +599,7 @@
       returning = false;
       explodeArmed = true;
       // длинный gate: инерция trackpad иначе снова заказывает sequence
-      idleGestureGateUntil = performance.now() + 1600;
+      idleGestureGateUntil = isReturningToIdle ? performance.now() + 650 : 0;
       phase = "idle";
       lastSeqIndex = -1;
       idlePrevTime = 0;
@@ -475,18 +607,9 @@
       idleVideo.muted = true;
       idleVideo.defaultMuted = true;
       idleVideo.loop = true;
-      const kick = () => {
-        if (phase !== "idle") return;
-        ensureIdlePlaying();
-      };
-      try {
-        idleVideo.pause();
-        idleVideo.currentTime = 0;
-      } catch (_) {}
-      idleVideo.addEventListener("seeked", kick, { once: true });
-      idleVideo.addEventListener("canplay", kick, { once: true });
-      kick();
-      paintIdleVideo();
+      stopIdleVideo();
+      // One RAF loop owns readiness, drawing and playback. An unfinished reset
+      // seek starts with the matching poster; ordinary loop wraps hold the canvas.
       tickIdle();
       console.info("[hero] idle loop", idleVideo.videoWidth, idleVideo.videoHeight);
     }
@@ -501,8 +624,9 @@
      * стык бесшовный. НЕ выключаем video.loop (иначе после возврата наверх луп отыгрывает 1 раз и становится статикой).
      */
     function requestSequenceAfterLoop() {
-      if (!idleVideo || phase !== "idle") return;
+      if (phase !== "idle") return;
       if (performance.now() < idleGestureGateUntil) return;
+      if (!idleVideo) { enterSequence(); return; }
       if (pendingSequence) return;
       const dur = idleVideo.duration || 0;
       if (dur > 0 && dur - (idleVideo.currentTime || 0) > idleTail) {
@@ -579,10 +703,10 @@
       return explodeImageReady.then(() => {
         const duration = reducedMotion ? 0.01 : EX.duration;
         const run = explode.play(duration);
-        // кадр 116 держим под распадом, пока тот проявляется; дальше гасим — иначе он виден по краям наклона и в дырах
-        const fadeMs = ((EX.fadeIn ?? 0) / (EX.duration || 1)) * duration * 1000;
-        if (fadeMs > 0) setTimeout(() => phase === "explode" && clear(), fadeMs + 34);
-        else clear();
+        // The complete panel partition replaces the flat master immediately.
+        // Match the source frame's black surround, with no duplicate UI below.
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, viewW, viewH);
         return run;
       });
     }
@@ -625,6 +749,7 @@
     }
 
     function fadeFlashOut() {
+      if (reducedMotion) { flash.style.opacity = "0"; return; }
       const dur = (EX.whiteOut ?? 0.6) * 1000;
       const t0 = performance.now();
       const step = (now) => {
@@ -644,7 +769,7 @@
       explodeArmed = false;
       resetSeq(1, count - 1, 1);
       const next = document.querySelector(".showcase");
-      if (next) window.scrollTo(0, next.offsetTop * pageZoom());
+      if (next) window.scrollTo({ top: sectionScrollTop(next), behavior: "instant" });
       onProgress(nativeProgress());
       fadeFlashOut();
       console.info("[hero] explode done → section 2");
@@ -662,7 +787,7 @@
       paintSequence();
       const run = explodeVideo ? explodeFromVideo() : explode ? explodeLive() : Promise.resolve();
       run.then(finishExplode);
-      console.info("[hero] explode start", EX.mode);
+      console.info("[hero] explode start", EX?.mode);
     }
 
     function onProgress(p) {
@@ -672,8 +797,22 @@
         return;
       }
 
+      if (phase === "autoplay") {
+        if (Math.abs(window.scrollY - autoLockY) > 1) window.scrollTo({ top: autoLockY, behavior: "instant" });
+        return;
+      }
       if (phase === "explode") {
         if (Math.abs(window.scrollY - explodeLockY) > 1) window.scrollTo(0, explodeLockY);
+        return;
+      }
+      // Re-entering the hero from below plays the turn backwards automatically.
+      if (returning) {
+        seqF = count - 1;
+        applyCopyFade();
+        paintSequence();
+        if (p < .98) {
+          playTurn(-1);
+        }
         return;
       }
 
@@ -717,31 +856,31 @@
       return false;
     }
 
-    /** В idle жесты скролла не двигают страницу — только заказывают переход в sequence. */
+    /** Hero gestures only; dialogs and form controls retain native input. */
     function onIdleScrollGesture(e) {
+      if (document.querySelector("dialog[open]")) return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable=true]")) return;
       if (e.type === "wheel" && e.ctrlKey) return;
-      if (phase === "explode") {
+      if (e.type === "keydown" && e.target.closest?.("button, a") && [" ", "Spacebar"].includes(e.key)) return;
+      if (e.type === "keydown" && e.key === "Home" && phase !== "explode") {
+        if (e.cancelable) e.preventDefault();
+        enterIdle();
+        return;
+      }
+      const down = isDownGesture(e);
+      const up = e.type === "wheel" ? e.deltaY < 0 && Math.abs(e.deltaY) >= Math.abs(e.deltaX) :
+        e.type === "touchmove" ? touchStartY != null && e.touches[0] && e.touches[0].clientY - touchStartY > 8 :
+        e.type === "keydown" && (["ArrowUp", "PageUp", "Home"].includes(e.key) || e.shiftKey && [" ", "Spacebar"].includes(e.key));
+      if (!down && !up) return;
+      if (phase === "explode" || phase === "autoplay") {
         if (e.cancelable) e.preventDefault();
         return;
       }
       if (phase !== "idle") return;
       if (e.cancelable) e.preventDefault();
       lockScrollTop();
-      if (performance.now() < idleGestureGateUntil || !isDownGesture(e)) return;
+      if (performance.now() < idleGestureGateUntil || !down) return;
       requestSequenceAfterLoop();
-    }
-
-    function docTop(el) {
-      let y = 0;
-      for (let n = el; n; n = n.offsetParent) y += n.offsetTop;
-      return y * pageZoom();
-    }
-
-    function sectionBelowHero(hash) {
-      if (!hash || hash.length < 2) return null;
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      const hero = document.querySelector(".hero-scroll");
-      return el && hero && !hero.contains(el) ? el : null;
     }
 
     /**
@@ -763,27 +902,17 @@
       applyEndFade(1);
       applyCopyFade();
       paintSequence();
-      window.scrollTo({ top: docTop(target), behavior: "instant" });
+      window.scrollTo({ top: sectionScrollTop(target), behavior: "instant" });
     }
 
-    document.addEventListener("click", (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = e.target.closest('a[href^="#"]');
-      const target = link && sectionBelowHero(link.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-      jumpToSection(target);
-    });
-
-    window.addEventListener("hashchange", () => {
-      const target = sectionBelowHero(location.hash);
-      if (target) jumpToSection(target);
+    bindSectionAnchors(jumpToSection, () => {
+      if (phase !== "explode") enterIdle();
     });
 
     window.__heroRedraw = () => {
-      if (phase === "sequence") paintSequence();
-      else paintIdleVideo();
+      if (["sequence", "autoplay"].includes(phase)) paintSequence();
+      // fitCanvas() clears the bitmap even when the decoder is buffering.
+      else paintIdleVideo(true);
     };
 
     // Idle сразу; секвенцию догружаем в фоне. Открыли по ссылке на раздел ниже героя — сразу туда
@@ -795,13 +924,13 @@
       enterIdle();
       console.info("[hero] idle playing; preloading sequence in background");
     } else {
-      phase = "sequence";
-      paintSequence();
-      console.info("[hero] no idle — poster + sequence preload");
+      phase = "idle";
+      paintIdleVideo();
+      console.info("[hero] no idle — poster + automatic sequence preload");
     }
 
     setStatus("Загрузка разворота…");
-    preloadInto(frames, pathFn, count, (loaded, total) => {
+    sequenceLoad = preloadInto(frames, pathFn, count, (loaded, total) => {
       if (loaded === 1 || loaded % 24 === 0 || loaded === total) {
         setStatus(loaded < total ? `Загрузка разворота… ${loaded}/${total}` : "");
       }
@@ -863,6 +992,10 @@
       scrollProgress,
       lastSeqIndex,
       framesReady,
+      sharpTerminalReady: !!terminalMaster,
+      reframeActive: !!reframe,
+      nativeMotionFrames: motion?.loaded ?? 0,
+      reframeOffset: reframe ? reframe.offset(Math.round(seqF)) : 0,
       loaded: frames.filter(Boolean).length,
       count,
       idleT: idleVideo ? idleVideo.currentTime : null,
@@ -909,6 +1042,9 @@
     setStatus("Нет кадров. Проверь assets/hero-seq/webp/");
   });
 
+})();
+
+(() => {
   const featureVideos = [...document.querySelectorAll(".feature__media video")];
   if (featureVideos.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const featureObserver = new IntersectionObserver(
@@ -926,7 +1062,10 @@
   /** Буква в своей ячейке теряет кернинг с соседями — возвращаем его отрицательным margin-right,
    *  иначе слово шире исходного. Мерим после загрузки шрифта. */
   function splitRollLabel(label) {
-    const text = label.textContent.trim();
+    const existing = [...label.children];
+    const text = (existing.some(cell => cell.classList.contains("roll__char"))
+      ? existing.map(cell => cell.classList.contains("roll__space") ? " " : cell.querySelector(".roll__track > span")?.textContent || cell.textContent).join("")
+      : label.textContent).trim();
     label.textContent = text;
     const node = label.firstChild;
     const range = document.createRange();
@@ -955,13 +1094,14 @@
     });
     label.append(...cells);
 
-    const fontPx = (parseFloat(getComputedStyle(label).fontSize) || 16) * pageZoom();
+    const fontPx = (parseFloat(getComputedStyle(label).fontSize) || 16) * (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);
     cells.forEach((cell, i) => {
       const kern = starts[i + 1] - starts[i] - cell.getBoundingClientRect().width;
       if (Math.abs(kern) > 0.01) cell.style.marginRight = `${(kern / fontPx).toFixed(4)}em`;
     });
   }
 
+  window.rubinSplitRollLabel = splitRollLabel;
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     document.querySelectorAll(".roll__label").forEach(splitRollLabel);
   });

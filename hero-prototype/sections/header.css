@@ -1,0 +1,50 @@
+/* Keep the header readable over every section without altering the hero. */
+.nav { isolation: isolate; color: #fff; width: min(1600px, calc(100% - max(64px, 11vw))); }
+.nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -20px;
+  bottom: -20px;
+  left: calc((100% - 100vw) / 2);
+  width: 100vw;
+  background: var(--header-surface, var(--brand-dark, #101012));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav.is-over-content::before { opacity: 1; }
+html { scroll-padding-top: 100px; }
+html .nav.is-over-light { color: #1c1c1c; }
+html .nav.is-over-light::before {
+  background: var(--header-surface, #fff);
+  border-bottom-color: rgba(28, 28, 28, 0.08);
+}
+html .nav.is-over-light .nav__logo img { filter: brightness(0); }
+html .nav.is-over-light .nav__cta { background: #1c1c1c; color: #fff; }
+html .nav.is-over-light .theme-switch { background: #e8edf1; border-color: #1c1c1c20; }
+html .nav.is-over-light .theme-switch button { color: #62636a; }
+html .nav.is-over-light .theme-switch button:hover { color: #1c1c1c; background: #ffffff80; }
+html .nav.is-over-light .theme-switch button[aria-pressed="true"] { color: #1c1c1c; background: #fff; }
+@media (max-width: 760px) { .nav { width: calc(100% - 48px); } }
+@media (max-width: 360px) { .nav { width: calc(100% - 36px); } }
+@media (max-width: 600px) {
+  .nav::before { bottom: -68px; }
+  html { scroll-padding-top: 136px; }
+}
+
+html[data-theme="light"] .nav:not(.is-over-light) .nav__logo img { filter: none; }
+
+/* Center navigation on the viewport, independently of the action group. */
+@media (min-width:1501px) {
+  .nav__mid { position:absolute; left:50%; transform:translateX(-50%); gap:18px; }
+  .nav__actions { margin-left:auto; }
+}
+@media (max-width:1500px) { .nav__mid { display:none; } }
+
+/* Current chapter stays underlined independently of the letter hover animation. */
+.nav__mid > a { position:relative; overflow:visible; }
+.nav__mid > a::after { content:""; position:absolute; left:0; right:0; bottom:-7px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:center; transition:transform .2s; }
+.nav__mid > a[aria-current="location"]::after { transform:scaleX(1); }
+.mobile-menu__links a[aria-current="location"] { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:7px; }
+@media(prefers-reduced-motion:reduce) { .nav__mid > a::after { transition:none; } }

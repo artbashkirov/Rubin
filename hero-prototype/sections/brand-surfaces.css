@@ -1,0 +1,46 @@
+/* Canonical Dark surface from the original brandbook, not pure black. */
+:root { --brand-dark:#101012; --brand-ink:#1c1c1c; --brand-graphite:#28282a; --page-background:var(--brand-dark); --surface-dark-blue:var(--brand-dark); }
+html:not([data-theme="light"]) :is(body,.showcase,.rubin-network,.rubin-builders,.rubin-final-cta) { background-color:var(--brand-dark); }
+.rubin-press, html[data-theme] .rubin-press { background:#fff; color:#1c1c1c; }
+.hero-pin, .rubin-footer { background-color:var(--brand-dark); }
+/* Rubin_Brandbook_REFERENCE.pdf, pages 14–15 (A04/A05).
+   AI is a lateral sapphire/steel light field; FAQ is a low burgundy pool.
+   The same palette creates different compositions, rather than mirrored glows. */
+.rubin-ai, .rubin-faq,
+html[data-theme] .rubin-ai, html[data-theme] .rubin-faq {
+  --brand-surface-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.025' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color:var(--brand-dark);
+  background-repeat:repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size:180px 180px, auto, auto, auto, auto;
+  color:#f7f7f8;
+}
+/* Cold, wide light enters from the left; a narrow steel highlight brings depth
+   to the copy area, with only a distant ruby edge beside the interface. */
+.rubin-ai, html[data-theme] .rubin-ai {
+  background-image:
+    var(--brand-surface-grain),
+    radial-gradient(ellipse 32% 85% at 0% 38%, rgb(140 168 188 / .16), rgb(140 168 188 / .025) 55%, transparent 88%),
+    radial-gradient(ellipse 82% 115% at 1% 60%, rgb(48 88 168 / .56), rgb(48 88 168 / .22) 43%, transparent 78%),
+    radial-gradient(ellipse 38% 65% at 108% 30%, rgb(128 8 32 / .31), transparent 76%),
+    linear-gradient(100deg, rgb(48 88 168 / .07), transparent 55%, rgb(16 16 18 / .4));
+}
+/* Warm, broad color rises from below the left half. Sapphire is confined to
+   the upper right; its overlap with Deep Ruby creates a muted plum centre. */
+.rubin-faq, html[data-theme] .rubin-faq {
+  background-image:
+    var(--brand-surface-grain),
+    radial-gradient(ellipse 84% 92% at 13% 112%, rgb(128 8 32 / .76), rgb(128 8 32 / .38) 47%, transparent 88%),
+    radial-gradient(ellipse 58% 66% at 97% -8%, rgb(48 88 168 / .3), rgb(48 88 168 / .08) 50%, transparent 90%),
+    radial-gradient(ellipse 66% 48% at 45% 102%, rgb(48 88 168 / .14), transparent 85%),
+    linear-gradient(174deg, rgb(16 16 18 / .3) 12%, transparent 58%, rgb(128 8 32 / .13));
+}
+.rubin-ai,
+html[data-theme] .rubin-ai {
+  background:#fff;
+  background-image:none;
+  color:#101012;
+  padding-bottom:96px;
+}
+.rubin-ai .ra-description { color:#b2b7c2; }
+.rubin-ai :is(.ra-eyebrow,.ra-signature,.ra-permissions) { color:#969eae; }
+.rubin-faq .rq-answer p { color:#b8bdc8; }
