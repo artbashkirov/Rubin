@@ -9,7 +9,7 @@
   const pages = playback.querySelector('.rp-pages');
   const toggle = playback.querySelector('.rp-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const DURATION = 6000;
+  const DURATION = 3500;
   let positions = [], buttons = [], current = 0, elapsed = 0;
   let userPaused = reduced.matches, visible = false, focused = false;
   let raf = 0, previousTime = 0, settlingUntil = 0;
@@ -61,7 +61,7 @@
   function moveTo(index) {
     current = Math.max(0, Math.min(positions.length - 1, index));
     elapsed = 0;
-    settlingUntil = performance.now() + (reduced.matches ? 0 : 650);
+    settlingUntil = performance.now() + (reduced.matches ? 0 : 450);
     track.scrollTo({left: positions[current], behavior: reduced.matches ? 'instant' : 'smooth'});
     updateArrows();
     progress();

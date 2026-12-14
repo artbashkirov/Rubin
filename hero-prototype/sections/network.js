@@ -44,33 +44,74 @@ for(let j=0;j<540;j++){
   s.points=Array.from({length:N+1},(_,i)=>strandPoint(s,i/N));strands.push(s);
 }
 
-function rotate(p,yaw,pitch=0){
-  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-  const x=p[0]*cy+p[2]*sy,z=p[2]*cy-p[0]*sy;
-  return [x,p[1]*cp-z*sp,p[1]*sp+z*cp];
+function rotate(p,yaw,pitch=0,roll=0){
+  const cr=Math.cos(roll),sr=Math.sin(roll);
+  let x=p[0]*cr-p[1]*sr,y=p[0]*sr+p[1]*cr,z=p[2];
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const x2=x*cy+z*sy,z2=z*cy-x*sy;
+  x=x2;z=z2;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch);
+  return [x,y*cp-z*sp,y*sp+z*cp];
 }
-function makeNetwork(kind,center,radius,phase){
+function makeNetwork(kind,center,radius,phase,dir=[1,0,0]){
   const lines=[];
   if(kind==='sphere'){
-    for(let i=0;i<44;i++){
-      const az=i/44*TAU;
-      lines.push(Array.from({length:49},(_,j)=>{const a=j/48*TAU;return [Math.cos(a)*Math.cos(az),Math.sin(a),Math.cos(a)*Math.sin(az)]}));
-    }
-    for(let i=1;i<12;i++){
-      const lat=i/12*Math.PI,r=Math.sin(lat),y=Math.cos(lat);
-      lines.push(Array.from({length:49},(_,j)=>[r*Math.cos(j/48*TAU),y,r*Math.sin(j/48*TAU)]));
+    for(const scale of [1,.68]){
+      for(let i=0;i<16;i++){
+        const az=i/16*TAU;
+        lines.push(Array.from({length:37},(_,j)=>{const a=j/36*TAU;return [Math.cos(a)*Math.cos(az)*scale,Math.sin(a)*scale,Math.cos(a)*Math.sin(az)*scale]}));
+      }
+      for(let i=1;i<7;i++){
+        const lat=i/7*Math.PI,r=Math.sin(lat)*scale,y=Math.cos(lat)*scale;
+        lines.push(Array.from({length:37},(_,j)=>[r*Math.cos(j/36*TAU),y,r*Math.sin(j/36*TAU)]));
+      }
     }
   }else{
-    const vertices=kind==='cube'?[[1,1,1],[-1,1,1],[-1,-1,1],[1,-1,1],[1,1,-1],[-1,1,-1],[-1,-1,-1],[1,-1,-1]]:[[0,-1.35,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,1.35,0]];
-    const edges=kind==='cube'?[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]:[[0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]];
-    for(let k=0;k<8;k++)for(const [ai,bi] of edges){
-      const a=vertices[ai],b=vertices[bi],shrink=1-k*.045;
-      lines.push(Array.from({length:17},(_,j)=>{const u=j/16;return a.map((v,q)=>mix(v,b[q],u)*shrink+.013*Math.sin(u*Math.PI)*Math.sin(k+q))}));
-    }
+    const tetra=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+    const vertices=kind==='cube'?[[1,1,1],[-1,1,1],[-1,-1,1],[1,-1,1],[1,1,-1],[-1,1,-1],[-1,-1,-1],[1,-1,-1]]:kind==='tetra'?tetra:[[0,-1.2,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,1.2,0]];
+    const edges=kind==='cube'?[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]:kind==='tetra'?[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]:[[0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]];
+    const bundle=(a,b)=>{
+      const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+      const len=Math.hypot(d[0],d[1],d[2])||1, dir=d.map(v=>v/len);
+      const tmp=Math.abs(dir[1])<.9?[0,1,0]:[1,0,0];
+      const n1=norm(cross(dir,tmp)), n2=cross(dir,n1);
+      for(let s=0;s<8;s++){
+        const ang=s/8*TAU, spread=.07+(s%3)*.03;
+        const ox=(n1[0]*Math.cos(ang)+n2[0]*Math.sin(ang))*spread;
+        const oy=(n1[1]*Math.cos(ang)+n2[1]*Math.sin(ang))*spread;
+        const oz=(n1[2]*Math.cos(ang)+n2[2]*Math.sin(ang))*spread;
+        const pts=[];
+        for(let j=0;j<=16;j++){
+          const u=j/16, w=.4+.6*Math.sin(u*Math.PI);
+          pts.push([a[0]+d[0]*u+ox*w, a[1]+d[1]*u+oy*w, a[2]+d[2]*u+oz*w]);
+        }
+        lines.push(pts);
+      }
+    };
+    for(const scale of [1,.62]) for(const [ai,bi] of edges) bundle(vertices[ai].map(v=>v*scale), vertices[bi].map(v=>v*scale));
   }
-  return {kind,center,radius,phase,lines};
+  // Resting pose: cube in a calm ¾ view, octahedron poles on world Y, sphere neutral.
+  const restYaw=0;
+  return {kind,center,radius,phase,restYaw,lines,dir};
 }
-networks.push(makeNetwork('diamond',[-1.28,-1.22,0],.26,0),makeNetwork('cube',[1.28,-.76,0],.20,0),makeNetwork('sphere',[1.13,1.05,0],.28,0));
+function onSideRay(axis,dist){
+  const n=Math.hypot(axis[0],axis[1])||1;
+  const dir=[axis[0]/n,axis[1]/n,0];
+  return {center:[dir[0]*dist,dir[1]*dist,0],dir};
+}
+// Beyond the side-ray tips. +X is screen-left, +Y is screen-down.
+const rays=[
+  onSideRay([.98,-.52],1.42),
+  onSideRay([-.98,-.52],1.42),
+  onSideRay([.98,.52],1.42),
+  onSideRay([-.98,.52],1.42)
+];
+networks.push(
+  makeNetwork('cube',rays[0].center,.2,.7,rays[0].dir),
+  makeNetwork('diamond',rays[1].center,.22,0,rays[1].dir),
+  makeNetwork('sphere',rays[2].center,.24,1.4,rays[2].dir),
+  makeNetwork('tetra',rays[3].center,.22,2.1,rays[3].dir)
+);
 let width=1,height=1,unit=1,time=0,last=0,paused=reduced.matches,visible=true,raf=0,active=-1;
 const query=new URLSearchParams(location.search);const previewTime=Number(query.get('t'));
 if(query.has('t')&&Number.isFinite(previewTime)){time=((previewTime%DURATION)+DURATION)%DURATION;paused=true;}
@@ -87,7 +128,7 @@ new ResizeObserver(resize).observe(scene);
 function camera(t){
   t=Math.min(t,24.6);
   const reveal=ramp(t,6.3,12);
-  const external=ramp(t,16.4,20.5);
+  const external=ramp(t,6.3,12);
   const leadU=.16+.30*ramp(t,1.8,7.8);
   const lead=strandPoint(strands[0],leadU);
   const forward=norm(sub(strandPoint(strands[0],leadU+.012),strandPoint(strands[0],leadU-.012)));
@@ -102,13 +143,27 @@ function camera(t){
   const wideDirection=[Math.sin(yaw),0,Math.cos(yaw)];
   const distance=Math.exp(mix(Math.log(Math.hypot(...chaseOffset)),Math.log(4.8/.98),reveal));
   const target=lerp3(chaseTarget,[0,0,0],reveal);
-  const eye=add(target,mul(slerp3(norm(chaseOffset),wideDirection,reveal),distance));
-  const f=norm(sub(target,eye)),right=norm(cross(f,worldUp)),up=norm(cross(right,f));
-  return {eye,f,right,up,focal:unit*mix(2.8,4.8,reveal),external,macro:1-reveal,lead,leadU};
+  let eye=add(target,mul(slerp3(norm(chaseOffset),wideDirection,reveal),distance));
+  let aim=target;
+  // Large frontal star, reached during step 2 so step 3 does not zoom again.
+  const frontDist=2.15;
+  const flyFocal=unit*mix(2.8,4.8,reveal);
+  const frontFocal=height*.5*frontDist/1.55;
+  eye=lerp3(eye,[0,0,frontDist],external);
+  aim=lerp3(aim,[0,0,0],external);
+  const f=norm(sub(aim,eye)),right=norm(cross(f,worldUp)),up=norm(cross(right,f));
+  return {eye,f,right,up,focal:mix(flyFocal,frontFocal,external),external,macro:1-reveal,lead,leadU};
 }
 function project(p,c){
   const v=sub(p,c.eye),z=dot3(v,c.f);if(z<.025)return null;
   return [width*.5+dot3(v,c.right)*c.focal/z,height*.5-dot3(v,c.up)*c.focal/z,z];
+}
+// Satellites sit off the lens axis. Perspective turns a sphere into an egg
+// and a cube into a trapezoid — draw each figure in its own orthographic frame.
+function projectFigure(p,origin,c){
+  const o=project(origin,c);if(!o)return null;
+  const v=sub(p,origin),scale=c.focal/Math.max(o[2],.2);
+  return [o[0]+dot3(v,c.right)*scale,o[1]-dot3(v,c.up)*scale,o[2]];
 }
 function dot(x,y,r,alpha,blur=false){
   if(alpha<.015||x< -30||x>width+30||y< -30||y>height+30)return;
@@ -171,21 +226,29 @@ function drawStrand(s,index,c,t){
   }
 }
 function drawNetwork(net,c,t,i){
-  const appear=ramp(t,16.6+i*.7,20+i*.7)*(1-ramp(t,24.6,27.7));if(appear<.002)return;
-  const yaw=t*.045+net.phase,tilt=0;
-  const point=p=>{const r=rotate(p,yaw,tilt);return net.center.map((v,k)=>v+r[k]*net.radius)};
-  ctx.strokeStyle='#fff';ctx.lineWidth=.5;
+  const appear=ramp(t,12.1+i*.45,14+i*.45)*(1-ramp(t,24.6,27.7));if(appear<.002)return;
+  // Keep solids upright (world Y). Face the camera with a tiny idle turn —
+  // no free tumble that made the cube / octahedron look skewed.
+  // Fixed orthographic pose: parallel edges, no perspective squash.
+  // Roll puts a cube face square to the ray; yaw and pitch keep the solid in 3/4 so the depth reads.
+  const roll=net.kind==='cube'||net.kind==='tetra'?Math.atan2(net.dir[1],net.dir[0]):0;
+  const yaw=net.kind==='cube'?.62:net.kind==='diamond'?.55:net.kind==='tetra'?.7:0;
+  const tilt=net.kind==='cube'?.5:net.kind==='diamond'?.35:net.kind==='tetra'?.5:0;
+  const point=p=>{const r=rotate(p,yaw,tilt,roll);return net.center.map((v,k)=>v+r[k]*net.radius)};
+  const place=p=>projectFigure(p,net.center,c);
+  ctx.strokeStyle='#fff';ctx.lineWidth=net.kind==='sphere'?.45:.62;
+  ctx.lineCap='round';ctx.lineJoin='round';
   for(let j=0;j<net.lines.length;j++){
-    ctx.globalAlpha=appear*(j%8===0?.48:.22);ctx.beginPath();
-    let drawing=false;net.lines[j].forEach(p=>{const q=project(point(p),c);if(!q){drawing=false;return}if(!drawing)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);drawing=true});ctx.stroke();
-    if(j%9===0){const path=net.lines[j],p=path[Math.floor(((t*.12+j*.19)%1)*path.length)],q=project(point(p),c);if(q)dot(q[0],q[1],.8,appear*.7)}
+    ctx.globalAlpha=appear*.34;ctx.beginPath();
+    let drawing=false;net.lines[j].forEach(p=>{const q=place(point(p));if(!q){drawing=false;return}if(!drawing)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);drawing=true});ctx.stroke();
+    if(j%3===0){const path=net.lines[j];for(const u of [.22,.5,.78]){const p=path[Math.min(path.length-1,Math.floor(u*(path.length-1)))],q=place(point(p));if(q)dot(q[0],q[1],.4,appear*.28)}}
   }
   // A few fine filaments carry data to the surrounding networks.
   for(let k=0;k<9;k++){
     const points=[];
     for(let j=0;j<=40;j++){
-      const u=j/40,bend=Math.sin(Math.PI*u)*(.06+k*.012);
-      points.push(project([net.center[0]*u,net.center[1]*u+bend,net.center[2]*u+Math.sin(Math.PI*u)*k*.018],c));
+      const u=j/40;
+      points.push(project([net.center[0]*u,net.center[1]*u,net.center[2]*u],c));
     }
     ctx.globalAlpha=appear*.075;ctx.lineWidth=.45;ctx.beginPath();let drawing=false;points.forEach(p=>{if(!p){drawing=false;return}if(drawing)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);drawing=true});ctx.stroke();
     if(k%3===0){let u=((t*.1+k*.2+i*.3)%1);if(k%2)u=1-u;const p=points[Math.floor(u*40)];if(p)dot(p[0],p[1],1,appear*ramp(u,0,.08)*(1-ramp(u,.92,1))*.8)}
@@ -224,7 +287,7 @@ function render(){
   for(let i=0;i<networks.length;i++)drawNetwork(networks[i],c,time,i);
   drawLead(c,time);
   ctx.globalAlpha=glow.globalAlpha=1;
-  const phase=time<7.5?0:time<16.5?1:2,bounds=[0,7.5,16.5,28];
+  const phase=time<7.5?0:time<12?1:2,bounds=[0,7.5,12,28];
   if(phase!==active){active=phase;steps.forEach((s,i)=>{s.classList.toggle('active',i===active);s.setAttribute('aria-pressed',String(i===active))})}
   steps.forEach((s,i)=>s.style.setProperty('--progress',i===phase?clamp((time-bounds[i])/(bounds[i+1]-bounds[i])):0));
   scene.dataset.phase=String(phase+1);scene.dataset.time=time.toFixed(2);
@@ -239,7 +302,7 @@ function tick(now){
   raf=requestAnimationFrame(tick);
 }
 steps.forEach((s,i)=>s.addEventListener('click',()=>{
-  const targets=[0,11.5,20.5];
+  const targets=[0,9.2,12.2];
   if(reduced.matches||paused){time=targets[i];transition=null;render()}
   else transition={from:time,to:targets[i],start:performance.now()};
 }));

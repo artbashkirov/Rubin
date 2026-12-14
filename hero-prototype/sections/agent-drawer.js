@@ -10,7 +10,7 @@
   const copyStep = { text: 'Скопируйте адрес MCP-сервера Rubin', copy: server.url };
   const models = {
     ChatGPT: {
-      icon: 'chatgpt.svg',
+      wordmark: 'chatgpt-wordmark.svg',
       label: 'Подключение ChatGPT к Rubin',
       steps: [
         copyStep,
@@ -21,6 +21,8 @@
     },
     Claude: {
       icon: 'claude.svg',
+      wordmark: 'claude-wordmark.svg',
+      lockup: true,
       label: 'Подключение Claude к Rubin',
       steps: [
         copyStep,
@@ -30,7 +32,7 @@
       ]
     },
     Grok: {
-      icon: 'grok.svg',
+      wordmark: 'grok-wordmark.svg',
       label: 'Подключение Grok к Rubin',
       steps: [
         copyStep,
@@ -50,8 +52,13 @@
     <div class="ra-drawer-scrim"></div>
     <div class="ra-drawer-card">
       <div class="ra-drawer-head ra-drawer-row">
-        <span class="ra-drawer-badge"><img alt=""></span>
-        <button class="ra-drawer-close" type="button">закрыть</button>
+        <div class="ra-drawer-brand" aria-hidden="true">
+          <img class="ra-drawer-mark" alt="">
+          <img class="ra-drawer-wordmark" alt="">
+        </div>
+        <button class="ra-drawer-close" type="button" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </div>
       <div class="ra-drawer-scroll">
         <ol class="ra-drawer-steps"></ol>
@@ -100,7 +107,12 @@
   function render(name) {
     const model = models[name] || models.ChatGPT;
     dialog.setAttribute('aria-label', model.label);
-    $('.ra-drawer-badge img').src = icons + model.icon;
+    const brand = $('.ra-drawer-brand');
+    brand.classList.toggle('is-lockup', !!model.lockup);
+    const mark = $('.ra-drawer-mark');
+    if (model.icon) mark.src = icons + model.icon;
+    else mark.removeAttribute('src');
+    $('.ra-drawer-wordmark').src = icons + model.wordmark;
     $('.ra-drawer-steps').replaceChildren(...model.steps.map((data, n) => step(n + 1, data)));
     dialog.querySelectorAll('.ra-drawer-row').forEach((row, n) => row.style.setProperty('--delay', 280 + n * 80 + 'ms'));
     $('.ra-drawer-scroll').scrollTop = 0;

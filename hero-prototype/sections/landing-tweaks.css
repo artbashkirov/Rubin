@@ -1,0 +1,164 @@
+/* Landing-wide tweaks loaded LAST so #id.class rules win over per-section CSS.
+   1) Desktop rhythm: ~200px between sections (100px block padding each side),
+      ~100px from a section heading to its content block.
+   2) Scroll reveal: elements fade/rise in as they enter the viewport.
+   3) Section title line-height lock to terminal reference (LH = 1). */
+
+/* ---- 1. Desktop vertical rhythm ------------------------------------- */
+@media (min-width: 1025px) {
+  #terminal.showcase,
+  #agent.rubin-ai,
+  #payments.pay,
+  #earn.rubin-vault,
+  #press.rubin-press,
+  #network.rubin-network,
+  #app.rubin-app,
+  #faq.rubin-faq,
+  #trade.rubin-final-cta {
+    padding-block: 100px;
+  }
+
+  #trade.rubin-final-cta {
+    padding-top: 0;
+    padding-bottom: 200px;
+  }
+
+  /* Hero has no bottom padding, so the first section supplies the full 200. */
+  #terminal.showcase { padding-top: 200px; }
+
+  /* Star hangs into the FAQ padding; keep a clear gap above its tip. */
+  #faq.rubin-faq { padding-bottom: 200px; }
+
+  /* Heading -> content gap = 100px where the heading directly precedes it. */
+  #terminal-title,
+  #ra-title,
+  #pay-title,
+  #network-title { margin-bottom: 100px; }
+
+  #earn .rv-heading { margin-bottom: 100px; }
+  /* Press track uses margin-top:-12 for hover bleed → heading mb 112 = visual 100. */
+  #press .rp-heading { margin-bottom: 112px; }
+  #ap-title { margin-bottom: 100px; }
+}
+
+/* ---- 1b. FAQ light overrides ---------------------------------------- */
+#faq.rubin-faq {
+  background: #fff;
+  background-image: none;
+  color: #1c1c1c;
+  color-scheme: light;
+}
+#faq #rq-title {
+  color: #e01119;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "ss06" 1;
+}
+#faq .rq-item { border-bottom: 3px solid #1c1c1c; }
+#faq .rq-item summary { color: #1c1c1c; }
+#faq .rq-item summary:hover { color: #e01119; }
+#faq .rq-answer p { color: #1c1c1c; }
+#faq .rq-answer a { color: #1c1c1c; }
+
+/* Network: white outer shell (panel stays dark) — beat brand-surfaces */
+#network.rubin-network {
+  background: #fff;
+  color: #1c1c1c;
+  color-scheme: light;
+}
+
+/* Final CTA stays milky — beat brand-surfaces dark default */
+#trade.rubin-final-cta {
+  background: #faf9f6;
+  color: #1c1c1c;
+  color-scheme: light;
+}
+#trade #rf-title {
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
+  font-size: clamp(40px, 4.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1c1c1c;
+}
+#trade .rf-sub { color: #62636a; }
+#trade .rf-button {
+  background: #e01119;
+  color: #fff;
+}
+#trade .rf-button:hover { background: #101012; color: #fff; }
+
+/* ---- 1c. Section titles: match terminal LH=1 ------------------------ */
+#ra-title,
+#pay-title,
+#rv-title,
+#rp-title,
+#network-title,
+#ap-title,
+#rq-title {
+  line-height: 1 !important;
+}
+@media (min-width: 1604px) {
+  #pay-title,
+  #rv-title,
+  #rp-title,
+  #ap-title { line-height: 92px !important; }
+}
+
+/* ---- 2. Scroll reveal — deeper fade, softer rise -------------------- */
+html.reveal .rn-title,
+html.reveal #terminal-title,
+html.reveal #ra-title,
+html.reveal #pay-title,
+html.reveal #rv-title,
+html.reveal #rp-title,
+html.reveal #ap-title,
+html.reveal .ap-card-title,
+html.reveal #rq-title,
+html.reveal #rf-title,
+html.reveal .rf-sub,
+html.reveal .terminal-grid > li,
+html.reveal .pay-card,
+html.reveal .rv-card,
+html.reveal .rq-item,
+html.reveal .ap-card,
+html.reveal .rf-mark,
+html.reveal .rf-button {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1.05s cubic-bezier(.16, 1, .3, 1), transform 1.05s cubic-bezier(.16, 1, .3, 1);
+  will-change: opacity, transform;
+}
+
+html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #rp-title, #ap-title, .ap-card-title, #rq-title, #rf-title, .rf-sub, .terminal-grid > li, .pay-card, .rv-card, .rq-item, .ap-card, .rf-mark, .rf-button).is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal .rn-title,
+  html.reveal #terminal-title,
+  html.reveal #ra-title,
+  html.reveal #pay-title,
+  html.reveal #rv-title,
+  html.reveal #rp-title,
+  html.reveal #ap-title,
+  html.reveal .ap-card-title,
+  html.reveal #rq-title,
+  html.reveal #rf-title,
+  html.reveal .rf-sub,
+  html.reveal .terminal-grid > li,
+  html.reveal .pay-card,
+  html.reveal .rv-card,
+  html.reveal .rq-item,
+  html.reveal .ap-card,
+  html.reveal .rf-mark,
+  html.reveal .rf-button {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

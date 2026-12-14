@@ -147,7 +147,7 @@ html[data-theme="light"] .rubin-vault { background-color: #fff; color: #1c1c1c; 
 .rv-axis-zero { bottom: -16px; }
 .rv-bar-value { font-size: 16px; font-variant-numeric: normal; white-space: nowrap; color: #c9ccd4; margin-bottom: 12px; }
 .rv-bar { position: relative; width: 100%; border-radius: 0; border: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0; min-height: 0; }
-.rv-bar--start { height: calc(var(--rv-bar-max, 250px) * var(--rv-start-ratio, .384615)); background: linear-gradient(180deg, #303640, #191c22); }
+.rv-bar--start { height: calc(var(--rv-bar-max, 250px) * var(--rv-start-ratio, .384615)); background: linear-gradient(180deg, #6b7480, #474e58); }
 .rv-bar--end { height: calc(var(--rv-bar-max, 250px) * var(--rv-end-ratio, .468838)); background: linear-gradient(155deg, #ff8c62, #e01119 45%, #800820); box-shadow: 0 -20px 70px #e0111918; }
 .rv-bar-profit { position: absolute; inset: 0 0 auto; height: 17.964%; border-bottom: 1px dashed rgba(255,255,255,.35); background: rgba(140,168,188,.13); border-radius: 0; }
 .rv-bar-caption { margin-top: 14px; min-height: 20px; font-size: 14px; color: #b7bac3; white-space: nowrap; }

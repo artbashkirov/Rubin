@@ -46,10 +46,13 @@
 .rubin-footer .rft-store:hover { border-color: currentColor; text-decoration: none; }
 .rubin-footer .rft-column h2 {
   margin: 6px 0 18px;
-  color: var(--rft-muted);
+  color: #e01119;
+  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
   font-size: var(--type-caption, .875rem);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.4;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 .rubin-footer .rft-column ul { margin: 0; padding: 0; list-style: none; }
 .rubin-footer .rft-column li { margin: 0; }
@@ -71,7 +74,7 @@
   justify-content: space-between;
   gap: 24px;
   padding-top: 24px;
-  border-top: 1px solid var(--rft-line);
+  border-top: 3px solid var(--rft-line);
   color: var(--rft-muted);
   font-size: var(--type-caption, .875rem);
   line-height: 1.4;
@@ -109,3 +112,84 @@
 @media(max-width:760px) { .rft-bottom-actions { gap:20px; width:100%; justify-content:space-between; } }
 
 .rubin-footer .rft-social-icon { width:20px; height:20px; flex:none; margin-right:10px; }
+
+/* Brand column additions: social row, Instagram grid, meta note */
+.rubin-footer .rft-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.rubin-footer .rft-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--rft-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rft-muted);
+  line-height: 0;
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.rubin-footer .rft-social-link svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+}
+.rubin-footer .rft-social .rft-social-icon { margin-right: 0; }
+.rubin-footer .rft-social-link:hover {
+  color: #fff;
+  border-color: currentColor;
+  text-decoration: none;
+}
+.rubin-footer .rft-social-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.rubin-footer .rft-instagram {
+  overflow: hidden;
+  margin-top: 28px;
+  width: calc(5 * 56px + 4 * 8px);
+  max-width: 100%;
+}
+.rubin-footer .rft-ig-track {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+}
+.rubin-footer .rft-ig-tile {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 0;
+  background: linear-gradient(145deg, #2d2e31, #202124);
+  transition: filter .18s ease, opacity .18s ease;
+}
+.rubin-footer .rft-ig-tile:hover {
+  filter: brightness(1.12);
+  text-decoration: none;
+}
+.rubin-footer .rft-ig-tile:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.rubin-footer .rft-meta-note {
+  margin: 16px 0 0;
+  max-width: 300px;
+  color: #74757c;
+  font-size: .75rem;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+
+/* Keep the brand column stacked vertically where the legacy layout went horizontal */
+@media (max-width: 1024px) {
+  .rubin-footer .rft-brand { display: block; }
+  .rubin-footer .rft-brand .rft-description { margin-top: 16px; }
+}
+@media (max-width: 760px) {
+  .rubin-footer .rft-social { margin-top: 20px; }
+  .rubin-footer .rft-instagram { margin-top: 22px; }
+}

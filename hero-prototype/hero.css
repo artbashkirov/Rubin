@@ -300,11 +300,6 @@ a {
 }
 
 @media (hover: hover) {
-  .roll:hover .roll__track {
-    top: -1.4em;
-    transition: top 0.4s cubic-bezier(0.25, 1, 0.5, 1) calc(var(--i, 0) * 30ms);
-  }
-
   .roll:hover .roll__arrow--in {
     width: 1.4em;
     margin-right: 0.7em;

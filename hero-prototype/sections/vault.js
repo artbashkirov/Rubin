@@ -12,7 +12,7 @@
   const scaleLabel = root.querySelector('#rv-scale-label');
   // Exact return of the published example; this is not a forecast or a fixed rate.
   const exampleReturn = 840.88 / 3840;
-  const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const min = Number(slider.min);
   const max = Number(slider.max);
@@ -114,11 +114,11 @@
   const playIntro = () => {
     if (touched || reducedMotion.matches || !desktop.matches) return;
     const token = ++introToken;
+    // Single one-directional sweep from 20 000 up to the resting value (25 000); no back-and-forth.
     const origin = currentAmount;
+    const introStart = 20000;
     const stops = [
-      { value: 10000, duration: 700 },
-      { value: 40000, duration: 1000 },
-      { value: origin, duration: 750 }
+      { value: origin, duration: 1100 }
     ];
     let index = 0;
     const show = value => {
@@ -149,7 +149,7 @@
       };
       frame = requestAnimationFrame(tick);
     };
-    introTimer = setTimeout(() => { if (token === introToken) next(); }, 420);
+    introTimer = setTimeout(() => { if (token === introToken) { show(introStart); next(); } }, 420);
   };
   const card = root.querySelector('.rv-calculator');
   if (card && 'IntersectionObserver' in window) {

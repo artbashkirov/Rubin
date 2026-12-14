@@ -5,8 +5,8 @@
   font-weight: 700;
   font-display: swap;
 }
-.photo-hero .photo-copy h1, .photo-hero .desktop-nav a, .photo-hero .photo-menu nav a,
-.photo-hero .main-cta, .photo-hero .header-cta {
+.photo-hero .photo-copy h1, .photo-hero .desktop-nav a, .photo-sticky .desktop-nav a, .photo-hero .photo-menu nav a,
+.photo-hero .main-cta, .photo-hero .header-cta, .photo-sticky .header-cta {
   font-family: "Rubin Hero Bold", sans-serif;
   font-weight: 700;
 }
@@ -27,6 +27,13 @@
   width: min(56vw, calc(var(--scene-height) * 1.0542));
   height: auto; z-index: -1;
 }
+.photo-hero.is-plate .subject {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
 .masthead {
   position: relative; z-index: 3;
   padding: clamp(16px, 1.35vw, 29px) var(--side) 0;
@@ -34,15 +41,75 @@
 }
 .photo-logo { display: block; width: clamp(100px, 7.9vw, 149px); height: auto; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(14px, 1.5vw, 32px); }
-.desktop-nav a { font-size: clamp(15px, 1.13vw, 22px); font-weight: 500; letter-spacing: 0; }
-.desktop-nav a:hover, .photo-menu nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.desktop-nav a { font-size: clamp(15px, 1.13vw, 22px); font-weight: 500; letter-spacing: 0; text-decoration: none; color: inherit; transition: color .2s ease; }
+.desktop-nav a[aria-current="location"],
+.photo-sticky .desktop-nav a[aria-current="location"] { color: #e01119; }
+.photo-menu nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.mobile-menu__links a[aria-current="location"] { color: #e01119; }
 .header-cta, .main-cta {
   display: inline-flex; align-items: center; justify-content: center;
-  font-weight: 500; line-height: 1; text-align: center; text-transform: uppercase;
+  font-weight: 700; line-height: 1; text-align: center; text-transform: uppercase;
+  letter-spacing: .25px;
 }
-.header-cta { min-height: 45px; padding: 0 clamp(20px, 1.6vw, 38px); background: #111; font-size: clamp(12px, .9vw, 16px); }
-.header-cta { letter-spacing: .25px; }
-.main-cta { letter-spacing: .5px; }
+.header-cta { min-height: 45px; padding: 0 clamp(20px, 1.6vw, 38px); background: #111; font-size: clamp(12px, .9vw, 16px); color: #fff; text-decoration: none; }
+/* Roll cells default to 1.4em; that parks glyphs above optical center in these CTAs. */
+.header-cta .roll__label,
+.main-cta .roll__label { align-items: center; }
+.header-cta .roll__char,
+.main-cta .roll__char,
+.header-cta .roll__track > span,
+.main-cta .roll__track > span {
+  height: 1em;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .header-cta.roll:hover .roll__track,
+  .main-cta.roll:hover .roll__track { top: 0; }
+}
+/* Sticky bar that appears after the hero leaves the viewport.
+   visibility:hidden while parked — otherwise rubber-band overscroll
+   reveals the off-screen bar above the real masthead. */
+.photo-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px max(5.3vw, calc((100vw - 2000px) / 2));
+  background: #fff;
+  color: #1c1c1c;
+  border-bottom: 1px solid rgb(28 28 28 / .08);
+  transform: translateY(calc(-100% - 24px));
+  visibility: hidden;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .35s;
+  pointer-events: none;
+}
+.photo-sticky.is-visible {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+/* Match masthead logo / horizontal rhythm so nav items don't jump on scroll. */
+.photo-sticky .photo-logo { width: clamp(100px, 7.9vw, 149px); filter: brightness(0); }
+.photo-sticky .header-cta { background: #111; color: #fff; }
+.photo-sticky .desktop-nav { display: flex; }
+.photo-sticky.is-over-light {
+  background: #fff;
+  color: #1c1c1c;
+  border-bottom-color: rgb(28 28 28 / .08);
+}
+.photo-sticky.is-over-light .photo-logo { filter: brightness(0); }
+.photo-sticky.is-over-light .header-cta { background: #111; color: #fff; }
+@media (max-width: 980px) {
+  .photo-sticky .desktop-nav { display: none; }
+  /* Only when nav is hidden — otherwise margin-left:auto packs links left of center. */
+  .photo-sticky .header-cta { margin-left: auto; }
+}
 .header-cta:hover { background: #272727; }
 .photo-menu { display: none; }
 .photo-copy { position: absolute; top: 20.6%; left: var(--side); width: min(51vw, 950px); }
@@ -63,24 +130,30 @@
   .masthead { justify-content: flex-start; }
   .desktop-nav { display: none; }
   .header-cta { margin-left: auto; }
-  .photo-menu { display: block; color: white; }
-  .photo-menu summary { list-style: none; width: 44px; height: 44px; display: grid; align-content: center; justify-content: center; gap: 4px; background: #111; cursor: pointer; }
-  .photo-menu summary::-webkit-details-marker { display: none; }
-  .photo-menu summary span { width: 20px; height: 2px; background: #fff; }
-  .photo-menu nav { position: absolute; right: var(--side); top: calc(100% + 6px); background: #111; min-width: 155px; padding: 8px 0; }
-  .photo-menu nav a { display: block; padding: 10px 20px; }
+  .photo-menu { display: grid; align-content: center; justify-content: center; gap: 4px; width: 44px; height: 44px; padding: 0; border: 0; color: white; background: #111; cursor: pointer; }
+  .photo-menu span { width: 20px; height: 2px; background: #fff; }
 }
 @media (max-width: 700px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
   .photo-hero { --side: 5.3vw; --scene-height: 100svh; }
   .masthead { gap: 8px; }
   .photo-logo { width: 100px; }
-  /* The scene is exactly one screen: the subject shrinks into the space under the CTA.
-     Her head starts 5% below the image top, and the image is 941 / 992 tall. */
-  .subject { width: min(116vw, calc(var(--scene-height) * .6), calc((var(--scene-height) - var(--copy-end, 300px) - 12px) / .95 / .9486)); }
-  .photo-copy { top: clamp(94px, 12%, 150px); width: calc(100% - var(--side) * 2); }
+  /* The photo covers the whole screen and the copy sits over it, like the mobile hero of
+     a well-known neobank. The subject fills edge to edge; the copy and CTA are pinned to
+     the bottom of the screen, over her dark top. */
+  .subject { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; right: auto; bottom: auto; }
+  .photo-copy { top: auto; bottom: clamp(28px, 5vh, 56px); width: calc(100% - var(--side) * 2); z-index: 2; }
   .photo-copy h1 { font-size: clamp(38px, 7.5vw, 72px); }
   .photo-copy p { width: 95%; max-width: 470px; font-size: clamp(16px, 3.2vw, 22px); margin-top: 12px; }
   .main-cta { margin-top: 18px; width: auto; min-height: 44px; padding: 14px 26px; font-size: 14px; }
+  /* A soft blur under the copy keeps the text readable over the photo. */
+  .photo-hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    z-index: 1; pointer-events: none;
+    -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    background: linear-gradient(to top, rgb(10 12 14 / 28%), rgb(10 12 14 / 0%));
+    -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+    mask-image: linear-gradient(to top, #000 55%, transparent);
+  }
 }
 /* Phones share one 20px page margin with every section below; the main CTA is the only button on screen. */
 @media (max-width: 760px) {

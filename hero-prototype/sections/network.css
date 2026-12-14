@@ -1,14 +1,41 @@
-/* Network section, artboard 1728. Inner column is 1540. */
-.rubin-network{color-scheme:dark;font-family:"RR Opague TRIAL",Arial,sans-serif;font-weight:400;color:#fff;font-synthesis:none;padding:96px 24px 72px;overflow:hidden;
-  background:
-    radial-gradient(ellipse 28% 30% at 0% 16%, rgb(255 140 98 / .06) 0%, rgb(224 17 25 / .12) 32%, rgb(224 17 25 / .035) 70%, transparent 100%),
-    radial-gradient(ellipse 40% 48% at 2% 86%, rgb(255 140 98 / .07) 0%, rgb(224 17 25 / .13) 30%, rgb(224 17 25 / .04) 68%, transparent 100%),
-    #101012}
+/* Network section, artboard 1728. Heading sits ABOVE the dark panel;
+   the panel itself has side insets matching other 1540-column blocks. */
+.rubin-network{
+  color-scheme:light;
+  font-family:"RR Opague TRIAL",Arial,sans-serif;
+  font-weight:400;
+  color:#1c1c1c;
+  font-synthesis:none;
+  padding:96px 24px 72px;
+  overflow:hidden;
+  background:#fff;
+}
 .rubin-network *{box-sizing:border-box}
 .rubin-network button{font:inherit}
 .rubin-network button:focus-visible{outline:1px solid #d8d8d8;outline-offset:8px}
 .rn-inner{width:min(1540px,100%);margin:0 auto}
-.rn-title{margin:0 0 48px;color:#e01119;font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;font-size:clamp(40px,8vw,92px);font-weight:700;line-height:1.087;letter-spacing:0;text-transform:uppercase;font-feature-settings:"ss06" 1}
+.rn-title{
+  margin:0 0 48px;
+  color:#e01119;
+  font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;
+  font-size:clamp(40px,8vw,92px);
+  font-weight:700;
+  line-height:1.087;
+  letter-spacing:0;
+  text-transform:uppercase;
+  font-feature-settings:"ss06" 1;
+}
+/* Dark panel with the warm corner gradient. */
+.rn-panel{
+  overflow:hidden;
+  color:#fff;
+  color-scheme:dark;
+  padding:48px 24px;
+  background:
+    radial-gradient(ellipse 28% 30% at 0% 16%, rgb(255 140 98 / .06) 0%, rgb(224 17 25 / .12) 32%, rgb(224 17 25 / .035) 70%, transparent 100%),
+    radial-gradient(ellipse 40% 48% at 2% 86%, rgb(255 140 98 / .07) 0%, rgb(224 17 25 / .13) 30%, rgb(224 17 25 / .04) 68%, transparent 100%),
+    #101012;
+}
 .rn-body{display:flex;flex-direction:column;gap:48px}
 .rn-steps{display:flex;flex-direction:column;width:100%}
 
@@ -16,18 +43,18 @@
    directly above the divider, as in the frame. */
 .rn-step{position:relative;display:block;width:100%;padding:32px 0;border:0;border-bottom:1px solid rgb(133 137 140 / .4);background:none;color:#fff;text-align:left;cursor:pointer;touch-action:manipulation;transition:padding-bottom .6s cubic-bezier(.22,1,.36,1)}
 .rn-step:first-child{padding-top:0}
-.rn-step.active{padding-bottom:28px}
+.rn-step.active{padding-bottom:28px;border-bottom-color:transparent}
 .rn-step-title{display:block;font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.24px}
 .rn-step-reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1),opacity .3s}
 .rn-step.active .rn-step-reveal{grid-template-rows:1fr;opacity:1;transition-delay:0s,.2s}
 .rn-step-body{display:block;min-height:0;overflow:hidden;font-size:16px;line-height:20px;letter-spacing:-.24px}
 .rn-step-body::before{content:"";display:block;height:8px}
 .rn-track{position:absolute;left:0;right:0;bottom:0;height:1px;opacity:0;transition:opacity .3s}
-.rn-step.active .rn-track{opacity:1}
+.rn-step.active .rn-track{opacity:1;background:rgb(133 137 140 / .4)}
 .rn-track>span{display:block;height:100%;background:#fff;transform:scaleX(var(--progress,0));transform-origin:left}
 
 /* Edges fade through a mask, not a dark overlay, so the warm glow shows through. */
-.rn-scene{position:relative;width:100%;max-width:750px;aspect-ratio:750/751;overflow:hidden;pointer-events:none;
+.rn-scene{position:relative;width:100%;max-width:750px;aspect-ratio:5/4;overflow:hidden;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(0deg,transparent,#000 17%,#000 83%,transparent);
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(0deg,transparent,#000 17%,#000 83%,transparent);
@@ -37,6 +64,7 @@
 
 @media(min-width:701px){
   .rubin-network{padding:120px 32px}
+  .rn-panel{padding:64px 48px}
   .rn-steps{max-width:486px}
   .rn-scene{align-self:center}
 }
@@ -45,10 +73,11 @@
 @media(min-width:1001px){
   .rubin-network{padding:clamp(120px,calc(200 / 1728 * 100vw),200px) max(32px,calc((100% - 1540px) / 2))}
   .rn-inner{container-type:inline-size}
-  .rn-title{width:calc(1013 / 1540 * 100cqw);margin:0 0 calc(100 / 1540 * 100cqw) calc(263 / 1540 * 100cqw);font-size:calc(92 / 1540 * 100cqw);line-height:calc(100 / 1540 * 100cqw);white-space:nowrap}
-  .rn-body{display:grid;grid-template-columns:minmax(0,486fr) minmax(0,750fr);column-gap:calc(172 / 1540 * 100cqw);align-items:center;padding-left:calc(132 / 1540 * 100cqw)}
+  .rn-title{width:calc(1013 / 1540 * 100cqw);margin:0 0 calc(100 / 1540 * 100cqw) 132px;font-size:calc(92 / 1540 * 100cqw);line-height:calc(100 / 1540 * 100cqw);white-space:nowrap}
+  .rn-panel{padding:calc(80 / 1540 * 100cqw) calc(48 / 1540 * 100cqw)}
+  .rn-body{display:grid;grid-template-columns:minmax(0,486fr) minmax(0,750fr);column-gap:calc(172 / 1540 * 100cqw);align-items:center;padding-left:calc(84 / 1540 * 100cqw)}
   .rn-steps,.rn-scene{max-width:none}
 }
 @media(min-width:1604px){.rn-step-title{line-height:24px}}
-@media(max-width:760px){.rubin-network{padding-left:20px;padding-right:20px}}
+@media(max-width:760px){.rubin-network{padding-left:20px;padding-right:20px}.rn-panel{padding:40px 16px}}
 @media(prefers-reduced-motion:reduce){.rn-step,.rn-step-reveal,.rn-track{transition:none}}
