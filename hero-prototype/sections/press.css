@@ -27,7 +27,7 @@
 .rp-controls svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .rubin-press :is(a,button):focus-visible { outline:2px solid #1c1c1c; outline-offset:3px; }
 @media(max-width:1200px) { .rp-heading { margin:0 0 48px; }.rp-heading h2 { font-size:clamp(40px,8vw,92px); line-height:1.05; }.rp-track { grid-auto-columns:min(487px,88%); gap:24px; } }
-@media(max-width:760px) { .rubin-press { --rp-gutter:24px; padding:72px var(--rp-gutter) 72px; }.rp-logo-slot { height:96px; }.rp-card { min-height:420px; padding:28px 24px 28px; }.rp-slot { min-height:420px; } }
+@media(max-width:760px) { .rubin-press { --rp-gutter:20px; padding:72px var(--rp-gutter) 72px; }.rp-logo-slot { height:96px; }.rp-card { min-height:420px; padding:28px 24px 28px; }.rp-slot { min-height:420px; } }
 @media(prefers-reduced-motion:reduce) { .rp-card { transition:none; }.rp-slot:hover .rp-card, .rp-slot:focus-within .rp-card { transform:none; } }
 
 .rp-logo-wordmark { display:flex; align-items:center; height:32px; max-width:148px; font-family:"Press Inter",Inter,Arial,sans-serif; font-size:15px; font-weight:600; line-height:1; letter-spacing:-.03em; white-space:nowrap; color:#17191b; filter:none; }

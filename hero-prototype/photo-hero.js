@@ -4,7 +4,13 @@
   const choice = section.querySelector('.photo-variant');
   const landscape = section.querySelector('.landscape');
   const subject = section.querySelector('.subject');
+  const copy = section.querySelector('.photo-copy');
   const directory = new URL('.', landscape.src);
+
+  const measureCopy = () => section.style.setProperty('--copy-end', copy.offsetTop + copy.offsetHeight + 'px');
+  const copyObserver = new ResizeObserver(measureCopy);
+  copyObserver.observe(section);
+  copyObserver.observe(copy);
   const params = new URLSearchParams(location.search);
   const scene = params.get('scene') === 'sea' ? 'sea' : 'desert';
   const shirt = params.get('shirt') === 'white' ? 'white' : 'black';

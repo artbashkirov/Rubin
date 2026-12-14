@@ -17,5 +17,5 @@
 .rq-answer a { color:#f7f7f8; text-decoration:underline; text-decoration-color:#ffffff66; text-underline-offset:4px; }
 .rubin-faq :is(summary,a):focus-visible { outline:2px solid #8ca8bc; outline-offset:6px; border-radius:2px; }
 @media(max-width:1024px) { .rubin-faq { padding-block:88px; }.rq-inner { gap:48px; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); } }
-@media(max-width:760px) { .rubin-faq { padding:72px 24px; scroll-margin-top:136px; }.rq-inner { grid-template-columns:1fr; gap:40px; }.rq-item summary { padding:24px 0; gap:20px; }.rq-answer { padding-right:0; padding-bottom:24px; } }
+@media(max-width:760px) { .rubin-faq { padding:72px 20px; scroll-margin-top:136px; }.rq-inner { grid-template-columns:1fr; gap:40px; }.rq-item summary { padding:24px 0; gap:20px; }.rq-answer { padding-right:0; padding-bottom:24px; } }
 @media(prefers-reduced-motion:reduce) { .rq-icon::after { transition:none; } }

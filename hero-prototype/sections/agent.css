@@ -114,6 +114,7 @@
  .rubin-ai .ra-controls{display:flex;flex-direction:column;gap:28px;padding:32px 24px 36px;background:#101012}
  .rubin-ai .ra-copy,.rubin-ai .ra-tabs,.rubin-ai .ra-model-cta,.rubin-ai .ra-window,.rubin-ai .ra-composer-slot,.rubin-ai .ra-logo{position:relative;left:auto;top:auto;width:auto;transform:none}
  .rubin-ai .ra-copy,.rubin-ai .ra-lead,.rubin-ai .ra-sub{width:100%}
+ .rubin-ai .ra-lead{font-size:28px;line-height:1}
  .rubin-ai .ra-tabs{flex-wrap:nowrap}
  .rubin-ai .ra-window{height:360px;background:#101012}
  .rubin-ai .ra-motion{height:100%}
@@ -121,8 +122,12 @@
  .rubin-ai .ra-logo{position:absolute;top:48px;left:50%;transform:translateX(-50%)}
  .rubin-ai .ra-composer-slot{position:absolute;left:24px;right:24px;top:auto;bottom:28px;width:auto}
 }
+/* Lead matches the payment card titles, which step down at the same width. */
+@media(max-width:899px){
+ .rubin-ai .ra-lead{font-size:26px}
+}
 @media(max-width:760px){
- .rubin-ai{padding:64px 24px}
+ .rubin-ai{padding:64px 20px}
  .rubin-ai .ra-composer-slot{left:16px;right:16px;bottom:16px}
  .rubin-ai .ra-composer{height:auto;min-height:56px;gap:10px;padding:10px 10px 10px 16px}
  .rubin-ai .ra-composer-text,.rubin-ai .ra-morph-text span{font-size:16px;line-height:22px}

@@ -76,6 +76,6 @@ html[data-theme="light"] :is(.rb-tab,.rb-pause):hover { color:#252a33; backgroun
 @media (max-width:1200px) {.rb-cards { gap:16px; }.rb-role-card { padding:20px; } }
 @media (max-width:1100px) and (min-width:761px) { .rb-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }.rb-role-card { min-height:260px; }.rb-showcase { grid-column:1/-1; width:100%; } }
 
-@media (max-width:760px) { .rubin-builders { padding:80px 24px 64px; }.rb-intro { align-items:flex-start; gap:24px; margin-bottom:36px; text-align:left; }.rb-eyebrow { margin-bottom:20px; }.rb-intro-side { max-width:480px; }.rb-intro-side p { margin-bottom:24px; }.rb-cards { grid-template-columns:minmax(0,1fr); max-width:520px; margin-inline:auto; }.rb-card { border-radius:18px; }.rb-role-card { padding:24px; min-height:250px; }.rb-showcase { grid-column:auto; } }
+@media (max-width:760px) { .rubin-builders { padding:80px 20px 64px; }.rb-intro { align-items:flex-start; gap:24px; margin-bottom:36px; text-align:left; }.rb-eyebrow { margin-bottom:20px; }.rb-intro-side { max-width:480px; }.rb-intro-side p { margin-bottom:24px; }.rb-cards { grid-template-columns:minmax(0,1fr); max-width:520px; margin-inline:auto; }.rb-card { border-radius:18px; }.rb-role-card { padding:24px; min-height:250px; }.rb-showcase { grid-column:auto; } }
 @media (max-width:360px) { .rb-role-card { padding:16px; }.rb-role-copy h3 { margin-bottom:6px; }.rb-role-icon { width:72px; height:72px; }.rb-tab { gap:0; } }
 @media (prefers-reduced-motion:reduce) { .rb-cta { transition:none; } }

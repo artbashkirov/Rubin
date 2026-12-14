@@ -112,6 +112,9 @@
   .pay h2 { font-size: clamp(36px, 10vw, 52px); }
   .pay-copy h3 { font-size: 26px; }
 }
+@media (max-width: 760px) {
+  .pay { padding-inline: 20px; }
+}
 
 /* Exact frame once the 1540 column fits: side inset 94 at 1728. */
 @media (min-width: 1604px) {

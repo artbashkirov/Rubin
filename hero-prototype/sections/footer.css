@@ -85,7 +85,7 @@
   .rubin-footer .rft-downloads { margin-top: 0; margin-left: auto; }
 }
 @media (max-width: 760px) {
-  .rubin-footer { padding: 0 24px 24px; }
+  .rubin-footer { padding: 0 20px 24px; }
   .rubin-footer .rft-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-block: 40px; }
   .rubin-footer .rft-brand { display: block; }
   .rubin-footer .rft-description { margin-top: 16px; }

@@ -126,3 +126,10 @@
 .showcase .feature__headline { font-size:clamp(1.75rem,1.5rem + .93vw,2.5rem); line-height:1.12; }
 .rubin-press #rp-title { font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif; font-size:92px; font-weight:700; line-height:100px; letter-spacing:0; text-transform:uppercase; color:#1c1c1c; }
 @media(max-width:1200px) { .rubin-press #rp-title { font-size:clamp(40px,8vw,92px); line-height:1.05; } }
+/* Stacked layouts share one section heading size; «Зарабатывайте» is the longest word and must fit a 320px screen. */
+@media(max-width:1000px) {
+  :root h2:is(#terminal-title,#ra-title,#pay-title,#rv-title,#rp-title,#network-title,#rq-title,#rf-title) { font-size:clamp(56px,7vw,70px); line-height:1.05; }
+}
+@media(max-width:760px) {
+  :root h2:is(#terminal-title,#ra-title,#pay-title,#rv-title,#rp-title,#network-title,#rq-title,#rf-title) { font-size:clamp(30px,9.4vw,56px); }
+}

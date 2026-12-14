@@ -8,7 +8,7 @@ html[data-theme] .rubin-app {
   font-family: "RR Opague TRIAL", Arial, sans-serif;
   font-weight: 400;
   font-synthesis: none;
-  padding: 56px 24px 72px;
+  padding: 56px 20px 72px;
 }
 .ap-inner { width: min(1540px, 100%); margin: 0 auto; }
 .ap-card {
@@ -94,6 +94,9 @@ html[data-theme] .rubin-app {
 @media (min-width: 700px) {
   .rubin-app { padding: 64px 32px 88px; }
   .ap-card { padding: 56px 48px 0; }
+}
+@media (min-width: 700px) and (max-width: 760px) {
+  .rubin-app { padding-inline: 20px; }
 }
 
 /* Two columns keep the frame proportions: percentage padding and margins

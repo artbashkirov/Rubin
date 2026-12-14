@@ -49,7 +49,7 @@
   .terminal-grid p { margin-top: 16px; font-size: clamp(18px, 2.4vw, 23px); }
 }
 @media (max-width: 760px) {
-  .terminal-content { width: auto; margin-inline: 24px; }
+  .terminal-content { width: auto; margin-inline: 20px; }
 }
 @media (max-width: 620px) {
   #terminal.terminal-features { padding: 88px 0 80px; }

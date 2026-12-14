@@ -10,5 +10,5 @@ html[data-theme="light"] .rubin-final-cta { background:#f4f6f8; color:#1c1c1c; }
 html[data-theme="light"] .rf-button { background:#1c1c1c; color:#fff; }
 html[data-theme="light"] .rf-button:hover { background:#35363b; }
 @media(max-width:1024px) { .rubin-final-cta { padding-block:80px 96px; }.rf-mark { width:160px; height:160px; } }
-@media(max-width:760px) { .rubin-final-cta { padding:64px 24px 80px; scroll-margin-top:126px; }.rf-inner { align-items:flex-start; text-align:left; }.rf-mark { width:144px; height:144px; margin-bottom:24px; }.rf-button { margin-top:28px; } }
+@media(max-width:760px) { .rubin-final-cta { padding:64px 20px 80px; scroll-margin-top:126px; }.rf-inner { align-items:flex-start; text-align:left; }.rf-mark { width:144px; height:144px; margin-bottom:24px; }.rf-button { margin-top:28px; } }
 @media(prefers-reduced-motion:reduce) { .rf-button { transition:none; }.rf-button:hover { transform:none; } }

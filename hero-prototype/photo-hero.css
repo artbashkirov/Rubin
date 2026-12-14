@@ -71,18 +71,22 @@
   .photo-menu nav a { display: block; padding: 10px 20px; }
 }
 @media (max-width: 700px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
-  .photo-hero { --side: 5.3vw; --scene-height: max(660px, 100svh); }
+  .photo-hero { --side: 5.3vw; --scene-height: 100svh; }
   .masthead { gap: 8px; }
   .photo-logo { width: 100px; }
-  .subject { width: min(116vw, calc(var(--scene-height) * .6)); }
+  /* The scene is exactly one screen: the subject shrinks into the space under the CTA.
+     Her head starts 5% below the image top, and the image is 941 / 992 tall. */
+  .subject { width: min(116vw, calc(var(--scene-height) * .6), calc((var(--scene-height) - var(--copy-end, 300px) - 12px) / .95 / .9486)); }
   .photo-copy { top: clamp(94px, 12%, 150px); width: calc(100% - var(--side) * 2); }
   .photo-copy h1 { font-size: clamp(38px, 7.5vw, 72px); }
   .photo-copy p { width: 95%; max-width: 470px; font-size: clamp(16px, 3.2vw, 22px); margin-top: 12px; }
   .main-cta { margin-top: 18px; width: auto; min-height: 44px; padding: 14px 26px; font-size: 14px; }
 }
-/* Phones share one 24px page margin with every section below. */
+/* Phones share one 20px page margin with every section below; the main CTA is the only button on screen. */
 @media (max-width: 760px) {
-  .photo-hero { --side: 24px; }
+  .photo-hero { --side: 20px; }
+  .photo-hero :is(.header-cta, .photo-variant) { display: none; }
+  .photo-menu { margin-left: auto; }
 }
 @media (max-width: 375px) {
   .photo-copy h1 { font-size: clamp(32px, 9.3vw, 35px); }

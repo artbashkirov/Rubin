@@ -88,11 +88,11 @@ html[data-theme="light"] .mobile-menu .theme-switch button[aria-pressed="true"] 
   .mobile-cta-label { display: inline; }
   .mobile-menu__logo { width: 101px; height: 32px; }
 }
-@media (max-width: 360px) {
-  .mobile-menu { padding-left: 18px; padding-right: 18px; }
+@media (max-width: 760px) {
+  .mobile-menu { padding-left: 20px; padding-right: 20px; }
 }
 
-/* Match Revolut's dark glass in both themes, retaining the page colours below. */
+/* Dark glass in both themes, retaining the page colours below. */
 .mobile-menu { color-scheme:dark; }
 html[data-theme="light"] .mobile-menu .theme-switch { background:rgb(255 255 255 / .12); border-color:var(--menu-line); }
 html[data-theme="light"] .mobile-menu .theme-switch button { color:#ddd; }

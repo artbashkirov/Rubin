@@ -279,7 +279,7 @@ html[data-theme="light"] .rubin-vault .rv-button:hover { background: #101012; co
   .rubin-vault .rv-proof .rv-proof-copy h3 { margin: 0 0 20px; }
 }
 @media (max-width: 760px) {
-  .rubin-vault { padding: 56px 24px 72px; }
+  .rubin-vault { padding: 56px 20px 72px; }
   /* «Зарабатывайте» is the longest heading word; it must fit the column down to 320px. */
   .rubin-vault .rv-heading h2 { font-size: clamp(30px, 9.4vw, 44px); }
   .rv-desktop { display: none; }
