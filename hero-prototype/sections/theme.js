@@ -1,22 +1,33 @@
 (() => {
+  const root = document.documentElement;
   const key = 'rubin-theme';
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  let preference = 'dark';
-  try { preference = localStorage.getItem(key) || 'dark'; } catch (_) {}
-  if (!['light', 'dark', 'system'].includes(preference)) preference = 'dark';
+  const query = new URLSearchParams(location.search);
+  const initial = query.get('theme');
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  // Ссылка для просмотра не меняет сохранённый выбор.
+  let dark = (['dark', 'light'].includes(initial) ? initial : saved) === 'dark';
+  if (query.get('surface') === 'cut') root.dataset.surface = 'cut';
+
   function apply() {
-    document.documentElement.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-    document.documentElement.dataset.themePreference = preference;
-    document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference)));
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelectorAll('.night-switch').forEach(button => {
+      button.setAttribute('aria-pressed', String(dark));
+    });
   }
+
   apply();
-  system.addEventListener('change', () => { if (preference === 'system') apply(); });
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
-      preference = button.dataset.themeChoice;
-      try { localStorage.setItem(key, preference); } catch (_) {}
-      apply();
-    }));
+  // Закреплённая шапка клонируется перед DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.night-switch')) return;
+    dark = !dark;
     apply();
+    try { localStorage.setItem(key, root.dataset.theme); } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('theme')) {
+      url.searchParams.set('theme', root.dataset.theme);
+      history.replaceState(history.state, '', url);
+    }
   });
 })();

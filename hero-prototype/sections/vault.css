@@ -295,3 +295,25 @@ html[data-theme="light"] .rubin-vault .rv-button:hover { background: #101012; co
   .rubin-vault .rv-amount-field > span, .rubin-vault .rv-gain > span, .rubin-vault .rv-total > span { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .rv-button, .rv-text-link { transition: none; } }
+
+/* Below the 1540 px artboard let the slider, risk note and labels fit the tile. */
+@media (min-width: 761px) and (max-width: 1603px) {
+  .rv-bar-column { flex: 1 1 0; min-width: 0; max-width: 178px; }
+}
+@media (min-width: 1181px) and (max-width: 1603px) {
+  .rv-grid { grid-template-rows: 501px minmax(166px, auto); }
+  .rv-amount-control, .rv-calculation, .rv-notes, .rubin-vault .rv-chart .rv-chart-note,
+  .rv-proof-copy, .rubin-vault .rv-total { width: calc(100% - 80px); }
+  .rv-amount-control .rv-slider { width: 100%; }
+  .rv-sources { padding-block: 28px; }
+  .rv-source-list { margin-top: 20px; }
+  .rv-source-list li { padding-inline: 10px; }
+  .rv-amount-field input, .rv-gain output, .rv-total output { font-size: min(3.9vw,60px); }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .rv-proof { display: flex; align-items: flex-end; padding-top: 235px; }
+  .rv-proof-art { top: -50px; }
+}
+@media (max-width: 1603px) {
+  .rubin-vault .rv-amount-field input { font-size: clamp(40px, 3.9vw, 60px); }
+}

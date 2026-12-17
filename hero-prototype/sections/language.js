@@ -2,6 +2,13 @@
   'use strict';
   // Only copy changes: existing controls, animation state and numeric inputs stay intact.
   const pairs = [
+    ['Rubin в соцсетях', 'Rubin on social media'],
+    ['Публикации Rubin в Instagram', 'Rubin posts on Instagram'],
+    ['Открыть Instagram Rubin', 'Open Rubin on Instagram'],
+    ['Instagram принадлежит компании Meta, признанной экстремистской и запрещённой в России.', 'Instagram is owned by Meta, which is designated as extremist and banned in Russia.'],
+    ['Закрыть', 'Close'], ['Закрыть меню', 'Close menu'], ['Девушка в наушниках работает за ноутбуком на террасе', 'A woman wearing headphones working on a laptop on a terrace'],
+    ['с Rubin', 'with Rubin'], ['Разворот · 21:9', 'Turn · 21:9'],
+    ['Меню', 'Menu'], ['Основное меню', 'Main navigation'], ['Rubin — главная', 'Rubin — home'],
     ['Всё для сделки на одном экране', 'Everything you need to trade on one screen'],
     ['Пополняйте, переводите и выводите рядом с заявкой: баланс, маржа и результат позиции', 'Deposit, transfer and withdraw alongside your order: see your balance, margin and position P&L'],
     ['Спокойный', 'A calm'], ['вход в крипту', 'way into crypto'],

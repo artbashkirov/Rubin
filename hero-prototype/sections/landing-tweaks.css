@@ -94,10 +94,6 @@ html {
     padding-right: 20px;
     scroll-padding-left: 20px;
   }
-
-  /* AI cards: same right-edge flush; title keeps the 20px gutter. */
-  #agent.rubin-ai { padding-right: 0; }
-  #agent #ra-title { padding-right: 20px; }
 }
 
 /* ---- 1b. FAQ light overrides ---------------------------------------- */
@@ -260,7 +256,6 @@ html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #r
 /* ---- 3. One section-heading face ------------------------------------- */
 /* Same Bold face, ss06 and antialiased at every width. Desktop size locked
    to 92 (final CTA stays its own scale); stacked layouts share one clamp. */
-#headline,
 #terminal-title,
 #agent #ra-title,
 .rubin-ai h2#ra-title,
@@ -280,7 +275,6 @@ html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #r
   -moz-osx-font-smoothing: grayscale;
 }
 @media (min-width: 1001px) {
-  #headline,
   #terminal-title,
   #agent #ra-title,
   .rubin-ai h2#ra-title,
@@ -295,7 +289,6 @@ html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #r
   }
 }
 @media (max-width: 1000px) {
-  #headline,
   #terminal-title,
   #agent #ra-title,
   .rubin-ai h2#ra-title,
@@ -311,7 +304,6 @@ html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #r
   }
 }
 @media (max-width: 760px) {
-  #headline,
   #terminal-title,
   #agent #ra-title,
   .rubin-ai h2#ra-title,
@@ -324,4 +316,15 @@ html.reveal :is(.rn-title, #terminal-title, #ra-title, #pay-title, #rv-title, #r
   #faq #rq-title {
     font-size: clamp(30px, 9.4vw, 56px);
   }
+}
+
+/* Keep the section headings clear of the steps and questions at tablet widths. */
+@media (min-width: 761px) and (max-width: 1240px) {
+  #faq .rq-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1001px) {
+  #network .rn-title { width: auto; white-space: normal; text-wrap: balance; }
+}
+@media (min-width: 1001px) and (max-width: 1320px) {
+  #network .rn-title { margin-left: 0; }
 }

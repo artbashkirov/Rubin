@@ -303,10 +303,11 @@ function tick(now){
 }
 steps.forEach((s,i)=>s.addEventListener('click',()=>{
   const targets=[0,9.2,12.2];
-  if(reduced.matches||paused){time=targets[i];transition=null;render()}
+  // The opening frame is empty. Show an established strand when motion is off.
+  if(reduced.matches||paused){time=[4,9.2,13][i];transition=null;render()}
   else transition={from:time,to:targets[i],start:performance.now()};
 }));
-reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused)time=13;render()});
+reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused){transition=null;time=13}render()});
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0}).observe(scene);
 document.addEventListener('visibilitychange',()=>last=0);
 window.addEventListener('pagehide',()=>cancelAnimationFrame(raf));

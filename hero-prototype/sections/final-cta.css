@@ -1,83 +1,37 @@
-/* Closing composition on the milky field. */
-.rubin-final-cta {
-  --rf-mark: 180px;
+/* Shared typography and controls for the final invitation. */
+#trade.rubin-final-cta {
   position: relative;
-  z-index: 2;
-  overflow: visible;
-  padding: 0 max(32px, 5.5vw) 112px;
-  background: #faf9f6;
-  color: #1c1c1c;
+  isolation: isolate;
   scroll-margin-top: 84px;
 }
-.rf-inner {
-  max-width: 1200px;
-  margin-inline: auto;
+#trade .rf-inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
 }
-.rf-mark {
-  position: relative;
-  z-index: 3;
-  display: block;
-  width: var(--rf-mark);
-  height: var(--rf-mark);
-  object-fit: contain;
-  /* Beige edge crosses the star's center (opaque box starts at y=40, height 471 on a 540 canvas). */
-  margin: calc(var(--rf-mark) * -275 / 540) 0 28px;
-}
-.rubin-final-cta h2 {
+#trade #rf-title {
   margin: 0;
   font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
-  font-size: clamp(40px, 4.2vw, 56px);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
-  color: #1c1c1c;
 }
-.rf-sub {
-  margin: 16px 0 0;
-  max-width: 28em;
-  font-family: "RR Opague TRIAL", Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
+#trade .rf-sub {
+  margin: 0;
+  font: 400 1rem/1.25 "RR Opague TRIAL", Arial, sans-serif;
   letter-spacing: -.015em;
-  color: #62636a;
 }
-.rf-button {
+#trade .rf-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  margin-top: 28px;
-  padding: 16px 32px;
+  min-height: clamp(48px, 4vw, 80px);
+  margin-top: clamp(22px, 2vw, 44px);
+  padding: 14px clamp(24px, 2.2vw, 44px);
   border-radius: 0;
   background: #e01119;
   color: #fff;
-  font-family: "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
+  font: 700 clamp(14px, 1.05vw, 22px)/1.4 "Rubin Hero Bold", "RR Opague TRIAL", Arial, sans-serif;
   letter-spacing: .25px;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background .2s, transform .2s;
 }
-.rf-button:hover { background: #101012; transform: translateY(-2px); }
-.rf-button:focus-visible { outline: 2px solid #1c1c1c; outline-offset: 5px; }
-
-@media (max-width: 1024px) {
-  .rubin-final-cta { --rf-mark: 160px; padding-bottom: 96px; }
-}
-@media (max-width: 760px) {
-  .rubin-final-cta { --rf-mark: 144px; padding: 0 20px 80px; scroll-margin-top: 126px; }
-  .rf-inner { align-items: flex-start; text-align: left; }
-  .rf-mark { margin-bottom: 24px; }
-  .rf-button { margin-top: 24px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rf-button { transition: none; }
-  .rf-button:hover { transform: none; }
-}
+#trade .rf-button:hover { background: #101012; color: #fff; }
+#trade .rf-button:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }

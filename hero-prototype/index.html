@@ -18,8 +18,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://artbashkirov.github.io/Rubin/assets/landing/og-hero-calm.jpg" />
     <link rel="stylesheet" href="./hero.css?v=forward-fragments-6" />
-    <link rel="stylesheet" href="./sections/agent.css?v=29">
-    <link rel="stylesheet" href="./sections/agent-drawer.css?v=3">
+    <link rel="stylesheet" href="./sections/agent.css?v=31">
+    <link rel="stylesheet" href="./sections/agent-drawer.css?v=4">
     <link rel="stylesheet" href="./sections/payments.css?v=4">
     <link rel="stylesheet" href="./sections/app.css?v=9">
     <link rel="stylesheet" href="./sections/network.css?v=21">
@@ -27,27 +27,32 @@
     <link rel="stylesheet" href="./sections/polish.css?v=8">
     <link rel="stylesheet" href="./sections/theme.css?v=7">
     <link rel="stylesheet" href="./sections/header.css?v=9">
-    <link rel="stylesheet" href="./sections/press.css?v=18">
-    <link rel="stylesheet" href="./sections/final-cta.css?v=14">
+    <link rel="stylesheet" href="./sections/press.css?v=19">
+    <link rel="stylesheet" href="./sections/final-cta.css?v=16">
     <link rel="stylesheet" href="./sections/faq.css?v=7">
     <link rel="stylesheet" href="./sections/footer.css?v=13">
-    <link rel="stylesheet" href="./sections/mobile-header.css?v=7">
-    <link rel="stylesheet" href="./sections/typography.css?v=12">
+    <link rel="stylesheet" href="./sections/mobile-header.css?v=10">
+    <link rel="stylesheet" href="./sections/typography.css?v=13">
     <link rel="stylesheet" href="./sections/brand-surfaces.css?v=8">
   <link rel="stylesheet" href="./sections/interactions.css?v=3">
-    <link rel="stylesheet" href="./photo-hero.css?v=26">
+    <link rel="stylesheet" href="./photo-hero.css?v=43-demo">
     <link rel="stylesheet" href="./sections/terminal.css?v=video-cover-6">
-    <link rel="stylesheet" href="./sections/vault.css?v=31">
-    <link rel="stylesheet" href="./sections/landing-tweaks.css?v=21">
+    <link rel="stylesheet" href="./sections/vault.css?v=32">
+    <link rel="stylesheet" href="./sections/landing-tweaks.css?v=24">
+    <link rel="stylesheet" href="./sections/night.css?v=3">
+    <link rel="stylesheet" href="./sections/press-editions.css?v=1">
+    <link rel="stylesheet" href="./sections/trade-photo.css?v=1">
     <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal')}catch(e){}</script>
     <script src="./photo-loop.js" defer></script>
-    <script src="./photo-hero.js?v=source107" defer></script>
-    <script src="./sections/theme.js?v=2"></script>
+    <script src="./photo-hero.js?v=turn22" defer></script>
+    <script src="./hero-turn.js?v=39-demo" defer></script>
+    <script src="./sections/theme.js?v=3"></script>
     <script src="./sections/header.js?v=8" defer></script>
   </head>
   <body class="is-revealed">
 
 
+    <div class="turn-scroll">
     <section class="hero-scroll photo-hero is-plate" aria-labelledby="headline">
       <img class="landscape" src="./assets/hero/background-desert.webp?v=sand5" alt="" fetchpriority="high">
       <img class="subject" src="./assets/hero/girl-current.png?v=turn1" alt="Девушка в наушниках работает за ноутбуком на террасе" width="1672" height="941" fetchpriority="high">
@@ -61,13 +66,19 @@
           <a href="#press" aria-label="О нас пишут"><span class="roll__label" aria-hidden="true">О нас пишут</span></a>
           <a href="#network" aria-label="Сеть Rubin"><span class="roll__label" aria-hidden="true">Сеть Rubin</span></a>
         </nav>
+        <button type="button" class="night-switch" aria-label="Тёмная тема" title="Тёмная тема" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M2.47 6.5l2.6 1.5m13.86 8 2.6 1.5m0-11-2.6 1.5M5.07 16l-2.6 1.5"/></g>
+          </svg>
+        </button>
         <a class="header-cta roll" href="https://rubin.trade/" aria-label="Начать торговлю"><span class="roll__label" aria-hidden="true">Начать торговлю</span></a>
         <button type="button" class="photo-menu" aria-label="Меню" aria-haspopup="dialog" aria-controls="hero-mobile-menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </header>
       <div class="photo-copy">
-        <h1 id="headline">Спокойный<br>вход в крипту</h1>
+        <h1 id="headline"><span>Спокойный</span><br><span>вход в&nbsp;крипту</span></h1>
         <p>Цифровые доллары за рубли, оплата зарубежных сервисов, торговля</p>
         <a class="main-cta roll" href="https://rubin.trade/" aria-label="Начать торговлю"><span class="roll__label" aria-hidden="true">Начать торговлю</span></a>
       </div>
@@ -78,9 +89,11 @@
           <option value="desert-white">Пустыня · Белая</option>
           <option value="sea-black">Море · Чёрная</option>
           <option value="sea-white">Море · Белая</option>
+          <option value="turn-21">Разворот · 21:9</option>
         </select>
       </div>
     </section>
+    </div>
 
     <section class="showcase terminal-features" id="terminal" aria-labelledby="terminal-title">
       <div class="terminal-content">
@@ -290,19 +303,19 @@
         <span class="rp-logo-slot"><img class="rp-logo" src="./assets/press/decenter.svg?v=2" alt="DeCenter" loading="lazy"></span>
         <h3>Rubin: зачем команда запустила собственный блокчейн вместо ещё одной криптобиржи</h3>
         <p>Об инфраструктуре Rubin и продуктах на её основе</p>
-        <div class="rp-meta"><span>Обзор / <time datetime="2026-07-14">14 июля 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+        <div class="rp-meta"><span><span>Обзор</span> / <time datetime="2026-07-14">14 июля 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
       </a></div>
       <div class="rp-slot"><a class="rp-card" href="https://techbullion.com/russia-is-building-its-own-crypto-market-with-a-broker-clearing-and-a-depository/" target="_blank" rel="noopener noreferrer" aria-label="TechBullion: Россия строит собственный крипторынок — с брокером, клирингом и депозитарием — открыть публикацию">
         <span class="rp-logo-slot"><img class="rp-logo" src="./assets/press/techbullion.svg" alt="TechBullion" loading="lazy"></span>
-        <h3>Россия строит собственный крипторынок — с брокером, клирингом и депозитарием</h3>
+        <h3>Россия строит собственный крипторынок — с&nbsp;брокером, клирингом и&nbsp;депозитарием</h3>
         <p>Роман Прудников о будущем финансовой инфраструктуры</p>
-        <div class="rp-meta"><span>Колонка сооснователя / <time datetime="2026-09-22">22 сентября 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+        <div class="rp-meta"><span><span>Колонка сооснователя</span> / <time datetime="2026-09-22">22 сентября 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
       </a></div>
       <div class="rp-slot"><a class="rp-card" href="https://vc.ru/crypto/3034556-podklyuchenie-ai-agenta-k-torgovle-na-kripto-birzhe" target="_blank" rel="noopener noreferrer" aria-label="vc.ru: Как подключить AI-агента к торговле на криптобирже — открыть публикацию">
         <span class="rp-logo-slot"><img class="rp-logo" src="./assets/press/vc.svg" alt="vc.ru" loading="lazy"></span>
-        <h3>Как подключить AI-агента к торговле на криптобирже</h3>
+        <h3>Как подключить AI-агента к&nbsp;торговле на&nbsp;криптобирже</h3>
         <p>Опыт настройки и подключения агента к Rubin</p>
-        <div class="rp-meta"><span>Личный опыт / <time datetime="2026-07-19">19 июля 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+        <div class="rp-meta"><span><span>Личный опыт</span> / <time datetime="2026-07-19">19 июля 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
       </a></div>
       <div class="rp-slot"><a class="rp-card" href="https://crypto.ru/rubin-trade/" target="_blank" rel="noopener noreferrer" aria-label="Crypto.ru: Криптовалютная биржа Rubin Trade — открыть публикацию">
         <span class="rp-logo-slot"><img class="rp-logo rp-logo-crypto" src="./assets/press/crypto-ru.svg?v=2" alt="Crypto.ru" loading="lazy"></span>
@@ -314,7 +327,7 @@
         <span class="rp-logo-slot"><span class="rp-logo rp-logo-wordmark">Altcoin Investor</span></span>
         <h3>Rubin строит блокчейн-инфраструктуру за пределами криптобиржи</h3>
         <p>О собственной сети и технологиях для финансовых продуктов</p>
-        <div class="rp-meta"><span>Обзор инфраструктуры / <time datetime="2026-08-06">6 августа 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+        <div class="rp-meta"><span><span>Обзор инфраструктуры</span> / <time datetime="2026-08-06">6 августа 2026</time></span><svg class="rp-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
       </a></div>
     </div>
     <div class="rp-playback" hidden>
@@ -445,9 +458,9 @@
 </section>
 
 <section id="trade" class="rubin-final-cta" aria-labelledby="rf-title">
+  <img class="rf-photo" src="./assets/trade-people.png" width="1280" height="720" alt="" loading="lazy" decoding="async">
   <div class="rf-inner">
-    <img class="rf-mark" src="./assets/final-cta/rubin-star-figma.png?v=2" width="540" height="540" alt="" loading="lazy" decoding="async">
-    <h2 id="rf-title">Начните торговать<br>на Rubin</h2>
+    <h2 id="rf-title">Начните торговать<br>с Rubin</h2>
     <p class="rf-sub">Терминал, приложение и AI-агент — на вашей стороне</p>
     <a class="rf-button" href="https://rubin.trade/" target="_blank" rel="noopener noreferrer" aria-label="Начать торговлю"><span class="roll__label" aria-hidden="true">Начать торговлю</span></a>
   </div>
@@ -511,15 +524,15 @@
     <script src="./vendor/gsap.min.js"></script>
     <script src="./hero.js?v=terminal-video-2"></script>
     <script src="./sections/terminal-media.js" defer></script>
-    <script src="./sections/agent.js?v=19" defer></script>
-    <script src="./sections/agent-drawer.js?v=3" defer></script>
+    <script src="./sections/agent.js?v=23" defer></script>
+    <script src="./sections/agent-drawer.js?v=4" defer></script>
     <script src="./sections/vault.js?v=6" defer></script>
-    <script type="module" src="./sections/network.js?v=21"></script>
+    <script type="module" src="./sections/network.js?v=22"></script>
     <script src="./sections/builders.js?v=4" defer></script>
-    <script src="./sections/press.js?v=6" defer></script>
+    <script src="./sections/press.js?v=7" defer></script>
     <script src="./sections/faq.js?v=1" defer></script>
     <script src="./sections/mobile-header.js?v=3" defer></script>
-    <script src="./sections/language.js?v=19" defer></script>
+    <script src="./sections/language.js?v=21" defer></script>
     <script src="./sections/reveal.js?v=3" defer></script>
     <script src="./sections/footer-ig.js?v=1" defer></script>
   </body>

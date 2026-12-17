@@ -1,0 +1,239 @@
+/* Состояние кнопки одинаково в шапке фотографии и её закреплённой копии. */
+:is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu) {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--control-ink, #fff);
+  background: var(--control-fill, #101012);
+  cursor: pointer;
+}
+[data-theme=dark] :is(.masthead,.photo-sticky) {
+  --control-ink: #101012;
+  --control-fill: #fff;
+}
+.night-switch { display: grid; place-items: center; }
+.night-switch svg { width: 24px; height: 24px; }
+.photo-menu span { width: 22px; background: currentColor; }
+.night-switch[aria-pressed=false] .sun,
+.night-switch[aria-pressed=true] .moon { display: none; }
+@media (hover: hover) {
+  :is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu):hover {
+    background: #e01119;
+    color: #fff;
+  }
+}
+:is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu):is(:active,:focus-visible) {
+  background: #e01119;
+  color: #fff;
+}
+:is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #101012;
+}
+@media (min-width: 981px) {
+  :is(.masthead,.photo-sticky) .desktop-nav { margin-inline: auto; }
+  :is(.masthead,.photo-sticky) .night-switch { width: 44px; height: 44px; margin-right: -12px; }
+}
+@media (max-width: 980px) {
+  :is(.masthead,.photo-sticky) { gap: 8px; }
+  .night-switch { margin-left: auto; }
+  :is(.masthead,.photo-sticky) :is(.photo-menu,.header-cta) { margin-left: 0; }
+}
+@media (forced-colors: active) {
+  :is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu) { border: 1px solid ButtonText; }
+  .night-switch[aria-pressed=true] { border-width: 3px; }
+}
+
+/* Ночной свет остаётся на пластине, не перекрашивает интерфейс в ролике. */
+html[data-theme=dark] {
+  --night-paper: #101012;
+  --night-copy: #f7f7f8;
+  --night-red: #ff5659;
+  --page-background: var(--night-paper);
+  color-scheme: dark;
+}
+[data-theme=dark] .photo-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #09112bd9, transparent 54%),
+              linear-gradient(90deg, #071226d9, #09182773 50%, #0e162123 72%, #0e162135);
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  [data-theme=dark] .photo-hero::before {
+    background: linear-gradient(180deg, #09112bd9, #09112b22 30%, #09112b55 56%, #070b19ed);
+  }
+}
+[data-theme=dark] .photo-sticky {
+  background: var(--night-paper);
+  color: var(--night-copy);
+  box-shadow: 0 1px 0 #ffffff17;
+}
+[data-theme=dark] .photo-sticky .photo-logo { filter: brightness(0) invert(1); }
+[data-theme=dark] .photo-sticky .desktop-nav a[aria-current] { color: var(--night-red); }
+[data-theme=dark] :is(.masthead,.photo-sticky) .header-cta { background: #e01119; }
+[data-theme=dark] :is(.masthead,.photo-sticky) .header-cta:hover { background: #bd0d15; }
+[data-theme=dark] .hero-whitefade { background: var(--night-paper); }
+
+html[data-theme=dark] :is(body,#terminal,#agent,#payments,#earn,#network,#app,#faq) {
+  background: var(--night-paper);
+  color: var(--night-copy);
+  color-scheme: dark;
+}
+html[data-theme=dark] :is(#terminal-title,#agent #ra-title,#earn #rv-title,#network-title,#faq #rq-title),
+html[data-theme=dark] #earn .rv-calculation .rv-gain { color: var(--night-red); }
+html[data-theme=dark] :is(#app #ap-title,#earn .rv-heading p,#faq summary,#faq .rq-answer p,#faq .rq-answer a) {
+  color: var(--night-copy);
+}
+html[data-theme=dark] #faq .rq-item { border-color: #555559; }
+html[data-theme=dark] #faq .rq-item:is([open],:hover) summary { color: var(--night-red); }
+[data-theme=dark] .ap-card {
+  background: radial-gradient(ellipse 52% 86% at 70% 73%, #334776, transparent), #1a1b20;
+}
+[data-theme=dark] :is(.ap-ios,.rv-range-labels,.pay-copy p) { color: #d3d5de; }
+html[data-theme=dark] :is(.pay-btn--dark,.ap-btn,.rv-button:hover) { background: #fff; color: #101012; }
+html[data-theme=dark] :is(.pay-btn--dark,.ap-btn):hover { background: #e01119; color: #fff; }
+html[data-theme=dark] :is(#agent,#app,#payments,#earn,#faq,#network,.photo-sticky,.ra-drawer)
+  :is(a,button,summary,input):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #101012;
+}
+[data-theme=dark] .ra-drawer-card { background: #191a1f; border-color: #44444b; color: #fff; }
+[data-theme=dark] .ra-drawer-brand img { filter: brightness(0) invert(1); }
+[data-theme=dark] .ra-drawer-num { color: var(--night-red); }
+[data-theme=dark] :is(.ra-drawer-note,.ra-drawer-note a) { color: #ddd; border-color: #555559; }
+[data-theme=dark] .ra-drawer-copy { color: #101012; }
+[data-theme=dark] .ra-drawer-step { border-color: #555559; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-sticky, .photo-sticky.is-visible { transition: none; }
+}
+
+/* У астеризма три оси. Световая грань и штрих сходятся по одной из них. */
+[data-theme=dark] {
+  --silk: repeating-linear-gradient(60deg, #fff4e452 0, #fff4e452 1px, transparent 1px, transparent 6px);
+  --dust: url("../assets/corundum.svg");
+  --facet: conic-gradient(from 0deg at 74% 46%, #03091680, transparent 60deg,
+    #ffffff13 60deg, transparent 120deg, #0507204d 120deg, transparent 180deg,
+    #e0988022 180deg, transparent 240deg, #03091659 240deg, transparent 300deg,
+    #ffe0bb14 300deg, transparent);
+}
+[data-theme=dark] :is(.rn-panel,.rv-card,.pay-card,.ra-block) {
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+[data-theme=dark] :is(.rn-panel,.rv-card,.pay-card,.ra-block)::before,
+[data-theme=dark] :is(.rn-panel,.rv-card,.pay-card,.ra-block)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-theme=dark] :is(.rn-panel,.rv-card,.pay-card,.ra-block)::after {
+  background: var(--dust);
+  mask-image: radial-gradient(ellipse 104% 110% at 0% 100%, #000 4%, #0003 67%, transparent);
+  opacity: .43;
+}
+
+/* Сеть. Луч входит снизу слева и ведёт к узлу на прозрачном холсте. */
+[data-theme=dark] .rn-panel {
+  position: relative;
+  background:
+    linear-gradient(30deg, transparent 29%, #ff886628 29.1%, transparent 36%),
+    radial-gradient(ellipse 60% 83% at -6% 115%, #ff865b, #b80f22 29%, #59081b 56%, transparent 86%),
+    radial-gradient(ellipse 43% 56% at 73% 48%, #283e68, #171c2f 54%, transparent 86%), #171519;
+}
+[data-theme=dark] .rn-panel::before {
+  background: var(--silk);
+  mask-image: linear-gradient(30deg, transparent 6%, #0009 29%, transparent 29.2%);
+}
+[data-theme=dark] .rn-step:not(.active) { color: #d3d5de; }
+[data-theme=dark] .rn-step:hover { color: #fff; }
+
+/* Чат. Слои двигаются только за диалогом. Свет не меняет цвет пузыря. */
+[data-theme=dark] #agent .ra-block {
+  background: linear-gradient(110deg, #1a1b22, #161622 64%, #101014);
+  overflow: hidden;
+}
+[data-theme=dark] #agent .ra-block::before {
+  inset: -18%;
+  background:
+    radial-gradient(ellipse 34% 72% at 41% 115%, #ffa57a, #c71d29 23%, transparent 66%),
+    radial-gradient(ellipse 24% 64% at 29% 92%, #97142c, transparent 82%),
+    radial-gradient(ellipse 45% 99% at 90% 9%, #667fa8, #284681 21%, transparent 67%),
+    radial-gradient(ellipse 35% 42% at 53% 0, #800820b8, transparent);
+  transform: skewX(-12deg);
+}
+[data-theme=dark] #agent .ra-block::after {
+  background: var(--dust), var(--facet);
+  mask-image: linear-gradient(45deg, black, #0006 54%, #000d);
+  opacity: .55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme=dark]:not([data-surface=cut]) #agent .ra-block::before {
+    animation: corundum-light 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes corundum-light {
+  0% { transform: translate(-7%, 4%) skewX(-16deg); }
+  46% { transform: translate(3%, -6%) skewX(-8deg) scale(1.05); }
+  100% { transform: translate(9%, 5%) skewX(8deg) scale(1.12); }
+}
+@media (max-width: 1200px) {
+  [data-theme=dark] #agent .ra-controls { background: #080a1559; }
+  [data-theme=dark] #agent .ra-window { background: #0c0a1840; }
+  [data-theme=dark] #agent .ra-block { gap: 0; }
+}
+
+/* Предметы. Мягкий свет идёт из-за прозрачного края исходного PNG. */
+[data-theme=dark] .pay-card {
+  --spot: 44% 34%;
+  background: radial-gradient(ellipse 58% 47% at var(--spot), #87a0c9, #384e73 42%, transparent 92%), #191a1f;
+}
+[data-theme=dark] .pay-card:nth-child(2) {
+  background: radial-gradient(ellipse 54% 46% at var(--spot), #e5967d, #74202a 42%, transparent 92%), #1e191d;
+}
+[data-theme=dark] .pay-card::before {
+  background: var(--silk);
+  mask-image: linear-gradient(150deg, #0007, transparent 35%);
+}
+[data-theme=dark] .pay-card:nth-child(2)::before { transform: scaleX(-1); }
+@media (min-width: 900px) {
+  [data-theme=dark] .pay-card--wide {
+    background: radial-gradient(ellipse 34% 104% at 20% 44%, #a9a09a, #494752 39%, transparent 87%), #1a1b20;
+  }
+}
+[data-theme=dark] .rv-card { background: #1b1b20; }
+[data-theme=dark] .rv-chart { background: linear-gradient(150deg, #17253f, #171b25 50%, #311820); }
+[data-theme=dark] .rv-proof {
+  background: radial-gradient(ellipse 72% 66% at 86% 16%, #a6b0bd, #32496c 36%, transparent 86%), #191a1f;
+}
+[data-theme=dark] .rv-cta {
+  background: linear-gradient(150deg, #590916, #800820 58%, #b31524 58%, #800820);
+}
+[data-theme=dark] :is(.rv-sources,.rv-calculator)::before {
+  background: var(--silk);
+  mask-image: linear-gradient(210deg, #0009, transparent 21%);
+}
+
+/* Вторая проба. Крупные статичные плоскости сохраняют точки схода при ресайзе. */
+[data-theme=dark][data-surface=cut] :is(.rn-panel,.pay-card,.rv-proof,#agent .ra-block) {
+  background: var(--facet),
+    radial-gradient(ellipse at 74% 46%, #324269, transparent 48%),
+    linear-gradient(30deg, #af142a, #481320 34%, #171a24 62%);
+}
+[data-theme=dark][data-surface=cut] :is(.rn-panel,.pay-card,.rv-proof,#agent .ra-block)::before {
+  inset: 0;
+  transform: none;
+  background: var(--silk);
+  mask-image: conic-gradient(at 74% 46%, #0008, transparent 60deg, transparent 180deg,
+      #0008 180deg, transparent 240deg, transparent);
+}
+[data-theme=dark] #earn :is(.rv-total,.rv-gain) :is(output,span) { color: #ff6d6f; }
+[data-theme=dark] #earn :is(.rv-axis-top,.rv-axis-zero) { color: #c3c6d1; }

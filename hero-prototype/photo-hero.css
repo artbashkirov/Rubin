@@ -111,19 +111,21 @@
 }
 .header-cta:hover { background: #272727; }
 .photo-menu { display: none; }
-.photo-copy { position: absolute; top: 20.6%; left: var(--side); width: min(51vw, 950px); }
-.photo-copy h1 {
+.photo-copy { container-type: inline-size; position: absolute; top: 20.6%; left: var(--side); width: min(51vw, 950px); }
+/* Two lines at desktop widths. The English second line is longer. */
+.photo-copy #headline {
   margin: 0;
-  font-size: 92px;
+  font-size: min(92px, 11.95cqw);
   font-weight: 700;
   font-feature-settings: "ss06";
   letter-spacing: 0;
-  line-height: 1.087;
+  line-height: .95;
   text-transform: uppercase;
   /* Match section headings: without this the hero reads heavier on the same Bold face. */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+.photo-copy #headline:lang(en) { font-size: min(92px, 10.6cqw); }
 .photo-copy p { margin: clamp(14px, 1.18vw, 22px) 0 0; max-width: 39.5vw; width: 740px; font-size: clamp(18px, 1.58vw, 30px); line-height: 1.286; letter-spacing: 0; font-weight: 500; }
 .main-cta { margin-top: clamp(24px, 2.7vw, 52px); width: clamp(210px, 20.1vw, 386px); min-height: clamp(50px, 4.1vw, 75px); padding: 12px 20px; font-size: clamp(14px, 1.05vw, 20px); background: #e01119; }
 .main-cta:hover { background: #bd0d15; }
@@ -143,7 +145,7 @@
   .photo-menu { display: grid; align-content: center; justify-content: center; gap: 4px; width: 44px; height: 44px; padding: 0; border: 0; color: white; background: #111; cursor: pointer; }
   .photo-menu span { width: 20px; height: 2px; background: #fff; }
 }
-@media (max-width: 700px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+@media (max-width: 700px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
   .photo-hero { --side: 5.3vw; --scene-height: 100svh; }
   .masthead { gap: 8px; }
   .photo-logo { width: 100px; }
@@ -157,9 +159,14 @@
     right: auto; bottom: auto;
   }
   .photo-copy { top: auto; bottom: clamp(28px, 5vh, 56px); width: calc(100% - var(--side) * 2); z-index: 2; }
-  .photo-copy h1 { font-size: clamp(38px, 7.5vw, 72px); }
+  .photo-copy #headline, .photo-copy #headline:lang(en) {
+    font-size: min(12.4cqw, 72px);
+    line-height: .98;
+    letter-spacing: -.03em;
+  }
+  .photo-copy #headline:lang(en) { font-size: min(11cqw, 72px); }
   .photo-copy p { width: 95%; max-width: 470px; font-size: clamp(16px, 3.2vw, 22px); margin-top: 12px; }
-  .main-cta { margin-top: 18px; width: auto; min-height: 44px; padding: 14px 26px; font-size: 14px; }
+  .main-cta { margin-top: 20px; width: auto; min-height: 56px; padding: 16px 36px; font-size: 16px; }
   /* A soft blur under the copy keeps the text readable over the photo. */
   .photo-hero::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
@@ -177,9 +184,30 @@
   .photo-menu { margin-left: auto; }
 }
 @media (max-width: 375px) {
-  .photo-copy h1 { font-size: clamp(32px, 9.3vw, 35px); }
   .header-cta { display: none; }
   .photo-menu { margin-left: auto; }
+}
+/* Keep the title below the face on short phones and beside it in landscape. */
+@media (max-height: 620px) and (orientation: portrait) {
+  .photo-copy #headline { font-size: min(12.4cqw, 7svh); }
+  .photo-copy #headline:lang(en) { font-size: min(11cqw, 7svh); }
+}
+@media (orientation: landscape) and (max-width: 980px) and (max-height: 590px) {
+  .photo-hero { --scene-height: max(320px, 100svh); }
+  .photo-hero :is(.header-cta, .photo-variant) { display: none; }
+  html[data-theme=light] .photo-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0b1c2b9c, #0b1c2b66 47%, transparent 64%);
+    pointer-events: none;
+  }
+  .photo-hero.is-plate .subject { object-position: 64% 35%; }
+  .photo-copy { width: 51vw; top: max(76px, 22svh); bottom: auto; }
+  .photo-copy #headline { font-size: min(12.4cqw, 12svh); line-height: .98; letter-spacing: -.03em; }
+  .photo-copy #headline:lang(en) { font-size: min(11cqw, 12svh); }
+  .photo-copy p { margin-top: 12px; font-size: clamp(14px, 2.2vw, 17px); width: 100%; max-width: 100%; }
+  .main-cta { margin-top: 16px; width: auto; min-height: 48px; padding: 14px 28px; font-size: 15px; }
 }
 
 
@@ -199,4 +227,57 @@
 @media (max-width: 700px) {
   .photo-tools { align-items: flex-end; flex-direction: column-reverse; gap: 4px; right: 8px; bottom: 6px; }
   .photo-tools .cookie-note { font-size: 9px; }
+}
+
+/* Only the desktop turn variant plays a clip and fits both terminal rows. */
+.turn-scroll { height: auto; }
+.hero-turn-scene {
+  position: absolute; inset: 0; z-index: 1;
+  background: #000; overflow: hidden; visibility: hidden; pointer-events: none;
+}
+.hero-turn-scene video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hero-turn-scene canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.hero-turn-panel {
+  position: absolute; left: 50%; top: 50%; width: 3456px; height: 2000px;
+  max-width: none; opacity: 0; transform-origin: 0 0;
+}
+.hero-turn-panel img { width: 100%; display: block; }
+.photo-hero.is-fused.is-playing .hero-turn-scene { visibility: visible; }
+.photo-hero.is-fused::before {
+  z-index: 2; transition: opacity .65s cubic-bezier(.36, 0, .35, 1);
+}
+.photo-hero.is-fused :is(.masthead, .photo-copy, .photo-tools) {
+  z-index: 4; transition: opacity .68s cubic-bezier(.36, 0, .35, 1);
+}
+.photo-hero.is-fused.is-departing::before,
+.photo-hero.is-fused.is-departing :is(.masthead, .photo-copy, .photo-tools) {
+  opacity: 0; pointer-events: none;
+}
+/* The lines retain their own baselines on both sides of the explicit break. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-hero.is-fused.split-exit .photo-copy { opacity: 1; transition: none; }
+  .photo-hero.is-fused.split-exit #headline > span { display: inline-block; vertical-align: top; }
+  .photo-hero.is-fused.split-exit :is(#headline > span, .photo-copy p, .main-cta) {
+    transition: translate .46s cubic-bezier(.16,.76,.2,1), opacity .36s ease;
+  }
+  .photo-hero.is-fused.split-exit.is-departing :is(#headline > span, .photo-copy p, .main-cta) {
+    opacity: 0;
+    translate: var(--exit-x) var(--exit-y);
+    transition: translate .74s cubic-bezier(.48,.02,.36,1) var(--stagger),
+                opacity .5s cubic-bezier(.42,0,.4,1) calc(.09s + var(--stagger));
+  }
+  .split-exit #headline > span:first-child { --exit-x:-14vw; --exit-y:-8.08vw; --stagger:0s; }
+  .split-exit #headline > span:last-child { --exit-x:12vw; --exit-y:0px; --stagger:.035s; }
+  .split-exit .photo-copy p { --exit-x:-10vw; --exit-y:5.77vw; --stagger:.065s; }
+  .split-exit .main-cta { --exit-x:0px; --exit-y:13vw; --stagger:.09s; }
+}
+.hero-turn-fade {
+  position: fixed; inset: 0; z-index: 100; opacity: 0; pointer-events: none;
+}
+#terminal.is-turn-landing .terminal-grid {
+  width: var(--turn-grid-width, 100%); margin-inline: auto; zoom: var(--turn-grid-zoom, 1);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto; row-gap: calc(44 * var(--terminal-unit));
 }

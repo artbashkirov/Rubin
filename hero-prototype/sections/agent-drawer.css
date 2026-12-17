@@ -19,7 +19,7 @@
 
 .ra-drawer-scroll { flex:1; min-height:0; margin-top:22px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgb(20 20 20 / 22%) transparent; }
 .ra-drawer-steps { margin:0; padding:0; list-style:none; }
-.ra-drawer-step { display:grid; grid-template-columns:28px 1fr; gap:14px; padding-top:22px; border-top:1px solid #e6e8ea; }
+.ra-drawer-step { display:grid; grid-template-columns:28px minmax(0,1fr); gap:14px; padding-top:22px; border-top:1px solid #e6e8ea; }
 .ra-drawer-step + .ra-drawer-step { margin-top:22px; }
 .ra-drawer-num { color:#e01119; font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif; font-size:14px; font-weight:700; line-height:22px; }
 .ra-drawer-step p { margin:0; font-size:16px; line-height:22px; letter-spacing:-.24px; text-wrap:pretty; }
@@ -37,6 +37,8 @@
 .ra-drawer-status { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
 @media(max-width:640px) {
+  .ra-drawer-step { overflow-wrap:anywhere; }
+  .ra-drawer-action { box-sizing:border-box; max-width:100%; min-height:44px; height:auto; padding:10px 14px; white-space:normal; line-height:1.2; }
   .ra-drawer-card { top:auto; left:16px; right:16px; bottom:16px; width:auto; max-height:calc(100% - 32px); padding:20px 16px; }
 }
 @media(prefers-reduced-motion:reduce) {

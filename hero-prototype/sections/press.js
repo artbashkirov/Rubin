@@ -2,16 +2,23 @@
   const section = document.querySelector('.rubin-press');
   if (!section) return;
   const track = section.querySelector('.rp-track');
-  const controls = section.querySelector('.rp-controls');
+  const playback = section.querySelector('.rp-playback');
+  // The index exposes all five links at once, with no slideshow or timer.
+  if (new URLSearchParams(location.search).get('press') === 'index') {
+    section.dataset.press = 'index';
+    playback.remove();
+    return;
+  }
+  const controls = playback.querySelector('.rp-controls');
   const prev = controls.querySelector('.rp-prev');
   const next = controls.querySelector('.rp-next');
-  const playback = section.querySelector('.rp-playback');
   const pages = playback.querySelector('.rp-pages');
   const toggle = playback.querySelector('.rp-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const DURATION = 3500;
+  const DURATION = 8500;
   let positions = [], buttons = [], current = 0, elapsed = 0;
   let userPaused = reduced.matches, visible = false, focused = false;
+  let reading = false;
   let raf = 0, previousTime = 0, settlingUntil = 0;
 
   function nearest() {
@@ -41,7 +48,7 @@
       : `Показать слайд ${i + 1} из ${positions.length}`));
   }
   function running() {
-    return positions.length > 1 && visible && !document.hidden && !userPaused && !focused;
+    return positions.length > 1 && visible && !document.hidden && !userPaused && !focused && !reading;
   }
   function syncTimer() {
     cancelAnimationFrame(raf);
@@ -119,9 +126,17 @@
       if (index !== current) { current = index; elapsed = 0; progress(); }
     }
   }, {passive:true});
-  track.addEventListener('pointerdown', () => { settlingUntil = 0; elapsed = 0; progress(); });
+  track.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { reading = true; syncTimer(); }
+  });
+  track.addEventListener('pointerleave', () => { reading = false; syncTimer(); });
+  track.addEventListener('pointerdown', () => {
+    settlingUntil = 0;
+    elapsed = 0;
+    progress();
+  });
   // Reading with a keyboard keeps the focused article still. Pointer hover
-  // and playback controls never silently override the explicit play button.
+  // also stops a cover moving just as the visitor tries to open its link.
   function syncFocus() {
     const active = document.activeElement;
     focused = Boolean(active && track.contains(active) && active.matches('.rp-card:focus-visible'));

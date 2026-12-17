@@ -71,7 +71,7 @@ html[data-theme="light"] .mobile-menu__logo img { filter: none; }
   justify-content: center;
   flex-shrink: 0;
   width: 100%;
-  min-height: 52px;
+  min-height: 56px;
   margin-top: auto;
   padding: 16px 20px;
   background: #e01119;
@@ -85,7 +85,10 @@ html[data-theme="light"] .mobile-menu__logo img { filter: none; }
   text-decoration: none;
   text-transform: uppercase;
 }
-.mobile-menu__cta:hover { background: #bd0d15; }
+@media (hover: hover) {
+  .mobile-menu__cta:hover { background: #bd0d15; }
+}
+.mobile-menu__cta:active { background: #bd0d15; }
 .mobile-menu__settings { padding-top: 16px; }
 .mobile-menu:not(:has(.mobile-menu__cta)) .mobile-menu__settings { margin-top: auto; }
 .mobile-menu__theme-label { margin: 0 0 14px; color: var(--menu-muted); font-size: var(--type-caption); }
@@ -113,6 +116,11 @@ html[data-theme="light"] .mobile-menu .theme-switch button[aria-pressed="true"] 
 @media (max-width: 760px) {
   .mobile-menu { padding-left: 20px; padding-right: 20px; }
 }
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-menu { padding-block: 8px max(8px, env(safe-area-inset-bottom)); }
+  .mobile-menu__links { margin-block: 8px; }
+  .mobile-menu__links a { display: flex; align-items: center; min-height: 44px; padding-block: 5px; }
+}
 
 /* Dark glass in both themes, retaining the page colours below. */
 .mobile-menu { color-scheme:dark; }
@@ -120,3 +128,17 @@ html[data-theme="light"] .mobile-menu .theme-switch { background:rgb(255 255 255
 html[data-theme="light"] .mobile-menu .theme-switch button { color:#ddd; }
 html[data-theme="light"] .mobile-menu .theme-switch button[aria-pressed="true"] { background:#fff; color:#1c1c1c; }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .mobile-menu::backdrop { background:#151820; } }
+
+/* The complete menu travels together, including the preview's extra content. */
+.photo-menu[aria-controls="hero-mobile-menu"] { -webkit-tap-highlight-color: transparent; }
+#hero-mobile-menu::backdrop { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  #hero-mobile-menu[open] {
+    transform: translateX(100%);
+    transition: transform 250ms cubic-bezier(.4, 0, .8, .5);
+  }
+  #hero-mobile-menu[open].is-open {
+    transform: translateX(0);
+    transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
+  }
+}

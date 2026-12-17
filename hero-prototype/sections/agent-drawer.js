@@ -71,7 +71,7 @@
   const $ = selector => dialog.querySelector(selector);
   const status = $('.ra-drawer-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let closing = 0, openedAt = 0;
+  let opening = 0, closing = 0, openedAt = 0;
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -120,17 +120,28 @@
 
   function open(name) {
     clearTimeout(closing);
+    closing = 0;
+    cancelAnimationFrame(opening);
     render(name);
     if (!dialog.open) dialog.showModal();
     openedAt = scrollY;
     addEventListener('scroll', onScroll, { passive: true });
-    requestAnimationFrame(() => requestAnimationFrame(() => dialog.classList.add('is-open')));
+    if (reduced.matches) dialog.classList.add('is-open');
+    else opening = requestAnimationFrame(() => {
+      opening = requestAnimationFrame(() => dialog.classList.add('is-open'));
+    });
   }
   function close() {
-    if (!dialog.open || !dialog.classList.contains('is-open')) return;
+    if (!dialog.open || closing) return;
+    cancelAnimationFrame(opening);
     removeEventListener('scroll', onScroll);
+    const visible = dialog.classList.contains('is-open');
     dialog.classList.remove('is-open');
-    closing = setTimeout(() => dialog.close(), reduced.matches ? 0 : 300);
+    if (reduced.matches || !visible) dialog.close();
+    else closing = setTimeout(() => {
+      closing = 0;
+      dialog.close();
+    }, 300);
   }
   function onScroll() { if (Math.abs(scrollY - openedAt) > 8) close(); }
 
