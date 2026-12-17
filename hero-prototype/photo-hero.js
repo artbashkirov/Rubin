@@ -13,7 +13,7 @@
   const params = new URLSearchParams(location.search);
   const scene = params.get('scene') === 'sea' ? 'sea' : 'desert';
   const shirt = params.get('shirt') === 'white' ? 'white' : 'black';
-  const fusedAtStart = params.get('scene') === 'turn';
+  const fusedAtStart = params.get('scene') === 'turn' || (!params.has('scene') && !params.has('shirt'));
 
   const desktopMotion = matchMedia('(min-width: 981px) and (prefers-reduced-motion: no-preference)');
   // Phones and tablets keep the two-layer plate. The sequence only runs on desktop.
