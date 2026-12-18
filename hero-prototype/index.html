@@ -18,10 +18,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://artbashkirov.github.io/Rubin/assets/landing/og-hero-calm.jpg" />
     <link rel="stylesheet" href="./hero.css?v=forward-fragments-6" />
-    <link rel="stylesheet" href="./sections/agent.css?v=31">
+    <link rel="stylesheet" href="./sections/agent.css?v=33">
     <link rel="stylesheet" href="./sections/agent-drawer.css?v=4">
     <link rel="stylesheet" href="./sections/payments.css?v=4">
-    <link rel="stylesheet" href="./sections/app.css?v=9">
+    <link rel="stylesheet" href="./sections/app.css?v=11">
     <link rel="stylesheet" href="./sections/network.css?v=21">
     <link rel="stylesheet" href="./sections/builders.css?v=9">
     <link rel="stylesheet" href="./sections/polish.css?v=8">
@@ -31,21 +31,22 @@
     <link rel="stylesheet" href="./sections/final-cta.css?v=16">
     <link rel="stylesheet" href="./sections/faq.css?v=7">
     <link rel="stylesheet" href="./sections/footer.css?v=13">
-    <link rel="stylesheet" href="./sections/mobile-header.css?v=10">
+    <link rel="stylesheet" href="./sections/mobile-header.css?v=13">
     <link rel="stylesheet" href="./sections/typography.css?v=13">
     <link rel="stylesheet" href="./sections/brand-surfaces.css?v=8">
   <link rel="stylesheet" href="./sections/interactions.css?v=3">
-    <link rel="stylesheet" href="./photo-hero.css?v=43-demo">
+    <link rel="stylesheet" href="./photo-hero.css?v=53">
     <link rel="stylesheet" href="./sections/terminal.css?v=video-cover-6">
     <link rel="stylesheet" href="./sections/vault.css?v=32">
     <link rel="stylesheet" href="./sections/landing-tweaks.css?v=24">
-    <link rel="stylesheet" href="./sections/night.css?v=3">
+    <link rel="stylesheet" href="./sections/night.css?v=18">
     <link rel="stylesheet" href="./sections/press-editions.css?v=1">
     <link rel="stylesheet" href="./sections/trade-photo.css?v=1">
     <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal')}catch(e){}</script>
     <script src="./photo-loop.js" defer></script>
-    <script src="./photo-hero.js?v=turn23" defer></script>
-    <script src="./hero-turn.js?v=39-demo" defer></script>
+    <script src="./photo-hero.js?v=turn26" defer></script>
+    <script src="./hero-turn.js?v=45" defer></script>
+    <script src="./hero-subtitles.js" defer></script>
     <script src="./sections/theme.js?v=3"></script>
     <script src="./sections/header.js?v=8" defer></script>
   </head>
@@ -62,14 +63,19 @@
         <nav class="desktop-nav" aria-label="Основное меню">
           <a href="#terminal" aria-label="Терминал"><span class="roll__label" aria-hidden="true">Терминал</span></a>
           <a href="#agent" aria-label="AI-агент"><span class="roll__label" aria-hidden="true">AI-агент</span></a>
+          <a href="#payments" aria-label="Платежи"><span class="roll__label" aria-hidden="true">Платежи</span></a>
           <a href="#earn" aria-label="Доход"><span class="roll__label" aria-hidden="true">Доход</span></a>
           <a href="#press" aria-label="О нас пишут"><span class="roll__label" aria-hidden="true">О нас пишут</span></a>
           <a href="#network" aria-label="Сеть Rubin"><span class="roll__label" aria-hidden="true">Сеть Rubin</span></a>
+          <a href="#faq" hidden>Вопросы и ответы</a>
         </nav>
         <button type="button" class="night-switch" aria-label="Тёмная тема" title="Тёмная тема" aria-pressed="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
-            <g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M2.47 6.5l2.6 1.5m13.86 8 2.6 1.5m0-11-2.6 1.5M5.07 16l-2.6 1.5"/></g>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="moon" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 1.75V4.5M12 19.5v2.75M1.75 12H4.5M19.5 12h2.75M4.75 4.75l1.95 1.95M17.3 17.3l1.95 1.95M4.75 19.25l1.95-1.95M17.3 6.7l1.95-1.95"/>
+            </g>
           </svg>
         </button>
         <a class="header-cta roll" href="https://rubin.trade/" aria-label="Начать торговлю"><span class="roll__label" aria-hidden="true">Начать торговлю</span></a>
@@ -79,7 +85,20 @@
       </header>
       <div class="photo-copy">
         <h1 id="headline"><span>Спокойный</span><br><span>вход в&nbsp;крипту</span></h1>
-        <p>Цифровые доллары за рубли, оплата зарубежных сервисов, торговля</p>
+        <p class="photo-subtitles" aria-live="off">
+          <!-- СБП: контур по assets/icons-3d/sbp-official-reference.svg. Остальные иконки Lucide, см. assets/hero/lucide-LICENSE.txt. -->
+          <span class="is-current">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20l8.66-5L3.34 7v10L20.66 7Z"/></svg>Покупайте цифровые доллары за&nbsp;рубли через СБП</span>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></svg>Оплачивайте подписки на&nbsp;зарубежные сервисы</span>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg>Узнавайте курс биткоина прямо в&nbsp;чате с&nbsp;AI</span>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></svg>Торгуйте на&nbsp;споте и&nbsp;фьючерсах с&nbsp;одного счёта</span>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Следите за&nbsp;рынком и&nbsp;сделками с&nbsp;телефона</span>
+          <button type="button" aria-label="Приостановить смену подзаголовков" aria-pressed="false" hidden></button>
+        </p>
         <a class="main-cta roll" href="https://rubin.trade/" aria-label="Начать торговлю"><span class="roll__label" aria-hidden="true">Начать торговлю</span></a>
       </div>
       <div class="photo-tools">
@@ -208,7 +227,7 @@
       </article>
       <article class="pay-card pay-card--wide">
         <div class="pay-visual pay-visual--sbp">
-          <img src="./assets/payments/sbp.png" alt="" width="1024" height="1024" decoding="async">
+          <img src="./assets/payments/sbp-corundum.png" alt="" width="1024" height="1024" decoding="async">
         </div>
         <div class="pay-copy">
           <h3>Пополнение через СБП</h3>
@@ -393,8 +412,10 @@
       <p class="ap-ios">Приложения для iOS выпустим позже.<br>Следите за <a href="https://t.me/rubin_finance" target="_blank" rel="noopener noreferrer">обновлениями</a></p>
       <div class="ap-device" role="img" aria-label="Экран торговли BTC в приложении Rubin">
         <div class="ap-device-body">
+          <span class="ap-shell" aria-hidden="true"></span>
+          <span class="ap-keys" aria-hidden="true"></span>
           <img class="ap-screen" src="./assets/app/screen-trade.webp?v=2" width="1448" height="3194" alt="" loading="lazy" decoding="async">
-          <img class="ap-frame" src="./assets/app/phone-frame.png?v=2" width="896" height="1856" alt="" loading="lazy" decoding="async">
+          <span class="ap-camera" aria-hidden="true"></span>
         </div>
       </div>
     </div>
@@ -522,6 +543,27 @@
 </footer>
 
     <script src="./vendor/gsap.min.js"></script>
+    <dialog class="mobile-menu" id="hero-mobile-menu" aria-label="Меню">
+      <div class="mobile-menu__top">
+        <button type="button" class="mobile-menu__close" aria-label="Закрыть меню" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <!-- Ссылки берём из шапки, включая скрытые на десктопе. -->
+      <nav class="mobile-menu__links" aria-label="Основное меню"></nav>
+      <div class="card-slot">Карта Rubin</div>
+      <div class="extra-actions">
+        <a class="play-badge" target="_blank" rel="noopener noreferrer">
+          <img alt="Скачать Rubin в Google Play">
+        </a>
+        <div class="languages" role="group" aria-label="Язык">
+          <button type="button" lang="ru">RU</button>
+          <button type="button" lang="en">EN</button>
+        </div>
+      </div>
+      <a class="mobile-menu__cta">Начать торговлю</a>
+    </dialog>
+
     <script src="./hero.js?v=terminal-video-2"></script>
     <script src="./sections/terminal-media.js" defer></script>
     <script src="./sections/agent.js?v=23" defer></script>
@@ -531,8 +573,7 @@
     <script src="./sections/builders.js?v=4" defer></script>
     <script src="./sections/press.js?v=7" defer></script>
     <script src="./sections/faq.js?v=1" defer></script>
-    <script src="./sections/mobile-header.js?v=3" defer></script>
-    <script src="./sections/language.js?v=21" defer></script>
+    <script src="./sections/language.js?v=24" defer></script>
     <script src="./sections/reveal.js?v=3" defer></script>
     <script src="./sections/footer-ig.js?v=1" defer></script>
   </body>

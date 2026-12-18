@@ -83,15 +83,70 @@ html[data-theme] .rubin-app {
   margin: 40px auto 0;
   overflow: hidden;
 }
-.ap-device-body { position: relative; aspect-ratio: 448 / 928; }
-.ap-device img { position: absolute; display: block; max-width: none; }
-.ap-frame { inset: 0; width: 100%; height: 100%; }
-/* The frame's display is transparent; the screen sits under it with a 1px overlap. */
+/* All dimensions follow the phone width. The display keeps its original crop. */
+.ap-device-body {
+  position: relative;
+  aspect-ratio: 448 / 928;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.ap-shell, .ap-keys, .ap-camera, .ap-screen { position: absolute; display: block; }
+.ap-shell {
+  inset: 0 1.15%;
+  border-radius: 10.1cqw;
+  background:
+    linear-gradient(90deg, #fff5, transparent 2%, transparent 98%, #fff4),
+    linear-gradient(158deg, #616670, #e1e4e6 4%, #8a909a 9%, #3b414a 18%,
+      #9da2ab 31%, #656b76 52%, #333743 76%, #a9afb8 93%, #525965);
+  box-shadow: inset 0 0 0 .16cqw #fff7, inset 0 0 0 .37cqw #11151e5c;
+}
+.ap-shell::before {
+  content: "";
+  position: absolute;
+  inset: .97cqw;
+  border-radius: 9.2cqw;
+  background: linear-gradient(133deg, #25262a, #08090b 19%, #101113 73%, #060607);
+  box-shadow: 0 0 0 .16cqw #07080a, inset .1cqw .15cqw .16cqw #ffffff42;
+}
+.ap-shell::after {
+  content: "";
+  position: absolute;
+  width: 19%;
+  height: .55cqw;
+  top: 1.25cqw;
+  left: 40.5%;
+  border-radius: 1cqw;
+  background: repeating-linear-gradient(90deg, #08090b 0 .35cqw, #303138 .35cqw .51cqw);
+  box-shadow: 0 .1cqw .14cqw #ffffff35;
+}
+.ap-keys, .ap-keys::before, .ap-keys::after {
+  width: 1cqw;
+  height: 14cqw;
+  border-radius: .55cqw 0 0 .55cqw;
+  background: linear-gradient(#b1b8c2, #3f454e 5%, #666c76 94%, #22252a);
+  box-shadow: inset .19cqw 0 .14cqw #ffffff54;
+}
+.ap-keys { top: 30%; left: .28%; z-index: -1 }
+.ap-keys::before, .ap-keys::after { content: ""; position: absolute }
+.ap-keys::before { top: 16.3cqw }
+.ap-keys::after { left: 98.44cqw; top: 9cqw; height: 19cqw; transform: scaleX(-1) }
 .ap-screen {
   left: calc(22 / 448 * 100%);
   top: calc(18 / 928 * 100%);
   width: calc(404 / 448 * 100%);
   height: calc(891 / 928 * 100%);
+  max-width: none;
+  border-radius: 6.55cqw;
+  box-shadow: 0 0 0 .15cqw #ffffff30;
+}
+.ap-camera {
+  top: 7.6cqw;
+  left: 48%;
+  width: 4%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle closest-side at 41% 41%, #758099 0 5%, transparent 14%),
+    radial-gradient(circle closest-side, #151d30, #090a0d 33%, #171a20 49%, #070709 69% 92%, transparent 100%);
 }
 
 @media (min-width: 700px) {

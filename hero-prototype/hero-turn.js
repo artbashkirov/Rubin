@@ -5,8 +5,33 @@
   if (!section || !grid) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  section.classList.toggle('split-exit', new URLSearchParams(location.search).get('exit') !== 'fade');
+  const params = new URLSearchParams(location.search);
+  section.classList.toggle('split-exit', params.get('exit') !== 'fade');
+  const shaded = params.get('shade') === 'soft';
+  section.classList.toggle('turn-shade', shaded);
   const enabled = () => section.classList.contains('is-fused') && !reduced.matches;
+  const desktop = matchMedia('(min-width: 981px)');
+  const idle = document.createElement('video');
+  idle.className = 'hero-idle';
+  idle.muted = idle.defaultMuted = idle.playsInline = idle.loop = true;
+  idle.setAttribute('aria-hidden', 'true');
+  let visible = false;
+  function syncIdle() {
+    const available = enabled() && desktop.matches;
+    if (!available) idle.hidden = true;
+    if (!available || !visible || document.hidden || phase !== 'idle') {
+      idle.pause();
+      return;
+    }
+    if (!idle.src) {
+      idle.poster = 'assets/hero/turn-21x9-still.jpg?v=2';
+      idle.src = 'assets/hero/idle-calm.mp4?v=5';
+    }
+    if (!idle.error) idle.hidden = false;
+    idle.play().catch(() => { /* Keep the still when autoplay is unavailable. */ });
+  }
+  idle.hidden = true;
+  idle.addEventListener('error', () => { idle.hidden = true; });
   const scene = document.createElement('div');
   scene.className = 'hero-turn-scene';
   scene.setAttribute('aria-hidden', 'true');
@@ -25,7 +50,7 @@
   const paint = film.getContext('2d', { alpha: false });
   if (!paint) return;
   scene.append(video, film, screen);
-  section.append(scene);
+  section.append(idle, scene);
   document.body.append(curtain);
 
   // The cutout and the first video frame share this point on the face.
@@ -50,6 +75,7 @@
   // Fractional source positions of the final samples from the retimed clip.
   const samples = [86.277, 86.906, 87.599, 88.253, 88.798, 89.385, 90];
   const pushMs = 620;
+  const handoffMs = 90;
   const fadeMs = 130;
   const revealMs = 170;
   let originX, originY, scale, fit, startQuad, endQuad, easePower;
@@ -90,6 +116,7 @@
       : Math.max(0, Math.min(1, offset / overflow));
     originX = crop((w - plate.w * sg) / 2 + plate.x * sg - frame.x * scale, w - frame.w * scale);
     originY = crop(h - plate.h * sg + plate.y * sg - frame.y * scale, h - frame.h * scale);
+    idle.style.objectPosition = `${100 * originX}% ${100 * originY}%`;
     const limit = Math.min(w, h * 3456 / 2000) * 0.94;
     fit = Math.min(1, limit * 0.88 / (1221 * scale));
     startQuad = toStage(track.at(-1));
@@ -127,6 +154,8 @@
     if (zoom < 1) paint.fillRect(0, 0, width, height);
     paint.drawImage(video, x * zoom + width * (1 - zoom) / 2,
       y * zoom + height * (1 - zoom) / 2, w * zoom, h * zoom);
+    // Keep the plate and the first frames under one veil. Clear it by the PNG handoff.
+    if (shaded) section.style.setProperty('--turn-shade', 1 - smooth((n - 36) / 50));
     section.classList.add('is-playing');
     // Let the browser rasterize the 3456px surface before the moving seam.
     // Zero opacity can postpone the first paint until the crossfade.
@@ -171,10 +200,13 @@
     video.pause();
     if (video.currentTime) video.currentTime = 0;
     section.classList.remove('is-playing', 'is-departing');
+    scene.style.opacity = '';
+    if (shaded) section.style.removeProperty('--turn-shade');
     screen.style.opacity = '0';
     screen.style.willChange = '';
     screen.style.transform = '';
     curtain.style.opacity = '0';
+    syncIdle();
   }
 
   function land() {
@@ -184,6 +216,17 @@
   }
 
   function tick(now) {
+    if (phase === 'handoff') {
+      const progress = Math.min(1, (now - started) / handoffMs);
+      scene.style.opacity = smooth(progress);
+      if (progress < 1) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      scene.style.opacity = '';
+      startTurn();
+      return;
+    }
     if (phase === 'playing') {
       const n = video.currentTime * fps;
       if (n !== lastFrame) {
@@ -228,12 +271,18 @@
     terminal.classList.toggle('is-turn-landing', enabled());
     if (!enabled()) return reset();
     if (!video.src) {
-      video.src = 'assets/hero/turn-60.mp4?v=3';
+      video.src = 'assets/hero/turn-60.mp4?v=4';
       display.src = '../assets/landing/terminal-demo.png';
       display.decode().then(() => { decoded = true; }).catch(() => {});
     }
     measure();
+    syncIdle();
   }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncIdle();
+  }).observe(section);
+  desktop.addEventListener('change', syncIdle);
   sync();
   new MutationObserver(() => {
     if (enabled() !== terminal.classList.contains('is-turn-landing')) sync();
@@ -254,6 +303,21 @@
     phase = 'playing';
     lastFrame = -1;
     section.classList.add('is-departing');
+    idle.pause();
+    // At any point in the loop, ease back to the stationary first frame
+    // while the headline departs. Never blend two moving camera positions.
+    if (!idle.hidden && video.readyState >= 2 && !video.seeking && video.currentTime === 0) {
+      present(0, performance.now());
+      phase = 'handoff';
+      started = performance.now();
+      scene.style.opacity = '0';
+      raf = requestAnimationFrame(tick);
+      return;
+    }
+    startTurn();
+  }
+  function startTurn() {
+    phase = 'playing';
     frameCallback = video.requestVideoFrameCallback?.(onFrame);
     const play = video.play();
     raf = requestAnimationFrame(tick);
@@ -283,5 +347,6 @@
   }, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && phase !== 'idle') reset();
+    else syncIdle();
   });
 })();

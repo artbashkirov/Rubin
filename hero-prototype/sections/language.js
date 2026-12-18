@@ -2,6 +2,8 @@
   'use strict';
   // Only copy changes: existing controls, animation state and numeric inputs stay intact.
   const pairs = [
+    ['Платежи', 'Payments'], ['Карта Rubin', 'Rubin Card'],
+    ['Скачать Rubin в Google Play', 'Get Rubin on Google Play'],
     ['Rubin в соцсетях', 'Rubin on social media'],
     ['Публикации Rubin в Instagram', 'Rubin posts on Instagram'],
     ['Открыть Instagram Rubin', 'Open Rubin on Instagram'],
@@ -12,6 +14,12 @@
     ['Всё для сделки на одном экране', 'Everything you need to trade on one screen'],
     ['Пополняйте, переводите и выводите рядом с заявкой: баланс, маржа и результат позиции', 'Deposit, transfer and withdraw alongside your order: see your balance, margin and position P&L'],
     ['Спокойный', 'A calm'], ['вход в крипту', 'way into crypto'],
+    ['Покупайте цифровые доллары за рубли через СБП', 'Buy digital dollars with rubles via SBP'],
+    ['Оплачивайте подписки на зарубежные сервисы', 'Pay for subscriptions to international services'],
+    ['Узнавайте курс биткоина прямо в чате с AI', 'Check the price of Bitcoin in your AI chat'],
+    ['Торгуйте на споте и фьючерсах с одного счёта', 'Trade spot and futures from one account'],
+    ['Следите за рынком и сделками с телефона', 'Track the market and your trades on your phone'],
+    ['Приостановить смену подзаголовков', 'Pause rotating subtitles'],
     ['Цифровые доллары за рубли, оплата зарубежных сервисов, торговля', 'Digital dollars for rubles, payments for international services, and trading'],
     ['Вариант фотографии', 'Photo variation'], ['Пустыня · Чёрная', 'Desert · Black'], ['Пустыня · Белая', 'Desert · White'],
     ['Море · Чёрная', 'Sea · Black'], ['Море · Белая', 'Sea · White'],
@@ -69,6 +77,9 @@
   const ignored = 'script,style,code,pre,textarea,input,option,[contenteditable="true"],.ra-composer-text,.ra-morph-text';
   let language = 'ru';
   try { if (localStorage.getItem('rubin-language') === 'en') language = 'en'; } catch (_) { /* Storage may be unavailable. */ }
+
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  if (['ru', 'en'].includes(requestedLanguage)) language = requestedLanguage;
 
   function english(value) {
     const key = normalize(value);
@@ -173,16 +184,30 @@
     if (locale) locale.content = language === 'en' ? 'en_US' : 'ru_RU';
     const select = document.querySelector('#rft-language');
     if (select) select.value = language;
+    document.querySelectorAll('#hero-mobile-menu .languages button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.lang === language));
+    });
+    const badge = document.querySelector('#hero-mobile-menu .play-badge img');
+    const src = './assets/app/' + language + '_badge_web_generic.png';
+    if (badge && badge.getAttribute('src') !== src) badge.src = src;
     observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes });
   }
   function initialize() {
-    document.addEventListener('change', event => {
-      if (event.target.id !== 'rft-language') return;
-      language = event.target.value === 'en' ? 'en' : 'ru';
+    function changeLanguage(value) {
+      language = value === 'en' ? 'en' : 'ru';
+      if (requestedLanguage && location.protocol !== 'file:') {
+        const url = new URL(location.href);
+        url.searchParams.set('lang', language);
+        history.replaceState(null, '', url);
+      }
       try { localStorage.setItem('rubin-language', language); } catch (_) { /* Current page still switches. */ }
       translate();
       window.dispatchEvent(new CustomEvent('rubin:languagechange', { detail: { language } }));
       window.dispatchEvent(new Event('resize'));
+    }
+    document.getElementById('rft-language')?.addEventListener('change', event => changeLanguage(event.target.value));
+    document.querySelectorAll('#hero-mobile-menu .languages button').forEach(button => {
+      button.addEventListener('click', () => changeLanguage(button.lang));
     });
     window.addEventListener('storage', event => {
       if (event.key !== 'rubin-language') return;

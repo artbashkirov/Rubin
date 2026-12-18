@@ -84,7 +84,7 @@
 .rubin-ai .ra-lead{margin:0;width:487px;color:#fff;font-family:"Rubin Hero Bold","RR Opague TRIAL",Arial,sans-serif;font-weight:700;font-size:32px;line-height:36px;letter-spacing:-.24px}
 .rubin-ai .ra-sub{margin:12px 0 0;width:487px;color:#fff;font-family:"RR Opague TRIAL",Arial,sans-serif;font-weight:400;font-size:16px;line-height:20px;letter-spacing:-.24px}
 .rubin-ai .ra-tabs{position:absolute;left:92px;top:256px;z-index:1;gap:16px;margin:0}
-.rubin-ai .ra-tabs button{width:97px;height:64px;padding:0;border:.65px solid rgba(255,255,255,.3);border-radius:55px;background:#101012;color:#fff}
+.rubin-ai .ra-tabs button{width:97px;height:64px;padding:0;border:.65px solid rgba(255,255,255,.3);border-radius:55px;background:transparent;color:#fff}
 .rubin-ai .ra-tabs button:last-child{width:98px}
 .rubin-ai .ra-tabs button[aria-selected=true]{background:#fff;border:1px solid #e6e8ea;color:#101012}
 .rubin-ai .ra-tabs button .ra-mark{width:20px;height:20px;filter:brightness(0) invert(1)}
@@ -100,14 +100,17 @@
 .rubin-ai .ra-lockup[data-model=claude].is-on{transform:none}
 .rubin-ai .ra-lockup[data-model=claude] img:first-child{height:36px}
 .rubin-ai .ra-lockup[data-model=claude] img:last-child{height:28px}
-.rubin-ai .ra-composer-slot{position:absolute;left:0;top:352px;width:636px}
-.rubin-ai .ra-composer{width:636px;height:72px;min-height:72px;gap:16px;padding:12px 12px 12px 24px;border:1px solid rgba(0,0,0,.05);border-radius:36px;background:#fff;color:#17191b;box-shadow:none}
+/* Keep the bottom aligned with the CTA. Each extra line grows upward.
+   The first line occupies the same space as the send button. */
+.rubin-ai .ra-composer-slot{position:absolute;left:0;bottom:76px;width:636px}
+.rubin-ai .ra-composer{--send-size:48px;width:636px;min-height:72px;gap:16px;padding:11px 12px 11px 24px;border:1px solid rgba(0,0,0,.05);border-radius:36px;background:#fff;color:#17191b;box-shadow:none}
+.rubin-ai .ra-composer-text:not(.ra-morph-text){min-height:1lh;margin-block:calc((var(--send-size) - 1lh)/2)}
 .rubin-ai .ra-composer-text,.rubin-ai .ra-world .ra-bubble.ra-question{font-size:18px;line-height:25px}
 .rubin-ai .ra-morph-text{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0;pointer-events:none}
 .rubin-ai .ra-question>span{display:block}
 .rubin-ai .ra-plus{width:24px;height:24px;color:#17191b}
 .rubin-ai .ra-mic{width:32px;height:32px;color:#17191b}
-.rubin-ai .ra-send{width:48px;height:48px;background:#141414}
+.rubin-ai .ra-send{width:var(--send-size);height:var(--send-size);background:#141414}
 .rubin-ai .ra-composer.is-morphing .ra-plus{left:24px}
 .rubin-ai .ra-composer.is-morphing .ra-mic{right:76px}
 .rubin-ai .ra-composer.is-morphing .ra-send{right:12px}
@@ -138,11 +141,10 @@
 @media(max-width:760px){
  .rubin-ai{padding:64px 20px}
  .rubin-ai .ra-composer-slot{left:16px;right:16px;bottom:16px}
- .rubin-ai .ra-composer{height:auto;min-height:56px;gap:10px;padding:10px 10px 10px 16px}
+ .rubin-ai .ra-composer{--send-size:40px;min-height:56px;gap:10px;padding:10px 10px 10px 16px}
  .rubin-ai .ra-composer-text,.rubin-ai .ra-world .ra-bubble.ra-question{font-size:16px;line-height:22px}
  .rubin-ai .ra-plus{width:22px;height:22px}
  .rubin-ai .ra-mic{width:24px;height:24px}
- .rubin-ai .ra-send{width:40px;height:40px}
  .rubin-ai .ra-composer.is-morphing .ra-plus{left:16px}
  .rubin-ai .ra-composer.is-morphing .ra-mic{right:60px}
  .rubin-ai .ra-composer.is-morphing .ra-send{right:10px}
@@ -151,7 +153,7 @@
 /* Let the long command use its own line above the controls on narrow phones. */
 @media(max-width:520px){
  .rubin-ai[data-scene=order] .ra-composer:not(.is-morphing){flex-wrap:wrap}
- .rubin-ai[data-scene=order] .ra-composer-text:not(.ra-morph-text){order:-1;flex:0 0 100%}
+ .rubin-ai[data-scene=order] .ra-composer-text:not(.ra-morph-text){order:-1;flex:0 0 100%;margin-block:0}
  .rubin-ai[data-scene=order] .ra-plus{margin-right:auto}
  .rubin-ai[data-scene=order] .ra-composer.is-morphing :is(.ra-plus,.ra-mic,.ra-send){top:auto;bottom:31px;transform:translateY(50%)}
 }

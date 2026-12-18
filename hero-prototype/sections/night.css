@@ -20,12 +20,12 @@
 .night-switch[aria-pressed=false] .sun,
 .night-switch[aria-pressed=true] .moon { display: none; }
 @media (hover: hover) {
-  :is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu):hover {
+  :is(.masthead,.photo-sticky) .photo-menu:hover {
     background: #e01119;
     color: #fff;
   }
 }
-:is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu):is(:active,:focus-visible) {
+:is(.masthead,.photo-sticky) .photo-menu:is(:active,:focus-visible) {
   background: #e01119;
   color: #fff;
 }
@@ -35,20 +35,58 @@
   box-shadow: 0 0 0 6px #101012;
 }
 @media (min-width: 981px) {
-  :is(.masthead,.photo-sticky) .desktop-nav { margin-inline: auto; }
-  :is(.masthead,.photo-sticky) .night-switch { width: 44px; height: 44px; margin-right: -12px; }
+  /* Группа ссылок центрируется независимо от ширины логотипа и кнопок. */
+  :is(.masthead,.photo-sticky) { gap: 12px; }
+  :is(.masthead,.photo-sticky) .night-switch svg { width: 26px; height: 26px; }
+  :is(.masthead,.photo-sticky) .desktop-nav {
+    position: absolute;
+    left: 50%;
+    width: max-content;
+    transform: translateX(-50%);
+  }
+  :is(.masthead,.photo-sticky) .night-switch {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    color: inherit;
+    background: transparent;
+    transition: color .2s ease;
+  }
+}
+@media (min-width: 981px) and (hover: hover) {
+  :is(.masthead,.photo-sticky) .night-switch :is(.moon,.sun circle) {
+    fill: transparent;
+    transition: fill .2s ease;
+  }
+  :is(.masthead,.photo-sticky) .night-switch:hover :is(.moon,.sun circle) {
+    fill: currentColor;
+  }
+}
+@media (min-width: 981px) and (max-width: 1120px) {
+  /* Освобождаем место под шесть ссылок, сохраняя центр и размер шрифта. */
+  :is(.masthead,.photo-sticky) { padding-inline: min(5.3vw, 30vw - 274px); }
+  :is(.masthead,.photo-sticky) .header-cta { padding-inline: min(20px, 5vw - 35px); }
 }
 @media (max-width: 980px) {
-  :is(.masthead,.photo-sticky) { gap: 8px; }
-  .night-switch { margin-left: auto; }
-  :is(.masthead,.photo-sticky) :is(.photo-menu,.header-cta) { margin-left: 0; }
+  :is(.masthead,.photo-sticky) :is(.night-switch,.header-cta) { display: none; }
+  :is(.masthead,.photo-sticky) .photo-menu {
+    margin-left: auto;
+    margin-right: -12px;
+    background: transparent;
+    color: inherit;
+  }
+  .photo-sticky { padding-block: 6px; }
+}
+@media (max-width: 760px) {
+  .photo-sticky { padding-inline: 20px; }
 }
 @media (forced-colors: active) {
   :is(.masthead,.photo-sticky) :is(.night-switch,.photo-menu) { border: 1px solid ButtonText; }
   .night-switch[aria-pressed=true] { border-width: 3px; }
 }
 
-/* Ночной свет остаётся на пластине, не перекрашивает интерфейс в ролике. */
+/* Ночное затемнение предназначено для статичных фотографий. */
 html[data-theme=dark] {
   --night-paper: #101012;
   --night-copy: #f7f7f8;
@@ -64,20 +102,41 @@ html[data-theme=dark] {
   background: linear-gradient(180deg, #09112bd9, transparent 54%),
               linear-gradient(90deg, #071226d9, #09182773 50%, #0e162123 72%, #0e162135);
 }
-@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+@media (max-width: 1100px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   [data-theme=dark] .photo-hero::before {
     background: linear-gradient(180deg, #09112bd9, #09112b22 30%, #09112b55 56%, #070b19ed);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme=dark] .photo-hero.is-fused::before { content: none; }
+  [data-theme=dark] .photo-hero.is-fused.turn-shade::before {
+    content: "";
+    z-index: 2;
+    opacity: var(--turn-shade, 1);
+    background:
+      linear-gradient(180deg, #09112b66, transparent 42%),
+      linear-gradient(90deg, #07122699, #09182761 43%, #0e16211a 74%, #0e16212b);
   }
 }
 [data-theme=dark] .photo-sticky {
   background: var(--night-paper);
   color: var(--night-copy);
-  box-shadow: 0 1px 0 #ffffff17;
 }
 [data-theme=dark] .photo-sticky .photo-logo { filter: brightness(0) invert(1); }
 [data-theme=dark] .photo-sticky .desktop-nav a[aria-current] { color: var(--night-red); }
-[data-theme=dark] :is(.masthead,.photo-sticky) .header-cta { background: #e01119; }
-[data-theme=dark] :is(.masthead,.photo-sticky) .header-cta:hover { background: #bd0d15; }
+[data-theme=dark] :is(.masthead,.photo-sticky) .header-cta {
+  background: var(--control-fill);
+  color: var(--control-ink);
+}
+@media (hover: hover) {
+  :is(.masthead,.photo-sticky) .header-cta:hover {
+    background: #e01119;
+    color: #fff;
+  }
+  :is(.masthead,.photo-sticky) .desktop-nav a:hover,
+  [data-theme=dark] .photo-sticky .desktop-nav a:hover { color: #e01119; }
+  .mobile-menu .night-switch:hover { border-color: #e01119; }
+}
 [data-theme=dark] .hero-whitefade { background: var(--night-paper); }
 
 html[data-theme=dark] :is(body,#terminal,#agent,#payments,#earn,#network,#app,#faq) {

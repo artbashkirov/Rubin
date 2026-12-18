@@ -109,7 +109,6 @@
   .photo-sticky .header-cta { display: none; }
   .photo-sticky .photo-menu { display: grid; margin-left: auto; }
 }
-.header-cta:hover { background: #272727; }
 .photo-menu { display: none; }
 .photo-copy { container-type: inline-size; position: absolute; top: 20.6%; left: var(--side); width: min(51vw, 950px); }
 /* Two lines at desktop widths. The English second line is longer. */
@@ -126,9 +125,11 @@
   -moz-osx-font-smoothing: grayscale;
 }
 .photo-copy #headline:lang(en) { font-size: min(92px, 10.6cqw); }
-.photo-copy p { margin: clamp(14px, 1.18vw, 22px) 0 0; max-width: 39.5vw; width: 740px; font-size: clamp(18px, 1.58vw, 30px); line-height: 1.286; letter-spacing: 0; font-weight: 500; }
+.photo-copy p { margin: clamp(14px, 1.18vw, 22px) 0 0; font-size: clamp(18px, 1.58vw, 30px); line-height: 1.286; letter-spacing: 0; font-weight: 500; }
 .main-cta { margin-top: clamp(24px, 2.7vw, 52px); width: clamp(210px, 20.1vw, 386px); min-height: clamp(50px, 4.1vw, 75px); padding: 12px 20px; font-size: clamp(14px, 1.05vw, 20px); background: #e01119; }
-.main-cta:hover { background: #bd0d15; }
+@media (hover: hover) {
+  .photo-hero .main-cta:hover { background: #101012; color: #fff; }
+}
 .cookie-note {
   display: none;
   margin: 0;
@@ -145,8 +146,9 @@
   .photo-menu { display: grid; align-content: center; justify-content: center; gap: 4px; width: 44px; height: 44px; padding: 0; border: 0; color: white; background: #111; cursor: pointer; }
   .photo-menu span { width: 20px; height: 2px; background: #fff; }
 }
-@media (max-width: 700px) and (orientation: portrait), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+@media (max-width: 1100px) and (orientation: portrait) {
   .photo-hero { --side: 5.3vw; --scene-height: 100svh; }
+  .photo-hero .photo-tools { z-index: 3; }
   .masthead { gap: 8px; }
   .photo-logo { width: 100px; }
   /* The photo covers the whole screen and the copy sits over it. The plate asset is a
@@ -165,7 +167,7 @@
     letter-spacing: -.03em;
   }
   .photo-copy #headline:lang(en) { font-size: min(11cqw, 72px); }
-  .photo-copy p { width: 95%; max-width: 470px; font-size: clamp(16px, 3.2vw, 22px); margin-top: 12px; }
+  .photo-copy p { font-size: clamp(16px, 3.2vw, 22px); margin-top: 12px; }
   .main-cta { margin-top: 20px; width: auto; min-height: 56px; padding: 16px 36px; font-size: 16px; }
   /* A soft blur under the copy keeps the text readable over the photo. */
   .photo-hero::after {
@@ -206,7 +208,7 @@
   .photo-copy { width: 51vw; top: max(76px, 22svh); bottom: auto; }
   .photo-copy #headline { font-size: min(12.4cqw, 12svh); line-height: .98; letter-spacing: -.03em; }
   .photo-copy #headline:lang(en) { font-size: min(11cqw, 12svh); }
-  .photo-copy p { margin-top: 12px; font-size: clamp(14px, 2.2vw, 17px); width: 100%; max-width: 100%; }
+  .photo-copy p { margin-top: 12px; font-size: clamp(14px, 2.2vw, 17px); }
   .main-cta { margin-top: 16px; width: auto; min-height: 48px; padding: 14px 28px; font-size: 15px; }
 }
 
@@ -231,6 +233,10 @@
 
 /* Only the desktop turn variant plays a clip and fits both terminal rows. */
 .turn-scroll { height: auto; }
+.hero-idle {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; pointer-events: none; z-index: 0;
+}
 .hero-turn-scene {
   position: absolute; inset: 0; z-index: 1;
   background: #000; overflow: hidden; visibility: hidden; pointer-events: none;
@@ -245,33 +251,98 @@
 }
 .hero-turn-panel img { width: 100%; display: block; }
 .photo-hero.is-fused.is-playing .hero-turn-scene { visibility: visible; }
-.photo-hero.is-fused::before {
-  z-index: 2; transition: opacity .65s cubic-bezier(.36, 0, .35, 1);
-}
 .photo-hero.is-fused :is(.masthead, .photo-copy, .photo-tools) {
   z-index: 4; transition: opacity .68s cubic-bezier(.36, 0, .35, 1);
 }
-.photo-hero.is-fused.is-departing::before,
 .photo-hero.is-fused.is-departing :is(.masthead, .photo-copy, .photo-tools) {
   opacity: 0; pointer-events: none;
 }
 /* The lines retain their own baselines on both sides of the explicit break. */
 @media (prefers-reduced-motion: no-preference) {
   .photo-hero.is-fused.split-exit .photo-copy { opacity: 1; transition: none; }
-  .photo-hero.is-fused.split-exit #headline > span { display: inline-block; vertical-align: top; }
+  .photo-hero.is-fused.split-exit #headline > span {
+    display: inline-block; vertical-align: top;
+    transform-origin: 24% 50%;
+  }
   .photo-hero.is-fused.split-exit :is(#headline > span, .photo-copy p, .main-cta) {
-    transition: translate .46s cubic-bezier(.16,.76,.2,1), opacity .36s ease;
+    transition: translate .46s cubic-bezier(.16,.76,.2,1),
+                rotate .46s cubic-bezier(.16,.76,.2,1), opacity .36s ease;
   }
   .photo-hero.is-fused.split-exit.is-departing :is(#headline > span, .photo-copy p, .main-cta) {
     opacity: 0;
     translate: var(--exit-x) var(--exit-y);
+    rotate: var(--exit-angle, none);
     transition: translate .74s cubic-bezier(.48,.02,.36,1) var(--stagger),
+                rotate .59s cubic-bezier(.36,.02,.36,1) var(--stagger),
                 opacity .5s cubic-bezier(.42,0,.4,1) calc(.09s + var(--stagger));
   }
-  .split-exit #headline > span:first-child { --exit-x:-14vw; --exit-y:-8.08vw; --stagger:0s; }
-  .split-exit #headline > span:last-child { --exit-x:12vw; --exit-y:0px; --stagger:.035s; }
+  .split-exit #headline > span:first-child { --exit-x:-14vw; --exit-y:-8.08vw; --exit-angle:-14deg; --stagger:0s; }
+  .split-exit #headline > span:last-child { --exit-x:12vw; --exit-y:0px; --exit-angle:8deg; --stagger:.035s; }
   .split-exit .photo-copy p { --exit-x:-10vw; --exit-y:5.77vw; --stagger:.065s; }
   .split-exit .main-cta { --exit-x:0px; --exit-y:13vw; --stagger:.09s; }
+}
+/* Each phrase sizes the same grid row. The outer paragraph handles the Hero exit. */
+.photo-copy .photo-subtitles {
+  display: grid;
+  position: relative;
+  clip-path: inset(0 -19px 0 0);
+  text-wrap: balance;
+}
+@media (min-width: 981px) {
+  .photo-copy .photo-subtitles {
+    clip-path: none;
+    overflow: clip;
+    width: max-content;
+    max-inline-size: 100%;
+    text-wrap: nowrap;
+  }
+  .photo-subtitles > span { padding-inline-end: 26px; }
+}
+.photo-subtitles > span {
+  grid-area: 1 / 1;
+  align-self: center;
+  position: relative;
+  padding-inline-start: 1.55em;
+  opacity: 0;
+  translate: 0 110%;
+}
+.photo-subtitles > span > svg {
+  position: absolute;
+  inset: .08em auto auto 0;
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.photo-subtitles .is-current { opacity: 1; translate: 0 0; }
+.photo-subtitles .is-previous { translate: 0 -110%; }
+.photo-subtitles > button {
+  position: absolute; inset: 0; border: 0; padding: 0;
+  cursor: pointer; background: transparent; color: inherit;
+}
+.photo-hero .photo-subtitles button:focus-visible { outline-offset: -2px; }
+.photo-subtitles button:is(:hover,:focus-visible,[aria-pressed=true])::after {
+  content: "Ⅱ"; position: absolute; right: 0; top: 0;
+  font: 14px/1.5 sans-serif; background: #10101299; width: 22px;
+}
+.photo-subtitles > button[aria-pressed=true]::after { content: "▶"; }
+@media (hover: none) {
+  .photo-subtitles button[aria-pressed=false]:not(:focus-visible)::after { content: none; }
+}
+@media (max-width: 980px) {
+  .photo-subtitles button:is(:hover,:focus-visible,[aria-pressed=true])::after {
+    right: -18px;
+    width: 16px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-subtitles :is(.is-current,.is-previous) {
+    transition: translate .7s cubic-bezier(.22,1,.36,1), opacity .7s ease-out;
+  }
 }
 .hero-turn-fade {
   position: fixed; inset: 0; z-index: 100; opacity: 0; pointer-events: none;

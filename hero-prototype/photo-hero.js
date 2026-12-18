@@ -17,7 +17,7 @@
 
   const desktopMotion = matchMedia('(min-width: 981px) and (prefers-reduced-motion: no-preference)');
   // Phones and tablets keep the two-layer plate. The sequence only runs on desktop.
-  const phone = matchMedia('(max-width: 700px), (max-height: 500px) and (max-width: 1000px), (max-width: 1100px) and (max-aspect-ratio: 4/5), (max-width: 1366px) and (max-height: 1100px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2)');
+  const phone = matchMedia('(max-width: 700px), (max-height: 500px) and (max-width: 1000px), (max-width: 1100px) and (orientation: portrait), (max-width: 1366px) and (max-height: 1100px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2)');
   let stopLoop;
   function updateSubject() {
     const [scene, shirt] = (choice.value === 'turn-21' ? 'desert-black' : choice.value).split('-');
@@ -92,26 +92,33 @@
     new ResizeObserver(alignTerminal).observe(sticky);
     window.addEventListener('resize', alignTerminal);
     const lightSections = '.terminal-features, .rubin-ai, .pay, .rubin-press, .rubin-app, .rubin-faq, .rubin-final-cta';
-    const navMap = {
-      terminal: 'terminal', agent: 'agent', earn: 'earn', press: 'press', network: 'network'
-    };
-    const navLinks = () => document.querySelectorAll('.desktop-nav a, .photo-sticky .desktop-nav a, .mobile-menu__links a');
+    const sections = document.querySelectorAll('body > section[id], body > footer[id]');
+    let activeId;
     let queued = false;
     const update = () => {
       queued = false;
-      const pastHero = section.getBoundingClientRect().bottom <= sticky.offsetHeight + 2;
-      sticky.classList.toggle('is-visible', pastHero);
-      const edge = pastHero
-        ? anchorEdge + 2
-        : Math.max(80, innerHeight * 0.2);
-      const sections = [...document.querySelectorAll('body > section[id], body > footer[id]')];
-      const current = sections.find(el => {
+      const top = sticky.offsetHeight;
+      const heroBottom = section.getBoundingClientRect().bottom;
+      const pastHero = heroBottom <= top + 2;
+      // The surface follows the header edge. The current link follows the
+      // section occupying the largest share of the unobscured viewport.
+      let surface, current;
+      let largest = Math.max(0, heroBottom - top);
+      for (const el of sections) {
         const r = el.getBoundingClientRect();
-        return r.top <= edge && r.bottom > edge;
-      });
-      if (pastHero) sticky.classList.toggle('is-over-light', Boolean(current?.matches(lightSections)));
-      const activeId = navMap[current?.id] || null;
-      navLinks().forEach(link => {
+        if (r.top <= anchorEdge + 2 && r.bottom > anchorEdge + 2) surface = el;
+        const visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, top);
+        if (visible > largest) {
+          largest = visible;
+          current = el;
+        }
+      }
+      sticky.classList.toggle('is-visible', pastHero);
+      if (pastHero) sticky.classList.toggle('is-over-light', Boolean(surface?.matches(lightSections)));
+      const next = current?.id;
+      if (activeId === next) return;
+      activeId = next;
+      document.querySelectorAll('.desktop-nav a:not([hidden]), .mobile-menu__links a').forEach(link => {
         const href = link.getAttribute('href') || '';
         if (activeId && href === '#' + activeId) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -124,58 +131,31 @@
     };
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    update();
-  }
-
-  function buildMobileMenu() {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'mobile-menu';
-    dialog.id = 'hero-mobile-menu';
-    dialog.setAttribute('aria-label', 'Меню');
-
-    const top = document.createElement('div');
-    top.className = 'mobile-menu__top';
-    const logoSource = section.querySelector('.masthead > a');
-    if (logoSource) {
-      const logo = logoSource.cloneNode(true);
-      logo.classList.add('mobile-menu__logo');
-      top.append(logo);
-    }
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'mobile-menu__close';
-    close.autofocus = true;
-    close.setAttribute('aria-label', 'Закрыть меню');
-    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-    top.append(close);
-
-    const links = document.createElement('nav');
-    links.className = 'mobile-menu__links';
-    links.setAttribute('aria-label', 'Основное меню');
-    [...section.querySelectorAll('.desktop-nav a')].forEach(source => {
-      const link = document.createElement('a');
-      link.setAttribute('href', source.getAttribute('href'));
-      link.textContent = source.getAttribute('aria-label') || source.textContent;
-      links.append(link);
-    });
-
-    const ctaSource = section.querySelector('.main-cta');
-    const cta = document.createElement('a');
-    cta.className = 'mobile-menu__cta';
-    cta.href = ctaSource?.getAttribute('href') || 'https://rubin.trade/';
-    cta.setAttribute('aria-label', ctaSource?.getAttribute('aria-label') || 'Начать торговлю');
-    cta.textContent = 'Начать торговлю';
-
-    dialog.append(top, links, cta);
-    document.body.append(dialog);
-    return dialog;
+    window.addEventListener('pageshow', schedule);
+    const observer = new ResizeObserver(schedule);
+    sections.forEach(el => observer.observe(el));
+    schedule();
   }
 
   function setupMobileMenu() {
     // Both headers share a single modal, scroll lock and return-focus target.
     const triggers = document.querySelectorAll('.photo-menu[aria-controls="hero-mobile-menu"]');
     if (!triggers.length) return;
-    const dialog = buildMobileMenu();
+    const dialog = document.getElementById('hero-mobile-menu');
+    const header = section.querySelector('.masthead');
+    const logo = header.querySelector('a').cloneNode(true);
+    logo.classList.add('mobile-menu__logo');
+    dialog.querySelector('.mobile-menu__top').prepend(logo);
+    const links = dialog.querySelector('.mobile-menu__links');
+    for (const source of header.querySelectorAll('.desktop-nav a')) {
+      const link = document.createElement('a');
+      link.setAttribute('href', source.getAttribute('href'));
+      link.textContent = source.getAttribute('aria-label') || source.textContent;
+      links.append(link);
+    }
+    dialog.querySelector('.mobile-menu__cta').href = header.querySelector('.header-cta').href;
+    dialog.querySelector('.play-badge').href = document.querySelector('#app a.ap-btn').href;
+    dialog.querySelector('.languages').before(header.querySelector('.night-switch').cloneNode(true));
     const root = document.documentElement;
     let opener, bodyOverflow, rootOverflow, exit;
 
@@ -230,10 +210,12 @@
     dialog.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
       if (!link) return;
-      // Leave navigation to the original link, including the preview's extra links.
       if (link.getAttribute('href').startsWith('#')) close();
       else finish();
     });
     dialog.addEventListener('close', restore);
+    matchMedia('(min-width: 981px)').addEventListener('change', event => {
+      if (event.matches && dialog.open) finish();
+    });
   }
 })();

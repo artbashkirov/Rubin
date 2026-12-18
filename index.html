@@ -1,11 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./hero-prototype/" />
-  <link rel="canonical" href="./hero-prototype/" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rubin</title>
-  <script>location.replace("./hero-prototype/");</script>
+  <link rel="canonical" href="./hero-prototype/">
+  <script>
+    const target = new URL('./hero-prototype/', location.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    location.replace(target.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=./hero-prototype/"></noscript>
 </head>
-<body><p><a href="./hero-prototype/">Rubin</a></p></body>
+<body><a href="./hero-prototype/">Открыть прототип Rubin</a></body>
 </html>
